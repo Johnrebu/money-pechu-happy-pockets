@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArchivesRouteImport } from './routes/archives'
+import { Route as BooksRouteImport } from './routes/books'
+import { Route as InternationalNewsRouteImport } from './routes/international-news'
+import { Route as NationalNewsRouteImport } from './routes/national-news'
+import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as YoutubeChannelsRouteImport } from './routes/youtube-channels'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchivesRoute = ArchivesRouteImport.update({
+  id: '/archives',
+  path: '/archives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksRoute = BooksRouteImport.update({
+  id: '/books',
+  path: '/books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternationalNewsRoute = InternationalNewsRouteImport.update({
+  id: '/international-news',
+  path: '/international-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NationalNewsRoute = NationalNewsRouteImport.update({
+  id: '/national-news',
+  path: '/national-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumRoute = PremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YoutubeChannelsRoute = YoutubeChannelsRouteImport.update({
+  id: '/youtube-channels',
+  path: '/youtube-channels',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/archives': typeof ArchivesRoute
+  '/books': typeof BooksRoute
+  '/international-news': typeof InternationalNewsRoute
+  '/national-news': typeof NationalNewsRoute
+  '/premium': typeof PremiumRoute
+  '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/youtube-channels': typeof YoutubeChannelsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/archives': typeof ArchivesRoute
+  '/books': typeof BooksRoute
+  '/international-news': typeof InternationalNewsRoute
+  '/national-news': typeof NationalNewsRoute
+  '/premium': typeof PremiumRoute
+  '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/youtube-channels': typeof YoutubeChannelsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/archives': typeof ArchivesRoute
+  '/books': typeof BooksRoute
+  '/international-news': typeof InternationalNewsRoute
+  '/national-news': typeof NationalNewsRoute
+  '/premium': typeof PremiumRoute
+  '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/youtube-channels': typeof YoutubeChannelsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/archives'
+    | '/books'
+    | '/international-news'
+    | '/national-news'
+    | '/premium'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/youtube-channels'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/archives'
+    | '/books'
+    | '/international-news'
+    | '/national-news'
+    | '/premium'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/youtube-channels'
+  id:
+    | '__root__'
+    | '/'
+    | '/archives'
+    | '/books'
+    | '/international-news'
+    | '/national-news'
+    | '/premium'
+    | '/pricing'
+    | '/privacy-policy'
+    | '/youtube-channels'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArchivesRoute: typeof ArchivesRoute
+  BooksRoute: typeof BooksRoute
+  InternationalNewsRoute: typeof InternationalNewsRoute
+  NationalNewsRoute: typeof NationalNewsRoute
+  PremiumRoute: typeof PremiumRoute
+  PricingRoute: typeof PricingRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  YoutubeChannelsRoute: typeof YoutubeChannelsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/archives': {
+      id: '/archives'
+      path: '/archives'
+      fullPath: '/archives'
+      preLoaderRoute: typeof ArchivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books': {
+      id: '/books'
+      path: '/books'
+      fullPath: '/books'
+      preLoaderRoute: typeof BooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/international-news': {
+      id: '/international-news'
+      path: '/international-news'
+      fullPath: '/international-news'
+      preLoaderRoute: typeof InternationalNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/national-news': {
+      id: '/national-news'
+      path: '/national-news'
+      fullPath: '/national-news'
+      preLoaderRoute: typeof NationalNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium': {
+      id: '/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/youtube-channels': {
+      id: '/youtube-channels'
+      path: '/youtube-channels'
+      fullPath: '/youtube-channels'
+      preLoaderRoute: typeof YoutubeChannelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArchivesRoute: ArchivesRoute,
+  BooksRoute: BooksRoute,
+  InternationalNewsRoute: InternationalNewsRoute,
+  NationalNewsRoute: NationalNewsRoute,
+  PremiumRoute: PremiumRoute,
+  PricingRoute: PricingRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  YoutubeChannelsRoute: YoutubeChannelsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
