@@ -1,1411 +1,545 @@
-import type { CSSProperties } from "react";
-import { useEffect } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import capturedCSS from "../styles/pages/index.css?raw";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { booksData } from "@/data/books";
+import { articlesData } from "@/data/articles";
+import {
+  BookOpen,
+  ShoppingBag,
+  TrendingUp,
+  Award,
+  Star,
+  ArrowRight,
+  ShieldCheck,
+  Youtube,
+  Sparkles,
+  PieChart,
+  Coins,
+  CheckCircle,
+  ExternalLink,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Clear, Practical Financial Literacy for Every Generation" }] }),
-  staticData: { importedDocument: { html: { "lang": "en-US" }, body: { "className": "home page page-id-39652 cm-right-sidebar cm-normal-container wide cm-started-content", "data-site-import-responsive-incomplete": "scroll" } } },
-  component: Index,
+  head: () => ({
+    meta: [
+      {
+        title: "Money Pechu | Clear, Practical Financial Literacy & Bestselling Books",
+      },
+      {
+        name: "description",
+        content:
+          "Clear, practical financial literacy, stock market insights, and bestselling personal finance books in Tamil and English by Anand Srinivasan.",
+      },
+    ],
+  }),
+  component: IndexPage,
 });
 
-function Index() {
-  useImportedLayout();
-  return (
-    <>
-      <style>{capturedCSS}</style>
-      <div className="site [max-width:100%] [@media_screen_and_(max-width:1190px)]:[width:100%]" id="page">
-        <a className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"} href="#main">Skip to content</a>
-        <ImportedHeader />
-        <div className="cm-content" id="cm-content">
-          <div className="cm-container">
-            <div className="cm-row gap-y-[60px]">
-              <div className="cm-primary" id="cm-primary">
-                <div className={"cm-posts cm-layout-2 cm-layout-2-style-1 \x63ol-2 gap-[20px]"}>
-                  <ImportedArticle />
-                </div>
-                <div className="tg-numbered-pagination" />
-              </div>
-              <div className="cm-secondary" id="cm-secondary">
-                <aside className="widget_text widget" id="custom_html-4">
-                  <div>
-                    <div className="hero items-center justify-center">
-                      <a className="donate-btn" href="https://savithrigorakshnasamithi.in/" target="+blank">{"\n  "}<span className="icon-circle items-center justify-center w-[43px]">{"\n    "}<i className="fas fa-hand-holding-heart" />{"\n  "}</span>
-        DONATE NOW
-      </a>
-                    </div>
-                  </div>
-                </aside>
-                <ImportedAside />
-                <ImportedAside2 />
-              </div>
-            </div>
-          </div>
-        </div>
-        <ImportedFooter />
-        <a style={{ display: "none" }} href="#cm-masthead" id="scroll-up">
-          <i className="fa fa-chevron-up items-center justify-center w-[48px]" />
-        </a>
-      </div>
-      <div className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"} role="status" />
-    </>
-  );
-}
+function IndexPage() {
+  const featuredBooks = booksData.filter((b) => b.featured).slice(0, 6);
 
-function ImportedHeader() {
   return (
-    <header className="cm-header-builder cm-layout-1-style-1 cm-full-width" id="cm-masthead">
-      <div className="cm-row cm-desktop-row cm-main-header">
-        <div className="cm-header-top-row">
-          <div className="cm-container">
-            <div className="cm-top-row items-center justify-between">
-              <div className="cm-header-left-col items-center gap-[16px]">
-                <div>
-                  <div style={{ fontFamily: "monospace", textAlign: "left" }} id="time">Wed Nov 11 2026 04:13:57</div>
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Header />
+
+      <main className="flex-1">
+        {/* HERO SECTION */}
+        <section className="relative overflow-hidden bg-linear-to-b from-[#0b2b21] via-[#0f382b] to-background text-white pt-12 pb-16 md:pt-16 md:pb-24">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#d4af37_1px,transparent_1px)] bg-size-[24px_24px] pointer-events-none" />
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              {/* Left Column: Hero Text */}
+              <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-semibold tracking-wide">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>நேர்மையான • எளிய • நடைமுறை நிதி விழிப்புணர்வு</span>
                 </div>
-              </div>
-              <div className="cm-header-center-col items-center gap-[16px]" />
-              <div className="cm-header-right-col items-center gap-[16px]">
-                <div className="social-icons header-social-icons social-separator-pipe items-center gap-[14px]"><a href="https://www.facebook.com/MoneyPechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-facebook" />{"\n\t\t\t\t"}</a><a href="https://x.com/PechuMoney" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-x-twitter" />{"\n\t\t\t\t"}</a><a href="https://www.instagram.com/moneypechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-square-instagram" />{"\n\t\t\t\t"}</a><a href="/youtube-channels" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-youtube" />{"\n\t\t\t\t"}</a></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="cm-header-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row items-center justify-between">
-              <div className="cm-header-left-col items-center basis-[30%] gap-[16px]">
-                <div className="cm-site-branding">
-                  <a aria-current="page" href="/" rel="home">
-                    <img width="957" height="222" src="/site-assets/311a9e9da1ba3adb.png" alt="Money Pechu" decoding="async" fetchPriority="high" srcSet="/site-assets/311a9e9da1ba3adb.png 957w, /site-assets/642fc880f1317438.png 800w, /site-assets/4ce8828020dfe359.png 600w, /site-assets/0092a896bb0855ce.png 300w, /site-assets/bd719b6c1c926f02.png 768w" sizes="(max-width: 957px) 100vw, 957px" />
+
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight font-tamil leading-tight">
+                  அனைத்து தலைமுறையினருக்கும்{" "}
+                  <span className="text-accent underline decoration-accent/40 decoration-wavy underline-offset-8">
+                    நடைமுறை நிதி அறிவு
+                  </span>
+                </h1>
+
+                <p className="text-base sm:text-lg text-emerald-100/90 font-tamil leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  பங்குச் சந்தை, மியூச்சுவல் ஃபண்ட், தங்கம் மற்றும் நீண்டகால முதலீடுகளை எளிய தமிழில் கற்றுக் கொள்ளுங்கள். பொருளாதார நிபுணர் <strong>ஆனந்த் சீனிவாசன்</strong> அவர்களின் 25+ ஆண்டுகால அனுபவ வழிகாட்டல்.
+                </p>
+
+                {/* CTAs */}
+                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                  <Link
+                    to="/books"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-accent text-emerald-950 font-bold hover:bg-accent/90 transition-all font-tamil shadow-lg hover:shadow-accent/20 cursor-pointer"
+                  >
+                    <BookOpen className="w-5 h-5" />
+                    <span>புத்தகங்கள் வாங்க (Buy Books)</span>
+                  </Link>
+
+                  <a
+                    href="#financial-content"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium border border-white/20 transition-all font-tamil cursor-pointer"
+                  >
+                    <span>சந்தை கட்டுரைகள் படிக்க</span>
+                    <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
-              </div>
-              <div className="cm-header-center-col items-center">
-                <section className="widget widget-header-sidebar-2 widget_text" id="text-6">
+
+                {/* Trust Metrics Bar */}
+                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-emerald-800/60 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
                   <div>
-                    <div className="mp-marquee-bar">
-                      <div className="mp-marquee-inner">
-                        <span className="mp-marquee-label">Latest:</span>
-                        <div className="mp-marquee-outer">
-                          <div className="mp-marquee-track" style={{ animationDuration: "52s" } as CSSProperties}>
-                            <span className="mp-item">
-                              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-accent font-sans">1M+</div>
+                    <div className="text-xs text-emerald-200/80 font-tamil">சமூக வாசகர்கள்</div>
                   </div>
-                </section>
-              </div>
-              <div className="cm-header-right-col items-center gap-[16px]">
-                <nav className="cm-secondary-nav menu" id="cm-secondary-nav">
-                  <ul className="flex-wrap" id="cm-secondary-menu">
-                    <li className="mesecondry menu-item justify-between" id="menu-item-37637">
-                      <a href="/account">Login</a>
-                    </li>
-                    <li className="mesecondry menu-item justify-between" id="menu-item-37645">
-                      <a href="/pricing">Subscribe Now</a>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="sticky-wrapper" style={{ height: "49px" }} id="sticky-wrapper" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":693}}"} data-site-import-responsive="85">
-          <div className="cm-header-bottom-row">
-            <div className="cm-container">
-              <div className="cm-bottom-row">
-                <div className="cm-header-left-col">
-                  <nav className="cm-primary-nav" id="cm-primary-nav">
-                    <ul className="cm-primary-menu menu-scrollbar" id="cm-primary-menu" data-site-import-responsive="91" data-site-import-scroll-header={"{\"mobile\":{\"added\":[\"menu-scrollbar\"],\"removed\":[],\"threshold\":1326}}"}>
-                      <li className="menu-item" id="menu-item-677">
-                        <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-39897">
-                        <a href="/international-news">சர்வதேச செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-679">
-                        <a href="/premium">பிரீமியம்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35310">
-                        <a href="/books">புத்தகங்கள் (Books)</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35405">
-                        <a href="/archives">Archives</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35833">
-                        <a href="/cart"><img className="book-cart" src="/site-assets/46fc2bb46517c2cb.png" /> Cart <span /></a>
-                      </li>
-                    </ul>
-                  </nav>
-                </div>
-                <div className="cm-header-center-col" />
-                <div className="cm-header-right-col">
-                  <div className="cm-top-search">
-                    <i className="fa fa-search search-top" />
-                    <div className="search-form-top">
-                      <form className="search-form clearfix mp-autosuggest-form" method="get" role="search">
-                        <div className="search-wrap"><input className="s" type="search" name="s" defaultValue="" placeholder="Search" autoComplete="off" aria-autocomplete="list" /><button className="search-icon" type="submit" /></div>
-                        <div className="mp-title-suggestions" role="listbox" hidden />
-                      </form>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="cm-row cm-mobile-row">
-        <div className="cm-header-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row items-center justify-between">
-              <div className="cm-header-left-col items-center basis-[30%] gap-[16px]">
-                <div className="cm-site-branding">
-                  <a aria-current="page" href="/" rel="home">
-                    <img width="957" height="222" src="/site-assets/311a9e9da1ba3adb.png" alt="Money Pechu" decoding="async" srcSet="/site-assets/311a9e9da1ba3adb.png 957w, /site-assets/642fc880f1317438.png 800w, /site-assets/4ce8828020dfe359.png 600w, /site-assets/0092a896bb0855ce.png 300w, /site-assets/bd719b6c1c926f02.png 768w" sizes="(max-width: 957px) 100vw, 957px" />
-                  </a>
-                </div>
-              </div>
-              <div className="cm-header-center-col items-center">
-                <aside className="widget clearfix" id="nav_menu-3">
                   <div>
-                    <ul className="menu" id="menu-user-login">
-                      <li className="mesecondry menu-item">
-                        <a href="/account">Login</a>
-                      </li>
-                      <li className="mesecondry menu-item">
-                        <a href="/pricing">Subscribe Now</a>
-                      </li>
-                    </ul>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-accent font-sans">12+</div>
+                    <div className="text-xs text-emerald-200/80 font-tamil">வெளியான நிதி நூல்கள்</div>
                   </div>
-                </aside>
-              </div>
-              <div className="cm-header-right-col items-center gap-[16px]">
-                <div>
-                  <button className="cm-menu-toggle" type="button" aria-expanded="false" aria-label="Menu">{"\n\t\t"}<svg className="cm-icon cm-icon--bars [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 19H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Zm0-6H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Zm0-6H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Z" /></svg>{"\t\t"}<svg className="cm-icon cm-icon--x-mark [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.4 12 8.3-8.3c.4-.4.4-1 0-1.4s-1-.4-1.4 0L12 10.6 3.7 2.3c-.4-.4-1-.4-1.4 0s-.4 1 0 1.4l8.3 8.3-8.3 8.3c-.4.4-.4 1 0 1.4.2.2.4.3.7.3s.5-.1.7-.3l8.3-8.3 8.3 8.3c.2.2.5.3.7.3s.5-.1.7-.3c.4-.4.4-1 0-1.4L13.4 12z" /></svg>{"\t"}</button>
-                  <nav className="cm-mobile-nav cm-mobile-open-container [@media(max-width:768px)]:[filter:drop-shadow(rgba(153,153,153,0.1)_0px_4px_18px)] [@media(max-width:768px)]:[left:0px] [@media(max-width:768px)]:[right:0px] [@media(max-width:768px)]:[top:100%] [@media(max-width:768px)]:[width:100%]" id="cm-mobile-nav">
-                    <div className="cm-mobile-header-row" id="cm-mobile-header-row">
-                      <ul className="cm-mobile-menu" id="cm-mobile-menu">
-                        <li className="menu-item flex-wrap">
-                          <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                        </li>
-                        <li className="menu-item flex-wrap">
-                          <a href="/international-news">சர்வதேச செய்திகள்</a>
-                        </li>
-                        <li className="menu-item flex-wrap">
-                          <a href="/premium">பிரீமியம்</a>
-                        </li>
-                        <li className="menu-item flex-wrap">
-                          <a href="/books">புத்தகங்கள் (Books)</a>
-                        </li>
-                        <li className="menu-item flex-wrap">
-                          <a href="/archives">Archives</a>
-                        </li>
-                        <li className="menu-item flex-wrap">
-                          <a href="/cart"><img className="book-cart" src="/site-assets/46fc2bb46517c2cb.png" /> Cart <span /></a>
-                        </li>
-                      </ul>
-                    </div>
-                  </nav>
+                  <div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-accent font-sans">25+</div>
+                    <div className="text-xs text-emerald-200/80 font-tamil">ஆண்டுகால அனுபவம்</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-        <div className="sticky-wrapper" style={{ height: "0px" }} id="sticky-wrapper" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":693}}"} data-site-import-responsive="711">
-          <div className="cm-header-bottom-row">
-            <div className="cm-container">
-              <div className="cm-bottom-row">
-                <div className="cm-header-left-col">
-                  <section className="widget widget-header-sidebar-2 widget_text" id="text-6">
+
+              {/* Right Column: Hero Spotlight Card */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative w-full max-w-md bg-linear-to-br from-[#124233] to-[#0c3125] p-6 sm:p-8 rounded-3xl border border-emerald-700/50 shadow-2xl">
+                  <div className="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-accent text-emerald-950 text-xs font-bold uppercase tracking-wider shadow-sm">
+                    Bestseller Bundle
+                  </div>
+
+                  <div className="flex items-center gap-3 mb-4">
+                    <img
+                      src="/site-assets/bab42595798c9695.png"
+                      alt="சாதாரண பங்கு, அசாதாரண லாபம்"
+                      className="h-28 w-auto object-contain drop-shadow-md rounded"
+                    />
+                    <img
+                      src="/site-assets/9d1d3f267e6656ce.png"
+                      alt="Ordinary Stocks Extraordinary Profits"
+                      className="h-28 w-auto object-contain drop-shadow-md rounded"
+                    />
+                  </div>
+
+                  <h3 className="text-lg font-bold text-white font-tamil leading-snug">
+                    சாதாரண பங்கு, அசாதாரண லாபம் & Ordinary Stocks
+                  </h3>
+                  <p className="text-xs text-emerald-200/80 mt-1 mb-4 font-tamil leading-relaxed">
+                    பங்குச் சந்தையில் சாமானிய முதலீட்டாளர்கள் நிலையான செல்வத்தை ஈட்ட உதவும் இருமொழி வழிகாட்டி நூல்கள்.
+                  </p>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-emerald-700/50">
                     <div>
-                      <div className="mp-marquee-bar">
-                        <div className="mp-marquee-inner">
-                          <span className="mp-marquee-label">Latest:</span>
-                          <div className="mp-marquee-outer">
-                            <div className="mp-marquee-track" style={{ animationDuration: "52s" } as CSSProperties}>
-                              <span className="mp-item">
-                                <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <span className="text-2xl font-black text-accent font-sans">₹400</span>
+                      <span className="text-xs text-emerald-300 ml-1.5 font-tamil">அசல் பதிப்பு</span>
                     </div>
-                  </section>
-                </div>
-                <div className="cm-header-center-col" />
-                <div className="cm-header-right-col" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function ImportedArticle() {
-  return (
-    <article className="page status-publish" id="post-39652">
-      <div className="cm-entry-summary">
-        <div className="mzb-section mzb-section-48be9840 [transition:200ms]">
-          <div className="mzb-container max-w-[1200px]">
-            <div className="mzb-section-inner gap-y-[8px] [@media(max-width:62em)]:flex-wrap">
-              <div className="mzb-column mzb-column-c646c2ef">
-                <div className="mzb-column-inner [transition:200ms]">
-                  <div className="mzb-section mzb-section-920b7adb [transition:200ms]">
-                    <div className="mzb-container max-w-[1170px]">
-                      <div className="mzb-section-inner gap-y-[8px] [@media(max-width:62em)]:flex-wrap">
-                        <div className="mzb-column mzb-column-610f0a88">
-                          <div className="mzb-column-inner [transition:200ms]">
-                            <div className="mzb-featured-posts mzb-featured-posts-e715a413">
-                              <div className="mzb-post-heading mzb-heading-layout-1-style-1" />
-                              <div className="mzb-posts mzb-post-col--1 mzb-layout-1 mzb-layout-1-style-1 mzb-boxed mzb-post-col--full gap-[20px]">
-                                <div className="mzb-post mzb-first-post--highlight [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment" title="பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு">
-                                      <img decoding="async" src="/site-assets/dad2b653c52d6531.webp" alt="பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom flex-1">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                                      <span className="mzb-post-author">
-                                        <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                                        <a href="/author/bloguser">Moneypechu Editorial</a>
-                                      </span>
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">November 10, 2026 3:40 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content">
-                                      <div className="mzb-entry-summary">
-                                        <p>செப்டம்பர் மாதத்துடன் முடிவடைந்த காலாண்டில், முன்னணி FMCG நிறுவனங்கள் தங்கள் விளம்பரச் செலவுகளை அதிகரித்துள்ளன. மேக்ரோ பொருளாதாரச் சூழல் மேம்பட்டு, பண்டிகைக் கால விற்பனை சூடுபிடித்துள்ள நிலையில்,</p>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="mzb-column mzb-column-2db1b31b" id="">
-                          <div className="mzb-column-inner [transition:200ms]">
-                            <div className="mzb-post-list mzb-post-list-441ff110 [container-type:inline-size]" id="fipostsec">
-                              <div className="mzb-post-heading mzb-heading-layout-1-style-1" />
-                              <div className="mzb-posts mzb-post-col--4 mzb-layout-1 mzb-layout-1-style-1 gap-[24px]">
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices" title="கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு">
-                                      <img decoding="async" src="/site-assets/585836d5cbcc3596.webp" alt="கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">November 10, 2026 3:29 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss" title="டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?">
-                                      <img decoding="async" src="/site-assets/e93aac98ff138df2.webp" alt="டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">November 10, 2026 3:05 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/indias-grand-diwali-shopping-experiences" title="இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்">
-                                      <img decoding="async" src="/site-assets/95221dbfdb92689a.webp" alt="இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/indias-grand-diwali-shopping-experiences">November 10, 2026 2:56 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns" title="ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு">
-                                      <img decoding="async" src="/site-assets/a3e4dca9a027733a.webp" alt="ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">November 9, 2026 4:14 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/berkshire-executes-record-level-share-buybacks" title="சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்">
-                                      <img decoding="async" src="/site-assets/1d0a33c2ea1ef87c.webp" alt="சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/berkshire-executes-record-level-share-buybacks">November 9, 2026 3:59 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <p style={{ fontSize: "16px" }} />
-                  <div className="mzb-grid-module mzb-grid-module-b5838af0 mzb-layout-2 mzb-layout-2-style-1">
-                    <div className="mzb-posts mzb-layout-2 mzb-layout-2-style-1 mzb-post-col--4 mzb-number-list__with-text">
-                      <div className="mzb-post">
-                        <div className="mzb-featured-image none [overflow:hidden]">
-                          <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season" title="பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்">
-                            <img decoding="async" src="/site-assets/f17a45325b0c0830.webp" alt="பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்" />
-                            <div className="mzb-overlay pointer-events-none [inset:0px]" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content gap-[12px] [@media(min-width:1200px)]:gap-[12px] [@media(min-width:768px)]:gap-[12px]">
-                          <h6 className="mzb-post-title">
-                            <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                          </h6>
-                          <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                            <span className="mzb-post-author">
-                              <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                              <a href="/author/bloguser">Moneypechu Editorial</a>
-                            </span>
-                            <span className="mzb-post-date items-center">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">November 9, 2026 3:51 PM</a>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post">
-                        <div className="mzb-featured-image none [overflow:hidden]">
-                          <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali" title="தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்">
-                            <img decoding="async" src="/site-assets/c5af17f8cc445006.webp" alt="தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்" />
-                            <div className="mzb-overlay pointer-events-none [inset:0px]" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content gap-[12px] [@media(min-width:1200px)]:gap-[12px] [@media(min-width:768px)]:gap-[12px]">
-                          <h6 className="mzb-post-title">
-                            <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                          </h6>
-                          <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                            <span className="mzb-post-author">
-                              <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                              <a href="/author/bloguser">Moneypechu Editorial</a>
-                            </span>
-                            <span className="mzb-post-date items-center">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">November 9, 2026 3:33 PM</a>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post">
-                        <div className="mzb-featured-image none [overflow:hidden]">
-                          <a href="/domestic-news/foreign-investors-invested-rs-15000-crore-in-indian-stocks-in-a-single-day" title="ஒரே நாளில் இந்தியப் பங்குகளில் ரூ. 15,000 கோடி முதலீடு செய்த அன்னிய முதலீட்டாளர்கள்">
-                            <img decoding="async" src="/site-assets/9faca3a222089873.webp" alt="ஒரே நாளில் இந்தியப் பங்குகளில் ரூ. 15,000 கோடி முதலீடு செய்த அன்னிய முதலீட்டாளர்கள்" />
-                            <div className="mzb-overlay pointer-events-none [inset:0px]" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content gap-[12px] [@media(min-width:1200px)]:gap-[12px] [@media(min-width:768px)]:gap-[12px]">
-                          <h6 className="mzb-post-title">
-                            <a href="/domestic-news/foreign-investors-invested-rs-15000-crore-in-indian-stocks-in-a-single-day">ஒரே நாளில் இந்தியப் பங்குகளில் ரூ. 15,000 கோடி முதலீடு செய்த அன்னிய முதலீட்டாளர்கள்</a>
-                          </h6>
-                          <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                            <span className="mzb-post-author">
-                              <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                              <a href="/author/bloguser">Moneypechu Editorial</a>
-                            </span>
-                            <span className="mzb-post-date items-center">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/domestic-news/foreign-investors-invested-rs-15000-crore-in-indian-stocks-in-a-single-day">November 8, 2026 5:00 PM</a>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post">
-                        <div className="mzb-featured-image none [overflow:hidden]">
-                          <a href="/international-news/gold-price-continues-to-decline-due-to-strong-us-employment-data" title="வலுவான அமெரிக்க வேலைவாய்ப்புத் தரவுகளால் தங்கம் விலை தொடர்ந்து சரிவு">
-                            <img decoding="async" src="/site-assets/fe24d4fd674dfe13.webp" alt="வலுவான அமெரிக்க வேலைவாய்ப்புத் தரவுகளால் தங்கம் விலை தொடர்ந்து சரிவு" />
-                            <div className="mzb-overlay pointer-events-none [inset:0px]" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content gap-[12px] [@media(min-width:1200px)]:gap-[12px] [@media(min-width:768px)]:gap-[12px]">
-                          <h6 className="mzb-post-title">
-                            <a href="/international-news/gold-price-continues-to-decline-due-to-strong-us-employment-data">வலுவான அமெரிக்க வேலைவாய்ப்புத் தரவுகளால் தங்கம் விலை தொடர்ந்து சரிவு</a>
-                          </h6>
-                          <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                            <span className="mzb-post-author">
-                              <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                              <a href="/author/bloguser">Moneypechu Editorial</a>
-                            </span>
-                            <span className="mzb-post-date items-center">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/international-news/gold-price-continues-to-decline-due-to-strong-us-employment-data">November 8, 2026 10:00 AM</a>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mzb-section mzb-section-f9940b6f [transition:200ms]">
-                    <div className="mzb-container max-w-[1170px]">
-                      <div className="mzb-section-inner gap-y-[8px] [@media(max-width:62em)]:flex-wrap">
-                        <div className="mzb-column mzb-column-08ef2df6">
-                          <div className="mzb-column-inner [transition:200ms]">
-                            <div className="mzb-featured-posts mzb-featured-posts-0ff79897">
-                              <div className="mzb-post-heading mzb-heading-layout-1-style-1">
-                                <h2 className="mzb-heading-text" />
-                              </div>
-                              <div className="mzb-posts mzb-post-col--1 mzb-layout-1 mzb-layout-1-style-1 mzb-boxed gap-[20px]">
-                                <div className="mzb-post mzb-first-post--highlight">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/dr-reddys-laboratories-has-received-approval-from-anvisa-for-a-generic-semaglutide-injectable-in-brazil" title="பிரேசிலில் ஜெனரிக் செமாக்ளுடைடு (semaglutide) ஊசி மருந்திற்கு ANVISA அமைப்பிடமிருந்து டாக்டர் ரெட்டிஸ் லேபரேட்டரீஸ் (Dr Reddy’s Laboratories) அனுமதி பெற்றுள்ளது.">
-                                      <img decoding="async" src="/site-assets/7565fe3507807b8e.webp" alt="பிரேசிலில் ஜெனரிக் செமாக்ளுடைடு (semaglutide) ஊசி மருந்திற்கு ANVISA அமைப்பிடமிருந்து டாக்டர் ரெட்டிஸ் லேபரேட்டரீஸ் (Dr Reddy’s Laboratories) அனுமதி பெற்றுள்ளது." />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom flex-1">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/dr-reddys-laboratories-has-received-approval-from-anvisa-for-a-generic-semaglutide-injectable-in-brazil">பிரேசிலில் ஜெனரிக் செமாக்ளுடைடு (semaglutide) ஊசி மருந்திற்கு ANVISA அமைப்பிடமிருந்து டாக்டர் ரெட்டிஸ் லேபரேட்டரீஸ் (Dr Reddy’s Laboratories) அனுமதி பெற்றுள்ளது.</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                                      <span className="mzb-post-author">
-                                        <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                                        <a href="/author/bloguser">Moneypechu Editorial</a>
-                                      </span>
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/dr-reddys-laboratories-has-received-approval-from-anvisa-for-a-generic-semaglutide-injectable-in-brazil">November 7, 2026 3:20 PM</a>
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="mzb-post">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/noel-tata-to-retire-from-the-position-of-vice-chairman-of-titan" title="டைட்டன் துணைத் தலைவர் பதவியிலிருந்து ஓய்வு பெறும் நோயல் டாடா">
-                                      <img decoding="async" src="/site-assets/f17a45325b0c0830.webp" alt="டைட்டன் துணைத் தலைவர் பதவியிலிருந்து ஓய்வு பெறும் நோயல் டாடா" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom flex-1">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/noel-tata-to-retire-from-the-position-of-vice-chairman-of-titan">டைட்டன் துணைத் தலைவர் பதவியிலிருந்து ஓய்வு பெறும் நோயல் டாடா</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                                      <span className="mzb-post-author">
-                                        <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                                        <a href="/author/bloguser">Moneypechu Editorial</a>
-                                      </span>
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/noel-tata-to-retire-from-the-position-of-vice-chairman-of-titan">November 7, 2026 3:12 PM</a>
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="mzb-post">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/prices-of-eggs-and-chicken-meat-likely-to-rise-by-30-due-to-an-increase-in-the-cost-of-animal-feed" title="தீவனங்கள் விலை உயர்வால் முட்டை, கோழி இறைச்சி விலை 30% உயர வாய்ப்பு">
-                                      <img decoding="async" src="/site-assets/e535e2d75954e61b.webp" alt="தீவனங்கள் விலை உயர்வால் முட்டை, கோழி இறைச்சி விலை 30% உயர வாய்ப்பு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom flex-1">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/prices-of-eggs-and-chicken-meat-likely-to-rise-by-30-due-to-an-increase-in-the-cost-of-animal-feed">தீவனங்கள் விலை உயர்வால் முட்டை, கோழி இறைச்சி விலை 30% உயர வாய்ப்பு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                                      <span className="mzb-post-author">
-                                        <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                                        <a href="/author/bloguser">Moneypechu Editorial</a>
-                                      </span>
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/prices-of-eggs-and-chicken-meat-likely-to-rise-by-30-due-to-an-increase-in-the-cost-of-animal-feed">November 6, 2026 3:44 PM</a>
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="mzb-post">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/shares-of-tata-motors-and-ashok-leyland-rise-by-up-to-12" title="டாடா மோட்டார்ஸ் மற்றும் அசோக் லேலண்ட் பங்குகள் 12% வரை உயர்வு;">
-                                      <img decoding="async" src="/site-assets/da584885d3bb331b.webp" alt="டாடா மோட்டார்ஸ் மற்றும் அசோக் லேலண்ட் பங்குகள் 12% வரை உயர்வு;" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom flex-1">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/shares-of-tata-motors-and-ashok-leyland-rise-by-up-to-12">டாடா மோட்டார்ஸ் மற்றும் அசோக் லேலண்ட் பங்குகள் 12% வரை உயர்வு;</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta items-center flex-wrap gap-[8px]">
-                                      <span className="mzb-post-author">
-                                        <img decoding="async" src="/site-assets/f6a91fdc21ba5a7a.jpg" alt="Moneypechu Editorial" />
-                                        <a href="/author/bloguser">Moneypechu Editorial</a>
-                                      </span>
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/shares-of-tata-motors-and-ashok-leyland-rise-by-up-to-12">November 6, 2026 3:31 PM</a>
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="mzb-column mzb-column-d6da0f53">
-                          <div className="mzb-column-inner [transition:200ms]">
-                            <div className="mzb-post-list mzb-post-list-7e14ac6c tatubmnai [container-type:inline-size]" id="">
-                              <div className="mzb-post-heading mzb-heading-layout-1-style-1" />
-                              <div className="mzb-posts mzb-post-col--4 mzb-layout-1 mzb-layout-1-style-1 gap-[24px]">
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/britannias-quarterly-profit-rises-by-10-8-to-726-crore" title="பிரிட்டானியா: லாபம் 10.8% அதிகரிப்பு">
-                                      <img decoding="async" src="/site-assets/8ad04bc6e9406e2a.jpg" alt="பிரிட்டானியா: லாபம் 10.8% அதிகரிப்பு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/britannias-quarterly-profit-rises-by-10-8-to-726-crore">பிரிட்டானியா: லாபம் 10.8% அதிகரிப்பு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/britannias-quarterly-profit-rises-by-10-8-to-726-crore">November 6, 2026 3:15 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/koreas-kospi-index-falls-below-5000-amid-spreading-fears-regarding-ai" title="AI அச்சம்:கொரியாவின் கோஸ்பி குறியீடு  சரிவு">
-                                      <img decoding="async" src="/site-assets/e04e27aec95d19ab.webp" alt="AI அச்சம்:கொரியாவின் கோஸ்பி குறியீடு  சரிவு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/koreas-kospi-index-falls-below-5000-amid-spreading-fears-regarding-ai">AI அச்சம்:கொரியாவின் கோஸ்பி குறியீடு  சரிவு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/koreas-kospi-index-falls-below-5000-amid-spreading-fears-regarding-ai">November 6, 2026 3:03 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/two-wheeler-sales-decline-by-28-4-in-october" title="அக்டோபரில் இரு சக்கர வாகன விற்பனை 28.4% சரிவு">
-                                      <img decoding="async" src="/site-assets/c4f695adc27e7979.webp" alt="அக்டோபரில் இரு சக்கர வாகன விற்பனை 28.4% சரிவு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/two-wheeler-sales-decline-by-28-4-in-october">அக்டோபரில் இரு சக்கர வாகன விற்பனை 28.4% சரிவு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/two-wheeler-sales-decline-by-28-4-in-october">November 5, 2026 4:10 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/google-expands-voluntary-retirement-schemes-for-international-employees" title="பன்னாட்டு ஊழியர்களுக்கு விருப்ப ஓய்வுத் திட்டங்களை விரிவுபடுத்தும் கூகுள்">
-                                      <img decoding="async" src="/site-assets/db9da1df2c69be41.webp" alt="பன்னாட்டு ஊழியர்களுக்கு விருப்ப ஓய்வுத் திட்டங்களை விரிவுபடுத்தும் கூகுள்" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/google-expands-voluntary-retirement-schemes-for-international-employees">பன்னாட்டு ஊழியர்களுக்கு விருப்ப ஓய்வுத் திட்டங்களை விரிவுபடுத்தும் கூகுள்</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/google-expands-voluntary-retirement-schemes-for-international-employees">November 5, 2026 3:53 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/trump-admits-iran-war-was-the-reason-for-his-election-defeat" title="தேர்தல் தோல்விக்கு ஈரான் போர் காரணம் என ஒப்புக்கொண்ட டிரம்ப்">
-                                      <img decoding="async" src="/site-assets/ffcdda88301400ad.webp" alt="தேர்தல் தோல்விக்கு ஈரான் போர் காரணம் என ஒப்புக்கொண்ட டிரம்ப்" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/trump-admits-iran-war-was-the-reason-for-his-election-defeat">தேர்தல் தோல்விக்கு ஈரான் போர் காரணம் என ஒப்புக்கொண்ட டிரம்ப்</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/trump-admits-iran-war-was-the-reason-for-his-election-defeat">November 5, 2026 3:40 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/international-news/gold-price-rises-above-4100-as-the-dollar-and-bond-yields-decline" title="டாலர் மற்றும் பத்திர வருவாய்கள் சரிந்ததால், தங்கம் விலை $4,100-க்கு மேல் உயர்வு">
-                                      <img decoding="async" src="/site-assets/4efdd18c58173349.webp" alt="டாலர் மற்றும் பத்திர வருவாய்கள் சரிந்ததால், தங்கம் விலை $4,100-க்கு மேல் உயர்வு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/international-news/gold-price-rises-above-4100-as-the-dollar-and-bond-yields-decline">டாலர் மற்றும் பத்திர வருவாய்கள் சரிந்ததால், தங்கம் விலை $4,100-க்கு மேல் உயர்வு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/international-news/gold-price-rises-above-4100-as-the-dollar-and-bond-yields-decline">November 5, 2026 3:31 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                                <div className="mzb-post magazine-post--pos-left [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px]">
-                                  <div className="mzb-featured-image none">
-                                    <a href="/domestic-news/merger-of-happiest-minds-and-itc-infotech-in-november-2027" title="2027 நவம்பரில் ஹாப்பியஸ்ட் மைண்ட்ஸ் – ITC இன்ஃபோடெக் இணைப்பு">
-                                      <img decoding="async" src="/site-assets/6ffbb940885a8f4f.webp" alt="2027 நவம்பரில் ஹாப்பியஸ்ட் மைண்ட்ஸ் – ITC இன்ஃபோடெக் இணைப்பு" />
-                                    </a>
-                                  </div>
-                                  <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                                    <h3 className="mzb-post-title">
-                                      <a href="/domestic-news/merger-of-happiest-minds-and-itc-infotech-in-november-2027">2027 நவம்பரில் ஹாப்பியஸ்ட் மைண்ட்ஸ் – ITC இன்ஃபோடெக் இணைப்பு</a>
-                                    </h3>
-                                    <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                                      <span className="mzb-post-date items-center gap-[5px]">
-                                        <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                          <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                                        </svg>
-                                        <a href="/domestic-news/merger-of-happiest-minds-and-itc-infotech-in-november-2027">November 4, 2026 2:45 PM</a>
-                                      </span>
-                                    </div>
-                                    <div className="mzb-entry-content" />
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <p style={{ fontSize: "16px" }} />
-                  <p style={{ fontSize: "16px" }} />
-                  <div className="mzb-post-list mzb-post-list-1fdcd6c0 [container-type:inline-size]" id="listblgitem">
-                    <div className="mzb-post-heading mzb-heading-layout-1-style-1">
-                      <h2 className="mzb-heading-text" />
-                    </div>
-                    <div className="mzb-posts mzb-post-col--4 mzb-layout-1 mzb-layout-1-style-1 gap-y-[10px]">
-                      <div className="mzb-post magazine-post--pos-left">
-                        <div className="mzb-featured-image none">
-                          <a href="/international-news/the-us-federal-reserve-has-kept-interest-rates-unchanged-due-to-inflation" title="பணவீக்கம் காரணமாக வட்டி விகிதங்களை மாற்றாமல் வைத்துள்ள அமெரிக்க மத்திய வங்கி">
-                            <img decoding="async" src="/site-assets/99b29c8540faff41.webp" alt="பணவீக்கம் காரணமாக வட்டி விகிதங்களை மாற்றாமல் வைத்துள்ள அமெரிக்க மத்திய வங்கி" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                          <h3 className="mzb-post-title">
-                            <a href="/international-news/the-us-federal-reserve-has-kept-interest-rates-unchanged-due-to-inflation">பணவீக்கம் காரணமாக வட்டி விகிதங்களை மாற்றாமல் வைத்துள்ள அமெரிக்க மத்திய வங்கி</a>
-                          </h3>
-                          <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                            <span className="mzb-post-date items-center gap-[5px]">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/international-news/the-us-federal-reserve-has-kept-interest-rates-unchanged-due-to-inflation">October 29, 2026 2:47 PM</a>
-                            </span>
-                          </div>
-                          <div className="mzb-entry-content">
-                            <div className="mzb-entry-summary">
-                              <p>உலகின் மிகப்பெரிய பொருளாதாரத்தில் நிலவும் தொடர்ச்சியான பணவீக்கம் மற்றும் அதீத பணவியல் இறுக்கத்திற்கான சாத்தியக்கூறுகளைக் கொள்கை வகுப்பாளர்கள் மதிப்பிட்டதால், அமெரிக்க மத்திய வங்கி புதன்கிழமை தனது முக்கிய</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post magazine-post--pos-left">
-                        <div className="mzb-featured-image none">
-                          <a href="/international-news/anthropic-plans-to-list-on-nasdaq-via-an-ipo-under-the-ticker-symbol-ant" title="IPO மூலம் ANT என்ற குறியீட்டுடன் நாஸ்டாக்கில் பட்டியலிட ஆந்த்ரோபிக் திட்டம்">
-                            <img decoding="async" src="/site-assets/b59acaf84540ad5d.webp" alt="IPO மூலம் ANT என்ற குறியீட்டுடன் நாஸ்டாக்கில் பட்டியலிட ஆந்த்ரோபிக் திட்டம்" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                          <h3 className="mzb-post-title">
-                            <a href="/international-news/anthropic-plans-to-list-on-nasdaq-via-an-ipo-under-the-ticker-symbol-ant">IPO மூலம் ANT என்ற குறியீட்டுடன் நாஸ்டாக்கில் பட்டியலிட ஆந்த்ரோபிக் திட்டம்</a>
-                          </h3>
-                          <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                            <span className="mzb-post-date items-center gap-[5px]">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/international-news/anthropic-plans-to-list-on-nasdaq-via-an-ipo-under-the-ticker-symbol-ant">October 27, 2026 12:39 PM</a>
-                            </span>
-                          </div>
-                          <div className="mzb-entry-content">
-                            <div className="mzb-entry-summary">
-                              <p>கிளாட் என்ற ஏ.ஐ மாதிரியின் தாய் நிறுவனமான ஆந்த்ரோபிக், திங்களன்று அமெரிக்காவில் தனது ஆரம்பப் பொதுப் பங்களிப்பிற்காக (ஐபிஓ) விண்ணப்பித்துள்ளது. அமெரிக்கப் பத்திரங்கள் மற்றும் பரிவர்த்தனை ஆணையத்திடம்</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post magazine-post--pos-left">
-                        <div className="mzb-featured-image none">
-                          <a href="/international-news/us-warns-employees-to-leave-saudi-arabia" title="ஊழியர்களை சவூதி அரேபியாவிலிருந்து வெளியேறுமாறு அமெரிக்கா எச்சரிக்கை">
-                            <img decoding="async" src="/site-assets/af81576821e93fde.webp" alt="ஊழியர்களை சவூதி அரேபியாவிலிருந்து வெளியேறுமாறு அமெரிக்கா எச்சரிக்கை" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                          <h3 className="mzb-post-title">
-                            <a href="/international-news/us-warns-employees-to-leave-saudi-arabia">ஊழியர்களை சவூதி அரேபியாவிலிருந்து வெளியேறுமாறு அமெரிக்கா எச்சரிக்கை</a>
-                          </h3>
-                          <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                            <span className="mzb-post-date items-center gap-[5px]">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/international-news/us-warns-employees-to-leave-saudi-arabia">October 26, 2026 3:00 PM</a>
-                            </span>
-                          </div>
-                          <div className="mzb-entry-content">
-                            <div className="mzb-entry-summary">
-                              <p>ஈரான் ஆதரவு ஹூதிகளின் தாக்குதல்கள் சவூதி அரேபியாவின் விமான நிலையங்கள் மற்றும் முக்கிய உள்கட்டமைப்புகள் மீது நடத்தப்பட்டதால், பதற்றம் மேலும் அதிகரிக்கக்கூடும் மற்றும் பயண இடையூறுகள் ஏற்படக்கூடும்</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post magazine-post--pos-left">
-                        <div className="mzb-featured-image none">
-                          <a href="/international-news/an-american-startup-claims-to-have-turned-mercury-into-gold" title="பாதரசத்தைத் தங்கமாக மாற்றிவிட்டதாக கூறும் அமெரிக்க ஸ்டார்ட்அப் நிறுவனம்">
-                            <img decoding="async" src="/site-assets/a8f05d683073a5ad.webp" alt="பாதரசத்தைத் தங்கமாக மாற்றிவிட்டதாக கூறும் அமெரிக்க ஸ்டார்ட்அப் நிறுவனம்" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                          <h3 className="mzb-post-title">
-                            <a href="/international-news/an-american-startup-claims-to-have-turned-mercury-into-gold">பாதரசத்தைத் தங்கமாக மாற்றிவிட்டதாக கூறும் அமெரிக்க ஸ்டார்ட்அப் நிறுவனம்</a>
-                          </h3>
-                          <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                            <span className="mzb-post-date items-center gap-[5px]">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/international-news/an-american-startup-claims-to-have-turned-mercury-into-gold">October 25, 2026 5:00 PM</a>
-                            </span>
-                          </div>
-                          <div className="mzb-entry-content">
-                            <div className="mzb-entry-summary">
-                              <p>பாதரசத்தைத் தங்கமாக மாற்றுவது என்பது மத்திய கால இரசவாதிகளால் உருவாக்கப்பட்ட ஒரு கட்டுக்கதை போலத் தோன்றலாம். ஆனால் சான் பிரான்சிஸ்கோவைச் சேர்ந்த ஒரு தொழில்நுட்ப ஸ்டார்ட்அப் நிறுவனம்,</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post magazine-post--pos-left">
-                        <div className="mzb-featured-image none">
-                          <a href="/international-news/us-crude-oil-exports-fall-due-to-80-million-in-tanker-charges" title="8 கோடி டாலர் டேங்கர் கட்டணங்களினால் அமெரிக்க கச்சா எண்ணெய் ஏற்றுமதி வீழ்ச்சி">
-                            <img decoding="async" src="/site-assets/c07ed97bd894bbf5.webp" alt="8 கோடி டாலர் டேங்கர் கட்டணங்களினால் அமெரிக்க கச்சா எண்ணெய் ஏற்றுமதி வீழ்ச்சி" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                          <h3 className="mzb-post-title">
-                            <a href="/international-news/us-crude-oil-exports-fall-due-to-80-million-in-tanker-charges">8 கோடி டாலர் டேங்கர் கட்டணங்களினால் அமெரிக்க கச்சா எண்ணெய் ஏற்றுமதி வீழ்ச்சி</a>
-                          </h3>
-                          <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                            <span className="mzb-post-date items-center gap-[5px]">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/international-news/us-crude-oil-exports-fall-due-to-80-million-in-tanker-charges">October 25, 2026 10:00 AM</a>
-                            </span>
-                          </div>
-                          <div className="mzb-entry-content">
-                            <div className="mzb-entry-summary">
-                              <p>ஈரான் தொடர்பான மோதலால் உலகளாவிய கப்பல் போக்குவரத்து பாதிக்கப்பட்டுள்ள நிலையில், பசிபிக் பிராந்தியத்திற்கான கச்சா எண்ணெய் கப்பல் (டேங்கர்) வாடகை கட்டணம் சுமார் 8 கோடி டாலர்</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mzb-post magazine-post--pos-left">
-                        <div className="mzb-featured-image none">
-                          <a href="/international-news/chinese-stock-market-downturn-csi-300-index-falls-20-from-its-june-peak" title="சீன பங்குச்சந்தை சரிவு: ஜூன் மாத உச்சத்திலிருந்து 20% சரிந்த CSI 300 குறியீடு">
-                            <img decoding="async" src="/site-assets/0e7c4caba0c3e1fc.webp" alt="சீன பங்குச்சந்தை சரிவு: ஜூன் மாத உச்சத்திலிருந்து 20% சரிந்த CSI 300 குறியீடு" />
-                          </a>
-                        </div>
-                        <div className="mzb-post-content mzb-meta-position--bottom grow [flex-basis:0px]">
-                          <h3 className="mzb-post-title">
-                            <a href="/international-news/chinese-stock-market-downturn-csi-300-index-falls-20-from-its-june-peak">சீன பங்குச்சந்தை சரிவு: ஜூன் மாத உச்சத்திலிருந்து 20% சரிந்த CSI 300 குறியீடு</a>
-                          </h3>
-                          <div className="mzb-post-entry-meta flex-wrap gap-[8px]">
-                            <span className="mzb-post-date items-center gap-[5px]">
-                              <svg className="mzb-icon w-[14px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
-                                <path d="M1.892 12.929h10.214V5.5H1.892v7.429zm2.786-8.822v-2.09a.226.226 0 00-.066-.166.226.226 0 00-.166-.065H3.98a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.022.122.065.166.044.044.1.065.167.065h.465a.226.226 0 00.166-.065.226.226 0 00.066-.167zm5.571 0v-2.09a.226.226 0 00-.065-.166.226.226 0 00-.167-.065h-.464a.226.226 0 00-.167.065.226.226 0 00-.065.167v2.09c0 .067.021.122.065.166.043.044.099.065.167.065h.464a.226.226 0 00.167-.065.226.226 0 00.065-.167zm2.786-.464v9.286c0 .251-.092.469-.276.652a.892.892 0 01-.653.276H1.892a.892.892 0 01-.653-.275.892.892 0 01-.276-.653V3.643c0-.252.092-.47.276-.653a.892.892 0 01.653-.276h.929v-.696c0-.32.113-.593.34-.82.228-.227.501-.34.82-.34h.465c.319 0 .592.113.82.34.227.227.34.5.34.82v.696h2.786v-.696c0-.32.114-.593.34-.82.228-.227.501-.34.82-.34h.465c.32 0 .592.113.82.34.227.227.34.5.34.82v.696h.93c.25 0 .468.092.652.276a.892.892 0 01.276.653z" />
-                              </svg>
-                              <a href="/international-news/chinese-stock-market-downturn-csi-300-index-falls-20-from-its-june-peak">October 24, 2026 3:12 PM</a>
-                            </span>
-                          </div>
-                          <div className="mzb-entry-content">
-                            <div className="mzb-entry-summary">
-                              <p>சீனாவின் பங்குச்சந்தைகள், தொழில்நுட்ப ரீதியாக ‘கரடிச் சந்தை’ (bear market) என்று அழைக்கப்படும் சரிவு நிலையை எட்டியுள்ளன. அந்நாட்டின் முக்கிய குறியீடான CSI 300, ஜூன் மாத</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <Link
+                      to="/books"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-emerald-950 font-bold text-xs hover:bg-accent/90 transition-colors font-tamil"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <span>இப்போதே வாங்க</span>
+                    </Link>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div className="cm-entry-footer" />
-    </article>
-  );
-}
+        </section>
 
-function ImportedAside() {
-  return (
-    <aside className="widget cm-featured-posts cm-featured-posts--style-1 flex-wrap [@media_screen_and_(min-width:48em)]:gap-[20px]" id="colormag_featured_posts_widget-5">
-      <h3 className="cm-widget-title [flex-basis:100%]">
-        <span>Premium</span>
-      </h3>
-      <div className="cm-first-post">
-        <div className="cm-post items-start gap-[12px] [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px] [overflow:hidden]">
-          <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution" title="மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி">
-            <img width="390" height="205" src="/site-assets/3ee9433af3380e18.webp" alt="மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி" title="மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி" decoding="async" loading="lazy" />
-          </a>
-          <div className="cm-post-content self-center max-w-[70%]">
-            <div className="cm-entry-header-meta">
-              <div className="cm-post-categories items-center flex-wrap gap-[10px]">
-                <a href="/category/premium-ta" rel="category tag">பிரீமியம் - தமிழ்</a>
-              </div>
-            </div>
-            <h3 className="cm-entry-title">
-              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution" title="மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி">
-    				மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி			</a>
-            </h3>
-            <div className="cm-below-entry-meta items-center flex-wrap gap-[8px]"><span className="cm-post-date"><a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution" rel="bookmark" title="12:54 pm"><svg className="cm-icon cm-icon--calendar-fill [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.1 6.6v1.6c0 .6-.4 1-1 1H3.9c-.6 0-1-.4-1-1V6.6c0-1.5 1.3-2.8 2.8-2.8h1.7V3c0-.6.4-1 1-1s1 .4 1 1v.8h5.2V3c0-.6.4-1 1-1s1 .4 1 1v.8h1.7c1.5 0 2.8 1.3 2.8 2.8zm-1 4.6H3.9c-.6 0-1 .4-1 1v7c0 1.5 1.3 2.8 2.8 2.8h12.6c1.5 0 2.8-1.3 2.8-2.8v-7c0-.6-.4-1-1-1z" /></svg>{" "}<time className="entry-date items-center align-middle whitespace-nowrap" dateTime="2026-11-11T12:54:17+05:30">November 11, 2026 12:54 PM</time></a></span><span className="cm-author cm-vcard">{"\n\t\t\t"}<svg className="cm-icon [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 7c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5-5-2.2-5-5zm9 7H8c-2.8 0-5 2.2-5 5v2c0 .6.4 1 1 1h16c.6 0 1-.4 1-1v-2c0-2.8-2.2-5-5-5z" /></svg>{"\t\t\t"}<a className="url fn n" href="/author/bloguser" title="Moneypechu Editorial">
-    				Moneypechu Editorial			</a>{"\n\t\t"}</span></div>
-            <div className="cm-entry-summary">
-              <p>செப்டம்பர் காலாண்டில் க்ராக்ஸ் ஒரு வலுவான செயல்திறனை வெளிப்படுத்தியுள்ளது. மேம்பட்டு வரும் சர்வதேசத் தேவை, அதன் முக்கிய காலணி வகைகளின் தொடர்ச்சியான பிரபலம் மற்றும் அதன் ஹேடியூட்</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="cm-posts flex-col gap-[12px] [width:100%] [@media_screen_and_(min-width:48em)]:[flex-basis:100%]">
-        <div className="cm-post items-start gap-[12px] [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px] [overflow:hidden]">
-          <a href="/premium-ta/the-story-of-ai-development-is-microsoft-spending-too-much" title="AI வளர்ச்சிக் கதை: மைக்ரோசாப்ட் அதிகமாகச் செலவு செய்கிறதா?">
-            <img width="130" height="90" src="/site-assets/bb9d902cdcd9345c.webp" alt="AI வளர்ச்சிக் கதை: மைக்ரோசாப்ட் அதிகமாகச் செலவு செய்கிறதா?" title="AI வளர்ச்சிக் கதை: மைக்ரோசாப்ட் அதிகமாகச் செலவு செய்கிறதா?" decoding="async" loading="lazy" srcSet="/site-assets/bb9d902cdcd9345c.webp 130w, /site-assets/0ab9507a38f1262d.webp 392w" sizes="auto, (max-width: 130px) 100vw, 130px" />
-          </a>
-          <div className="cm-post-content self-center max-w-[70%]">
-            <div className="cm-entry-header-meta">
-              <div className="cm-post-categories items-center flex-wrap gap-[10px]">
-                <a href="/category/premium-ta" rel="category tag">பிரீமியம் - தமிழ்</a>
-              </div>
-            </div>
-            <h3 className="cm-entry-title">
-              <a href="/premium-ta/the-story-of-ai-development-is-microsoft-spending-too-much" title="AI வளர்ச்சிக் கதை: மைக்ரோசாப்ட் அதிகமாகச் செலவு செய்கிறதா?">
-    				AI வளர்ச்சிக் கதை: மைக்ரோசாப்ட் அதிகமாகச் செலவு செய்கிறதா?			</a>
-            </h3>
-            <div className="cm-below-entry-meta items-center flex-wrap gap-[8px]"><span className="cm-post-date"><a href="/premium-ta/the-story-of-ai-development-is-microsoft-spending-too-much" rel="bookmark" title="11:53 am"><svg className="cm-icon cm-icon--calendar-fill [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.1 6.6v1.6c0 .6-.4 1-1 1H3.9c-.6 0-1-.4-1-1V6.6c0-1.5 1.3-2.8 2.8-2.8h1.7V3c0-.6.4-1 1-1s1 .4 1 1v.8h5.2V3c0-.6.4-1 1-1s1 .4 1 1v.8h1.7c1.5 0 2.8 1.3 2.8 2.8zm-1 4.6H3.9c-.6 0-1 .4-1 1v7c0 1.5 1.3 2.8 2.8 2.8h12.6c1.5 0 2.8-1.3 2.8-2.8v-7c0-.6-.4-1-1-1z" /></svg>{" "}<time className="entry-date items-center align-middle whitespace-nowrap" dateTime="2026-11-09T11:53:54+05:30">November 9, 2026 11:53 AM</time></a></span><span className="cm-author cm-vcard">{"\n\t\t\t"}<svg className="cm-icon [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 7c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5-5-2.2-5-5zm9 7H8c-2.8 0-5 2.2-5 5v2c0 .6.4 1 1 1h16c.6 0 1-.4 1-1v-2c0-2.8-2.2-5-5-5z" /></svg>{"\t\t\t"}<a className="url fn n" href="/author/bloguser" title="Moneypechu Editorial">
-    				Moneypechu Editorial			</a>{"\n\t\t"}</span></div>
-          </div>
-        </div>
-        <div className="cm-post items-start gap-[12px] [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px] [overflow:hidden]">
-          <a href="/premium-ta/a-major-turning-point-for-tmb-in-the-banking-sector-whats-next" title="TMB-யின் மாபெரும் வங்கித்துறை திருப்புமுனை – அடுத்து என்ன?">
-            <img width="130" height="90" src="/site-assets/c164b8bfb0497fa4.png" alt="TMB-யின் மாபெரும் வங்கித்துறை திருப்புமுனை – அடுத்து என்ன?" title="TMB-யின் மாபெரும் வங்கித்துறை திருப்புமுனை – அடுத்து என்ன?" decoding="async" loading="lazy" srcSet="/site-assets/c164b8bfb0497fa4.png 130w, /site-assets/dc96b2f3695e4cad.png 392w" sizes="auto, (max-width: 130px) 100vw, 130px" />
-          </a>
-          <div className="cm-post-content self-center max-w-[70%]">
-            <div className="cm-entry-header-meta">
-              <div className="cm-post-categories items-center flex-wrap gap-[10px]">
-                <a href="/category/premium-ta" rel="category tag">பிரீமியம் - தமிழ்</a>
-              </div>
-            </div>
-            <h3 className="cm-entry-title">
-              <a href="/premium-ta/a-major-turning-point-for-tmb-in-the-banking-sector-whats-next" title="TMB-யின் மாபெரும் வங்கித்துறை திருப்புமுனை – அடுத்து என்ன?">
-    				TMB-யின் மாபெரும் வங்கித்துறை திருப்புமுனை – அடுத்து என்ன?			</a>
-            </h3>
-            <div className="cm-below-entry-meta items-center flex-wrap gap-[8px]"><span className="cm-post-date"><a href="/premium-ta/a-major-turning-point-for-tmb-in-the-banking-sector-whats-next" rel="bookmark" title="9:00 am"><svg className="cm-icon cm-icon--calendar-fill [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.1 6.6v1.6c0 .6-.4 1-1 1H3.9c-.6 0-1-.4-1-1V6.6c0-1.5 1.3-2.8 2.8-2.8h1.7V3c0-.6.4-1 1-1s1 .4 1 1v.8h5.2V3c0-.6.4-1 1-1s1 .4 1 1v.8h1.7c1.5 0 2.8 1.3 2.8 2.8zm-1 4.6H3.9c-.6 0-1 .4-1 1v7c0 1.5 1.3 2.8 2.8 2.8h12.6c1.5 0 2.8-1.3 2.8-2.8v-7c0-.6-.4-1-1-1z" /></svg>{" "}<time className="entry-date items-center align-middle whitespace-nowrap" dateTime="2026-11-07T09:00:00+05:30">November 7, 2026 9:00 AM</time></a></span><span className="cm-author cm-vcard">{"\n\t\t\t"}<svg className="cm-icon [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 7c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5-5-2.2-5-5zm9 7H8c-2.8 0-5 2.2-5 5v2c0 .6.4 1 1 1h16c.6 0 1-.4 1-1v-2c0-2.8-2.2-5-5-5z" /></svg>{"\t\t\t"}<a className="url fn n" href="/author/bloguser" title="Moneypechu Editorial">
-    				Moneypechu Editorial			</a>{"\n\t\t"}</span></div>
-          </div>
-        </div>
-        <div className="cm-post items-start gap-[12px] [box-shadow:rgba(0,0,0,0.24)_0px_0px_2px_0px] [overflow:hidden]">
-          <a href="/premium-ta/the-fmcg-business-serves-as-the-driving-force-behind-itcs-robust-growth" title="ஐடிசியின் வலுவான வளர்ச்சிக்கு உந்துசக்தியாக விளங்கும் எஃப்எம்சிஜி வணிகம்">
-            <img width="130" height="90" src="/site-assets/6c75cbfb22559cff.webp" alt="ஐடிசியின் வலுவான வளர்ச்சிக்கு உந்துசக்தியாக விளங்கும் எஃப்எம்சிஜி வணிகம்" title="ஐடிசியின் வலுவான வளர்ச்சிக்கு உந்துசக்தியாக விளங்கும் எஃப்எம்சிஜி வணிகம்" decoding="async" loading="lazy" srcSet="/site-assets/6c75cbfb22559cff.webp 130w, /site-assets/5593a6ea7242a1ee.webp 392w" sizes="auto, (max-width: 130px) 100vw, 130px" />
-          </a>
-          <div className="cm-post-content self-center max-w-[70%]">
-            <div className="cm-entry-header-meta">
-              <div className="cm-post-categories items-center flex-wrap gap-[10px]">
-                <a href="/category/premium-ta" rel="category tag">பிரீமியம் - தமிழ்</a>
-              </div>
-            </div>
-            <h3 className="cm-entry-title">
-              <a href="/premium-ta/the-fmcg-business-serves-as-the-driving-force-behind-itcs-robust-growth" title="ஐடிசியின் வலுவான வளர்ச்சிக்கு உந்துசக்தியாக விளங்கும் எஃப்எம்சிஜி வணிகம்">
-    				ஐடிசியின் வலுவான வளர்ச்சிக்கு உந்துசக்தியாக விளங்கும் எஃப்எம்சிஜி வணிகம்			</a>
-            </h3>
-            <div className="cm-below-entry-meta items-center flex-wrap gap-[8px]"><span className="cm-post-date"><a href="/premium-ta/the-fmcg-business-serves-as-the-driving-force-behind-itcs-robust-growth" rel="bookmark" title="9:00 am"><svg className="cm-icon cm-icon--calendar-fill [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.1 6.6v1.6c0 .6-.4 1-1 1H3.9c-.6 0-1-.4-1-1V6.6c0-1.5 1.3-2.8 2.8-2.8h1.7V3c0-.6.4-1 1-1s1 .4 1 1v.8h5.2V3c0-.6.4-1 1-1s1 .4 1 1v.8h1.7c1.5 0 2.8 1.3 2.8 2.8zm-1 4.6H3.9c-.6 0-1 .4-1 1v7c0 1.5 1.3 2.8 2.8 2.8h12.6c1.5 0 2.8-1.3 2.8-2.8v-7c0-.6-.4-1-1-1z" /></svg>{" "}<time className="entry-date items-center align-middle whitespace-nowrap" dateTime="2026-11-05T09:00:00+05:30">November 5, 2026 9:00 AM</time></a></span><span className="cm-author cm-vcard">{"\n\t\t\t"}<svg className="cm-icon [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 7c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5-5-2.2-5-5zm9 7H8c-2.8 0-5 2.2-5 5v2c0 .6.4 1 1 1h16c.6 0 1-.4 1-1v-2c0-2.8-2.2-5-5-5z" /></svg>{"\t\t\t"}<a className="url fn n" href="/author/bloguser" title="Moneypechu Editorial">
-    				Moneypechu Editorial			</a>{"\n\t\t"}</span></div>
-          </div>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-function ImportedAside2() {
-  return (
-    <aside className="widget woocommerce" id="woocommerce_products-2">
-      <h3 className="cm-widget-title">
-        <span>Books</span>
-      </h3>
-      <ul className="product_list_widget">
-        <li><a href="/book/inspired-by-thirty-extraordinary-lives">{"\n\t\t"}<img width="2560" height="1877" src="/site-assets/7da479c167cf31b1.png" alt="Inspired by Thirty Extraordinary Lives - How Great thinkers Shaped My Life" decoding="async" loading="lazy" srcSet="/site-assets/7da479c167cf31b1.png 2560w, /site-assets/eb889b276105bec5.png 300w, /site-assets/4bbac024e3b3ed08.png 1024w, /site-assets/1ddce5f091ad90cb.png 768w, /site-assets/f48046e99acb00ad.png 2048w, /site-assets/3f1ac5fca65494ed.png 800w" sizes="auto, (max-width: 2560px) 100vw, 2560px" />{"\t\t"}<span>Inspired by Thirty Extraordinary Lives - How Great thinkers Shaped My Life</span>{"\n\t"}</a><del aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>600</bdi></span></del> <span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Original price was: ₹600.</span><ins aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>500</bdi></span></ins><span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Current price is: ₹500.</span></li>
-        <li><a href="/book/free-money">{"\n\t\t"}<img width="844" height="633" src="/site-assets/31afdac8e8234565.png" alt="Free Money" decoding="async" loading="lazy" srcSet="/site-assets/31afdac8e8234565.png 844w, /site-assets/b51d1c840fda7af2.png 300w, /site-assets/4617bf44b12a3cd4.png 768w, /site-assets/4ff879ce968b662c.png 800w" sizes="auto, (max-width: 844px) 100vw, 844px" />{"\t\t"}<span>Free Money</span>{"\n\t"}</a><del aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>600</bdi></span></del> <span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Original price was: ₹600.</span><ins aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>500</bdi></span></ins><span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Current price is: ₹500.</span></li>
-        <li><a href="/book/financial-literacy-for-kids-series-2">{"\n\t\t"}<img width="768" height="586" src="/site-assets/5d7953b9e613700b.png" alt="Financial Literacy for Kids – Series 2" decoding="async" loading="lazy" srcSet="/site-assets/5d7953b9e613700b.png 768w, /site-assets/49eb01ee1aeaa643.png 300w" sizes="auto, (max-width: 768px) 100vw, 768px" />{"\t\t"}<span>Financial Literacy for Kids – Series 2</span>{"\n\t"}</a><del aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>500</bdi></span></del> <span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Original price was: ₹500.</span><ins aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>450</bdi></span></ins><span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Current price is: ₹450.</span></li>
-        <li><a href="/book/financial-literacy-for-kids-series-1">{"\n\t\t"}<img width="768" height="586" src="/site-assets/584d3a4180212a65.png" alt="Financial Literacy for Kids – Series 1" decoding="async" loading="lazy" srcSet="/site-assets/584d3a4180212a65.png 768w, /site-assets/41bd74775f36844a.png 300w" sizes="auto, (max-width: 768px) 100vw, 768px" />{"\t\t"}<span>Financial Literacy for Kids – Series 1</span>{"\n\t"}</a><del aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>400</bdi></span></del> <span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Original price was: ₹400.</span><ins aria-hidden="true"><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol" translate="no">₹</span>350</bdi></span></ins><span className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:top-[5px]"}>Current price is: ₹350.</span></li>
-      </ul>
-    </aside>
-  );
-}
-
-function ImportedFooter() {
-  return (
-    <footer className="cm-footer cm-footer-builder" id="cm-footer">
-      <div className="cm-row">
-        <div className="cm-footer-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row">
-              <div className="cm-footer-col flex-col flex-wrap gap-[8px]">
-                <aside className="widget widget_text" id="text-4">
-                  <h3 className="cm-widget-title">
-                    <span>எங்களை பற்றி</span>
-                  </h3>
-                  <div>
-                    <p>நாங்கள் ஆழமான பகுப்பாய்வுகள் மற்றும் முதலீட்டு குறிப்புகளை வழங்குகிறோம். இதனால் ஒவ்வொரு வாசகரும் நிதி முடிவுகளை எளிதாக புரிந்துகொள்ள முடியும். எளிமையான மொழி, நிபுணர்களின் கருத்துரைகள் மூலம் பொருளாதாரம், காப்பீடு, நிதித்துறை மற்றும் உலக சந்தைகளை எளிமை படுத்துகிறோம். இதில் இருக்கும் செய்திகள் அனைத்தும் தகவல் மற்றும் கல்வி நோக்கத்திற்காக மட்டுமே. முதலீடு தொடர்பான முடிவுகளை எடுப்பதற்கு முன் அங்கீகாரம் பெற்ற தகுதிவாய்ந்த நிதி ஆலோசகரை அணுகவும்…</p>
-                  </div>
-                </aside>
-                <aside className="widget_text widget" id="custom_html-8">
-                  <div>
-                    <div className="social-icons footer-social-icons gap-[14px]"><a href="https://www.facebook.com/MoneyPechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-facebook" />{"\n\t\t\t\t"}</a><a href="https://x.com/PechuMoney" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-x-twitter" />{"\n\t\t\t\t"}</a><a href="https://www.instagram.com/moneypechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-square-instagram" />{"\n\t\t\t\t"}</a><a href="/youtube-channels" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-youtube" />{"\n\t\t\t\t"}</a></div>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-footer-col flex-col flex-wrap gap-[8px]">
-                <aside className="widget" id="nav_menu-2">
-                  <h3 className="cm-widget-title">
-                    <span>பயனுள்ள இணைப்புகள்</span>
-                  </h3>
-                  <div>
-                    <ul className="menu" id="menu-footer-menu">
-                      <li className="menu-item" id="menu-item-35242">
-                        <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35243">
-                        <a href="/international-news">சர்வதேச செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35244">
-                        <a href="/premium">பிரீமியம்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35400">
-                        <a href="/books">புத்தகங்கள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-41652">
-                        <a href="/pricing">Pricing</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35309">
-                        <a href="/archives">Archives</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36431">
-                        <a href="/privacy-policy">Privacy Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36430">
-                        <a href="/terms-conditions">Terms &amp; Conditions</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36428">
-                        <a href="/shipping-policy">Shipping Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36429">
-                        <a href="/refund-cancellation-policy">Refund &amp; Cancellation Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36688">
-                        <a href="/contact-us">Contact Us</a>
-                      </li>
-                    </ul>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-footer-col flex-col flex-wrap gap-[8px]">
-                <aside className="widget" id="recent-posts-3">
-                  <h3 className="cm-widget-title">
-                    <span>சமீபத்திய பதிவுகள்</span>
-                  </h3>
-                  <ul>
-                    <li>
-                      <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                    </li>
-                    <li>
-                      <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                    </li>
-                    <li>
-                      <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                    </li>
-                    <li>
-                      <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                    </li>
-                    <li>
-                      <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                    </li>
-                  </ul>
-                </aside>
-                <aside className="widget_text widget" id="custom_html-6">
-                  <div />
-                </aside>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="cm-footer-bottom-row">
-          <div className="cm-container">
-            <div className="cm-bottom-row">
-              <div className="cm-footer-col flex-col flex-wrap gap-[8px]">
-                <div className="cm-copyright copyright">
-                  <p>Copyright © 2026 Corona Creative Solutions Private Limited.</p>
+        {/* PILLAR 1: FEATURED BOOKSTORE */}
+        <section className="py-14 md:py-20 bg-background border-b border-border/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Section Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-primary tracking-wide uppercase">
+                  <BookOpen className="w-4 h-4 text-accent" />
+                  <span>ஆனந்த் சீனிவாசன் புத்தகங்கள் • Author Storefront</span>
                 </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground font-tamil tracking-tight">
+                  பிரபலமான நிதி நூல்கள்
+                </h2>
+                <p className="text-sm text-muted-foreground font-tamil max-w-xl">
+                  பங்குச் சந்தை மற்றும் சேமிப்பை முறையாகக் கற்றுத் தரும் புத்தகங்கள். உங்கள் வீட்டு முகவரிக்கே நேரடியாக டெலிவரி.
+                </p>
               </div>
-              <div className="cm-footer-col cm-footer-bottom-2-col flex-col flex-wrap gap-[8px]">
+
+              <Link
+                to="/books"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary/30 hover:bg-primary/5 text-primary text-sm font-bold font-tamil transition-all self-start md:self-auto"
+              >
+                <span>அனைத்து புத்தகங்களையும் பார்க்க</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Featured Book Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {featuredBooks.map((book) => (
+                <div
+                  key={book.id}
+                  className="group flex flex-col justify-between rounded-2xl bg-card border border-border/80 p-5 shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300"
+                >
+                  <div>
+                    {/* Book Cover */}
+                    <div className="relative aspect-4/3 w-full rounded-xl overflow-hidden bg-secondary/30 mb-4 p-2 flex items-center justify-center">
+                      {book.badge && (
+                        <span className="absolute top-2.5 left-2.5 z-10 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-accent text-emerald-950 shadow-xs">
+                          {book.badge}
+                        </span>
+                      )}
+                      <img
+                        src={book.image}
+                        alt={book.title}
+                        loading="lazy"
+                        className="h-full w-auto max-h-43.75 object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+
+                    <span className="text-[11px] font-semibold text-primary font-tamil">
+                      {book.categoryTa}
+                    </span>
+
+                    <h3 className="text-base font-bold text-foreground font-tamil leading-snug line-clamp-2 min-h-11.5 mt-1 group-hover:text-primary transition-colors">
+                      {book.title}
+                    </h3>
+
+                    <p className="text-xs text-muted-foreground mt-0.5 mb-2">By {book.author}</p>
+
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
+                      <div className="flex items-center text-accent">
+                        <Star className="w-3.5 h-3.5 fill-current" />
+                        <span className="ml-1 font-bold text-foreground text-xs">{book.rating}</span>
+                      </div>
+                      <span>•</span>
+                      <span className="text-[11px]">({book.reviewsCount} வாசகர்கள்)</span>
+                    </div>
+
+                    <p className="text-xs text-muted-foreground font-tamil leading-relaxed line-clamp-2 mb-4">
+                      {book.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-border/60">
+                    <div className="flex items-baseline justify-between mb-3">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-2xl font-black text-primary font-sans">
+                          ₹{book.price}
+                        </span>
+                        {book.originalPrice && book.originalPrice > book.price && (
+                          <span className="text-xs text-muted-foreground line-through font-sans">
+                            ₹{book.originalPrice}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs text-emerald-600 font-semibold font-tamil">
+                        இருப்பில் உள்ளது
+                      </span>
+                    </div>
+
+                    <a
+                      href={`/cart?add-to-cart=${book.cartId}`}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary text-primary-foreground font-bold text-xs sm:text-sm hover:bg-primary/90 transition-all font-tamil shadow-sm hover:shadow-md cursor-pointer"
+                    >
+                      <ShoppingBag className="w-4 h-4 text-accent" />
+                      <span>கார்ட்டில் சேர்க்க (Add to Cart)</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FINANCIAL TOPICS GRID */}
+        <section className="py-14 bg-secondary/30 border-b border-border/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+              <span className="text-xs font-bold text-primary uppercase tracking-wider">
+                கற்றல் பிரிவுகள் • Core Topics
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground font-tamil">
+                நிதி விழிப்புணர்வு பாடங்கள்
+              </h2>
+              <p className="text-sm text-muted-foreground font-tamil">
+                உங்கள் வாழ்க்கைக்குத் தேவையான முக்கிய நிதிப் பாடங்களை முறைப்படி அறியுங்கள்.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="bg-card p-6 rounded-2xl border border-border/80 shadow-xs hover:border-primary/50 transition-all space-y-3">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <TrendingUp className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold font-tamil">பங்குச் சந்தை (Stocks)</h3>
+                <p className="text-xs text-muted-foreground font-tamil leading-relaxed">
+                  நீண்டகால முதலீடு, நிறுவனங்களின் பேலன்ஸ் ஷீட் ஆய்வு மற்றும் பங்குத் தேர்வு உத்திகள்.
+                </p>
+              </div>
+
+              <div className="bg-card p-6 rounded-2xl border border-border/80 shadow-xs hover:border-primary/50 transition-all space-y-3">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <PieChart className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold font-tamil">மியூச்சுவல் ஃபண்ட் & SIP</h3>
+                <p className="text-xs text-muted-foreground font-tamil leading-relaxed">
+                  குறைந்த இடரில் சீரான செல்வ வளர்ச்சியை உருவாக்கும் மாதாந்திர முதலீட்டுத் திட்டங்கள்.
+                </p>
+              </div>
+
+              <div className="bg-card p-6 rounded-2xl border border-border/80 shadow-xs hover:border-primary/50 transition-all space-y-3">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <Coins className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold font-tamil">தங்கம் & ரியல் எஸ்டேட்</h3>
+                <p className="text-xs text-muted-foreground font-tamil leading-relaxed">
+                  பணவீக்கத்திலிருந்து பாதுகாக்கும் முதலீடுகளான தங்கம் மற்றும் அசையா சொத்துகளின் உண்மை நிலவரம்.
+                </p>
+              </div>
+
+              <div className="bg-card p-6 rounded-2xl border border-border/80 shadow-xs hover:border-primary/50 transition-all space-y-3">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <Award className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold font-tamil">குழந்தைகளுக்கான நிதி</h3>
+                <p className="text-xs text-muted-foreground font-tamil leading-relaxed">
+                  சிறுவயதிலேயே சேமிப்பு மற்றும் பணப் பழக்கத்தை குழந்தைகளிடம் வளர்க்கும் சிறப்பு பயிற்சிகள்.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PILLAR 2: FINANCIAL CONTENT & LATEST INSIGHTS */}
+        <section id="financial-content" className="py-14 md:py-20 bg-background border-b border-border/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-primary tracking-wide uppercase">
+                  <TrendingUp className="w-4 h-4 text-accent" />
+                  <span>சந்தை ஆய்வுகள் • Financial Intelligence</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground font-tamil tracking-tight">
+                  சமீபத்திய பொருளாதாரக் கட்டுரைகள்
+                </h2>
+                <p className="text-sm text-muted-foreground font-tamil max-w-xl">
+                  உள்நாட்டு மற்றும் சர்வதேச பங்குச் சந்தை நிலவரங்கள் குறித்த எளிய, நேரடி தமிழ் அலசல்கள்.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <Link
+                  to="/national-news"
+                  className="px-4 py-2 rounded-lg border border-border text-foreground hover:bg-secondary text-xs sm:text-sm font-semibold font-tamil transition-colors"
+                >
+                  உள்நாட்டு செய்திகள்
+                </Link>
+                <Link
+                  to="/international-news"
+                  className="px-4 py-2 rounded-lg border border-border text-foreground hover:bg-secondary text-xs sm:text-sm font-semibold font-tamil transition-colors"
+                >
+                  சர்வதேச செய்திகள்
+                </Link>
+              </div>
+            </div>
+
+            {/* Articles Grid - Properly Aligned Tamil Typography */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {articlesData.map((article) => (
+                <article
+                  key={article.id}
+                  className="group flex flex-col justify-between bg-card rounded-2xl border border-border/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300"
+                >
+                  <div>
+                    {/* Article Thumbnail */}
+                    <div className="relative aspect-16/10 w-full overflow-hidden bg-secondary/40">
+                      <img
+                        src={article.image}
+                        alt={article.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-primary/90 text-primary-foreground text-[11px] font-bold font-tamil shadow-xs">
+                        {article.categoryTa}
+                      </span>
+                    </div>
+
+                    {/* Content Details */}
+                    <div className="p-5 space-y-2.5">
+                      <div className="flex items-center gap-2 text-[11px] text-muted-foreground font-sans">
+                        <span>{article.date}</span>
+                        <span>•</span>
+                        <span>{article.readTime}</span>
+                      </div>
+
+                      {/* Title: Proper Tamil Font & Leading */}
+                      <h3 className="text-base sm:text-lg font-bold text-foreground font-tamil leading-relaxed group-hover:text-primary transition-colors text-left line-clamp-2">
+                        <Link to={article.slug}>{article.title}</Link>
+                      </h3>
+
+                      {/* Excerpt: Proper Tamil Font & Leading */}
+                      <p className="text-xs sm:text-sm text-muted-foreground font-tamil leading-relaxed text-left line-clamp-3">
+                        {article.excerpt}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Read More Link */}
+                  <div className="px-5 pb-5 pt-2">
+                    <Link
+                      to={article.slug}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-accent transition-colors font-tamil"
+                    >
+                      <span>முழுமையாக படிக்க</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* YOUTUBE NETWORK SECTION */}
+        <section className="py-14 bg-linear-to-b from-secondary/40 to-background border-b border-border/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 uppercase tracking-wider">
+                <Youtube className="w-4 h-4" />
+                இலவச நிதி வீடியோக்கள் • YouTube Ecosystem
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground font-tamil">
+                Money Pechu வீடியோ தளங்கள்
+              </h2>
+              <p className="text-sm text-muted-foreground font-tamil">
+                தினமும் பங்குச் சந்தை ஆய்வு, தங்க விலை நிலவரம் மற்றும் நிதி வழிகாட்டல் வீடியோக்களைப் பாருங்கள்.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <a
+                href="https://www.youtube.com/@MoneyPechu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-5 rounded-2xl bg-card border border-border/80 shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
+              >
                 <div>
-                  <p>
-                    <img style={{ height: "auto" }} src="/site-assets/6b7cb42b0bf48f4a-fdd397dd60c99c5d8276fc6e3bd4d902.png" alt="Payment Logos" width="250" />
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold text-red-600 bg-red-50 dark:bg-red-950/40 px-2.5 py-1 rounded-full">
+                      Tamil Primary
+                    </span>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-red-600" />
+                  </div>
+                  <h3 className="text-base font-bold font-tamil group-hover:text-red-600 transition-colors">
+                    Money Pechu
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1 font-tamil">
+                    தினசரி பங்குச் சந்தை நிலவரம், தங்கம் மற்றும் பொருளாதார ஆய்வுகள்.
                   </p>
                 </div>
-              </div>
+                <div className="mt-4 pt-3 border-t border-border/50 text-xs font-semibold text-red-600 flex items-center gap-1">
+                  <span>சேனலைப் பார்க்க →</span>
+                </div>
+              </a>
+
+              <a
+                href="https://www.youtube.com/@MakkalPechu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-5 rounded-2xl bg-card border border-border/80 shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold text-red-600 bg-red-50 dark:bg-red-950/40 px-2.5 py-1 rounded-full">
+                      Social & Awareness
+                    </span>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-red-600" />
+                  </div>
+                  <h3 className="text-base font-bold font-tamil group-hover:text-red-600 transition-colors">
+                    Makkal Pechu
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1 font-tamil">
+                    மக்கள் நலன், சமூகப் பொருளாதாரம் மற்றும் விழிப்புணர்வுக் கருத்துகள்.
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-border/50 text-xs font-semibold text-red-600 flex items-center gap-1">
+                  <span>சேனலைப் பார்க்க →</span>
+                </div>
+              </a>
+
+              <a
+                href="https://www.youtube.com/@MoneyMaatalu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-5 rounded-2xl bg-card border border-border/80 shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold text-red-600 bg-red-50 dark:bg-red-950/40 px-2.5 py-1 rounded-full">
+                      Telugu
+                    </span>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-red-600" />
+                  </div>
+                  <h3 className="text-base font-bold group-hover:text-red-600 transition-colors">
+                    Money Maatalu – Telugu
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Financial literacy and market updates presented in Telugu.
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-border/50 text-xs font-semibold text-red-600 flex items-center gap-1">
+                  <span>View Channel →</span>
+                </div>
+              </a>
+
+              <a
+                href="https://www.youtube.com/@MoneyMaatu-Kannada"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-5 rounded-2xl bg-card border border-border/80 shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold text-red-600 bg-red-50 dark:bg-red-950/40 px-2.5 py-1 rounded-full">
+                      Kannada
+                    </span>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-red-600" />
+                  </div>
+                  <h3 className="text-base font-bold group-hover:text-red-600 transition-colors">
+                    Money Maatu – Kannada
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Complete personal finance guidance for Kannada investors.
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-border/50 text-xs font-semibold text-red-600 flex items-center gap-1">
+                  <span>View Channel →</span>
+                </div>
+              </a>
             </div>
           </div>
-        </div>
-      </div>
-    </footer>
+        </section>
+
+        {/* FINANCIAL WISDOM QUOTE */}
+        <section className="py-12 bg-card">
+          <div className="max-w-4xl mx-auto px-4 text-center space-y-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent font-sans">
+              ஆனந்த் சீனிவாசன் அவர்களின் நிதி மந்திரம்
+            </span>
+            <blockquote className="text-lg sm:text-2xl font-bold font-tamil text-foreground leading-relaxed">
+              &ldquo;பணம் சம்பாதிப்பதை விட, சம்பாதித்த பணத்தைப் பாதுகாத்து அதை நமக்காக வேலை செய்ய வைப்பதே உண்மையான செல்வம்.&rdquo;
+            </blockquote>
+            <p className="text-xs text-muted-foreground font-sans">
+              — Anand Srinivasan, Economist & Author of Bestselling Financial Guides
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
-}
-
-
-function useImportedLayout() {
-  useEffect(() => {
-    const scrollingAreas = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-root]"));
-    const scrollTop = () =>
-      scrollingAreas.find(
-        (node) =>
-          node.clientHeight > 0 &&
-          node.scrollHeight > node.clientHeight &&
-          /^(auto|scroll)$/.test(getComputedStyle(node).overflowY),
-      )?.scrollTop ?? window.scrollY;
-    const scrollHeaders = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-header]"))
-      .slice(0, 128)
-      .flatMap((node) => {
-        try {
-          const states = JSON.parse(node.dataset["siteImportScrollHeader"] || "{}");
-          if (!states || typeof states !== "object") return [];
-          for (const key of ["desktop", "mobile"]) {
-            const state = states[key];
-            if (
-              !state ||
-              !Array.isArray(state.added) ||
-              !Array.isArray(state.removed) ||
-              state.added.length + state.removed.length > 32
-            )
-              delete states[key];
-          }
-          return [
-            {
-              node,
-              states,
-              original: new Set(node.classList),
-              originalFill: node.getAttribute("fill"),
-              transform: node.style.getPropertyValue("transform"),
-              priority: node.style.getPropertyPriority("transform"),
-            },
-          ];
-        } catch {
-          return [];
-        }
-      });
-    function syncScrollHeaders(reset = false) {
-      for (const { node, states, original, originalFill, transform, priority } of scrollHeaders) {
-        if (!reset && node.getAttribute("data-import-menu-open") === "true") continue;
-        const state = states[innerWidth < 768 ? "mobile" : "desktop"];
-        if ([states.desktop, states.mobile].some((entry) => entry && Object.hasOwn(entry, "fill"))) {
-          if (originalFill === null) node.removeAttribute("fill");
-          else node.setAttribute("fill", originalFill);
-        }
-        if (states.desktop?.transform || states.mobile?.transform) {
-          if (transform) node.style.setProperty("transform", transform, priority);
-          else node.style.removeProperty("transform");
-        }
-        for (const value of [states.desktop, states.mobile].filter(Boolean) as {
-          added: string[];
-          removed: string[];
-        }[]) {
-          for (const token of [...(value.added || []), ...(value.removed || [])]) {
-            if (typeof token !== "string" || !token || /\s/.test(token)) continue;
-            node.classList.toggle(token, original.has(token));
-          }
-        }
-        if (reset || !state || !Number.isFinite(state.threshold) || scrollTop() < state.threshold) continue;
-        let until = state.until;
-        if (
-          typeof state.untilAnchor === "string" &&
-          /^\d$/.test(state.untilAnchor) &&
-          Number.isFinite(state.untilProgress) &&
-          Math.abs(state.untilProgress) <= 2
-        ) {
-          const anchor = document.querySelector<HTMLElement>(
-            '[data-site-import-header-end="' + state.untilAnchor + '"]',
-          );
-          if (anchor) until = anchor.getBoundingClientRect().top + scrollTop() + innerHeight * state.untilProgress;
-        }
-        if (Number.isFinite(until) && scrollTop() >= until) continue;
-        if (state.fill === null) node.removeAttribute("fill");
-        else if (typeof state.fill === "string" && state.fill.length <= 256 && !/url\(/i.test(state.fill))
-          node.setAttribute("fill", state.fill);
-        if (
-          typeof state.transform === "string" &&
-          state.transform.length <= 128 &&
-          CSS.supports("transform", state.transform)
-        )
-          node.style.setProperty("transform", state.transform, "important");
-        for (const token of state.added || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.add(token);
-        for (const token of state.removed || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.remove(token);
-      }
-    }
-    const handleScroll = () => {
-      syncScrollHeaders();
-    };
-    function resizeSummaries() {
-      syncScrollHeaders();
-    }
-    document.addEventListener("load", handleScroll, true);
-    resizeSummaries();
-    const parallaxFrame = requestAnimationFrame(handleScroll);
-    window.addEventListener("resize", resizeSummaries);
-    document.addEventListener("scroll", handleScroll, { passive: true, capture: true });
-    return () => {
-      cancelAnimationFrame(parallaxFrame);
-      syncScrollHeaders(true);
-      document.removeEventListener("load", handleScroll, true);
-      window.removeEventListener("resize", resizeSummaries);
-      document.removeEventListener("scroll", handleScroll, true);
-    };
-  }, []);
 }
