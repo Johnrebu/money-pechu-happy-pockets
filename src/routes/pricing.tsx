@@ -1,3 +1,5 @@
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import type { CSSProperties } from "react";
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -16,7 +18,7 @@ function Index() {
       <style>{capturedCSS}</style>
       <div className="site [max-width:100%] [@media_screen_and_(max-width:1190px)]:[width:100%]" id="page">
         <a className={"screen-reader-text wrap-normal! absolute! [overflow:hidden] [&:focus]:left-[5px] [&:focus]:top-[5px] [&:focus]:[z-index:100000]"} href="#main">Skip to content</a>
-        <ImportedHeader />
+        <Header />
         <div className="cm-content" id="cm-content">
           <div className="cm-container">
             <div className="cm-row gap-y-[60px]">
@@ -28,7 +30,7 @@ function Index() {
             </div>
           </div>
         </div>
-        <ImportedFooter />
+        <Footer />
         <a style={{ display: "none" }} href="#cm-masthead" id="scroll-up">
           <i className="fa fa-chevron-up items-center justify-center w-[48px]" />
         </a>

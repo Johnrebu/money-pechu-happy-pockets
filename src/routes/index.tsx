@@ -1,546 +1,180 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, PlayCircle, ShieldCheck, Sprout, TrendingUp } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { booksData } from "@/data/books";
+import { ArticleCard, CategoryTag } from "@/components/brand/ArticleCard";
 import { articlesData } from "@/data/articles";
-import {
-  BookOpen,
-  ShoppingBag,
-  TrendingUp,
-  Award,
-  Star,
-  ArrowRight,
-  Youtube,
-  Sparkles,
-  PieChart,
-  Coins,
-  ExternalLink,
-  ShieldCheck,
-  CheckCircle2,
-} from "lucide-react";
+import { booksData } from "@/data/books";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      {
-        title: "Money Pechu | Clear, Practical Financial Literacy & Bestselling Books",
-      },
-      {
-        name: "description",
-        content:
-          "Clear, practical financial literacy, stock market insights, and bestselling personal finance books in Tamil and English by Anand Srinivasan.",
-      },
+      { title: "Money Pechu | தமிழ் நிதிச் செய்திகள் & நிதி விழிப்புணர்வு" },
+      { name: "description", content: "Independent Tamil financial journalism: domestic and global business news, market analysis, premium insights and books by Money Pechu." },
+      { property: "og:title", content: "Money Pechu — Tamil Financial Journalism" },
+      { property: "og:description", content: "Domestic & global business news, market analysis and financial literacy in Tamil and English." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: IndexPage,
 });
 
+const globalCats = ["Global Markets", "Gold & Commodities"];
+
+function SectionHead({ ta, en, to }: { ta: string; en: string; to?: string }) {
+  return (
+    <div className="mb-8 flex items-end justify-between border-b-2 border-foreground pb-3">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-primary">{en}</p>
+        <h2 className="mt-1 font-display text-3xl font-bold">{ta}</h2>
+      </div>
+      {to && <Link to={to} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-primary">அனைத்தும் <ArrowRight className="h-4 w-4" /></Link>}
+    </div>
+  );
+}
+
 function IndexPage() {
-  const featuredBooks = booksData.filter((b) => b.featured).slice(0, 6);
+  const [lead, ...rest] = articlesData;
+  const domestic = articlesData.filter((a) => !globalCats.includes(a.category));
+  const global = articlesData.filter((a) => globalCats.includes(a.category));
+  const books = booksData.slice(0, 4);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111827]">
+    <div className="min-h-screen bg-background">
       <Header />
-
-      <main className="flex-1">
-        {/* HERO SECTION - Pure White with Clean Fintech Accents */}
-        <section className="relative overflow-hidden bg-white pt-12 pb-16 md:pt-16 md:pb-24 border-b border-[#E5E7EB]">
-          {/* Subtle Fintech Glow */}
-          <div className="absolute top-0 right-1/4 -z-10 w-96 h-96 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-10 -z-10 w-72 h-72 bg-emerald-50/60 rounded-full blur-2xl pointer-events-none" />
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Column: Hero Text */}
-              <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold tracking-wide shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>நேர்மையான • எளிய • நடைமுறை நிதி விழிப்புணர்வு</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#111827] font-tamil leading-[1.25]">
-                  அனைத்து தலைமுறையினருக்கும்{" "}
-                  <span className="text-emerald-600 underline decoration-emerald-300 decoration-wavy underline-offset-8">
-                    நடைமுறை நிதி அறிவு
-                  </span>
-                </h1>
-
-                <p className="text-base sm:text-lg text-gray-600 font-tamil leading-[1.75] max-w-2xl mx-auto lg:mx-0">
-                  பங்குச் சந்தை, மியூச்சுவல் ஃபண்ட், தங்கம் மற்றும் நீண்டகால முதலீடுகளை எளிய தமிழில் கற்றுக் கொள்ளுங்கள். பொருளாதார நிபுணர் <strong>ஆனந்த் சீனிவாசன்</strong> அவர்களின் 25+ ஆண்டுகால அனுபவ வழிகாட்டல்.
-                </p>
-
-                {/* CTAs */}
-                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
-                  <Link
-                    to="/books"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary text-white font-bold hover:bg-emerald-600 transition-all font-tamil shadow-sm hover:shadow-md cursor-pointer"
-                  >
-                    <BookOpen className="w-5 h-5 text-white" />
-                    <span>புத்தகங்கள் வாங்க (Buy Books)</span>
-                  </Link>
-
-                  <a
-                    href="#financial-content"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-[#E5E7EB] hover:bg-gray-50 text-[#111827] font-semibold transition-all font-tamil cursor-pointer shadow-xs"
-                  >
-                    <span>சந்தை கட்டுரைகள் படிக்க</span>
-                    <ArrowRight className="w-4 h-4 text-emerald-600" />
-                  </a>
-                </div>
-
-                {/* Trust Metrics Bar */}
-                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5E7EB] max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#111827] font-sans">1M+</div>
-                    <div className="text-xs text-gray-500 font-tamil leading-relaxed">சமூக வாசகர்கள்</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-sans">12+</div>
-                    <div className="text-xs text-gray-500 font-tamil leading-relaxed">வெளியான நிதி நூல்கள்</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#111827] font-sans">25+</div>
-                    <div className="text-xs text-gray-500 font-tamil leading-relaxed">ஆண்டுகால அனுபவம்</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Hero Spotlight Bordered Card */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-md bg-white p-6 sm:p-8 rounded-3xl border border-[#E5E7EB] shadow-xl hover:shadow-2xl transition-all duration-300">
-                  <div className="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
-                    Bestseller
-                  </div>
-
-                  <div className="flex items-center gap-3 mb-5">
-                    <img
-                      src="/site-assets/bab42595798c9695.png"
-                      alt="சாதாரண பங்கு, அசாதாரண லாபம்"
-                      className="h-28 w-auto object-contain drop-shadow-md rounded"
-                    />
-                    <img
-                      src="/site-assets/9d1d3f267e6656ce.png"
-                      alt="Ordinary Stocks Extraordinary Profits"
-                      className="h-28 w-auto object-contain drop-shadow-md rounded"
-                    />
-                  </div>
-
-                  <h3 className="text-lg font-bold text-[#111827] font-tamil leading-[1.75]">
-                    சாதாரண பங்கு, அசாதாரண லாபம் & Ordinary Stocks
-                  </h3>
-                  <p className="text-xs text-gray-600 mt-1 mb-4 font-tamil leading-[1.75]">
-                    பங்குச் சந்தையில் சாமானிய முதலீட்டாளர்கள் நிலையான செல்வத்தை ஈட்ட உதவும் இருமொழி வழிகாட்டி நூல்கள்.
-                  </p>
-
-                  <div className="flex items-center justify-between pt-4 border-t border-[#E5E7EB]">
-                    <div>
-                      <span className="text-2xl font-black text-emerald-600 font-sans">₹400</span>
-                      <span className="text-xs text-gray-500 ml-1.5 font-tamil">அசல் பதிப்பு</span>
-                    </div>
-                    <Link
-                      to="/books"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white font-bold text-xs hover:bg-emerald-600 transition-colors font-tamil shadow-xs"
-                    >
-                      <ShoppingBag className="w-3.5 h-3.5" />
-                      <span>இப்போதே வாங்க</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* PILLAR 1: FEATURED BOOKSTORE - Light Grey Alternate Section */}
-        <section className="py-14 md:py-20 bg-[#F9FAFB] border-b border-[#E5E7EB]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Section Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 tracking-wide uppercase">
-                  <BookOpen className="w-4 h-4 text-emerald-600" />
-                  <span>ஆனந்த் சீனிவாசன் புத்தகங்கள் • Author Storefront</span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] font-tamil tracking-tight">
-                  பிரபலமான நிதி நூல்கள்
-                </h2>
-                <p className="text-sm text-gray-600 font-tamil leading-[1.75] max-w-xl">
-                  பங்குச் சந்தை மற்றும் சேமிப்பை முறையாகக் கற்றுத் தரும் புத்தகங்கள். உங்கள் வீட்டு முகவரிக்கே நேரடியாக டெலிவரி.
-                </p>
-              </div>
-
-              <Link
-                to="/books"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-emerald-500 text-[#111827] hover:text-emerald-600 text-sm font-bold font-tamil transition-all self-start md:self-auto shadow-xs"
-              >
-                <span>அனைத்து புத்தகங்களையும் பார்க்க</span>
-                <ArrowRight className="w-4 h-4" />
+      <main>
+        {/* Hero */}
+        <section className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-12 lg:py-16">
+          <div className="lg:col-span-5 flex flex-col justify-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-secondary">Money Pechu · மணி பேச்சு</p>
+            <h1 className="mt-4 font-display text-4xl font-bold leading-[1.1] md:text-5xl">
+              Simplify Finance in <span className="text-primary">Tamil</span> and English
+            </h1>
+            <p className="mt-5 font-tamil text-base text-muted-foreground">
+              சுயாதீனமான நிதி இதழியல் மற்றும் பாரபட்சமற்ற ஆய்வு — சிறு முதலீட்டாளர்கள், தொழில்முனைவோர் மற்றும் குடும்பங்களுக்காக.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/national-news" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+                சமீபத்திய செய்திகள் <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/youtube-channels" className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm font-semibold hover:bg-foreground hover:text-background">
+                <PlayCircle className="h-4 w-4" /> Watch Market Update
               </Link>
             </div>
+            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6">
+              {[[ShieldCheck, "Trust.", "Independent"], [TrendingUp, "Growth.", "Insights that compound"], [Sprout, "Wealth.", "For every investor"]].map(([I, t, s]) => {
+                const Icon = I as typeof ShieldCheck;
+                return <div key={t as string}><Icon className="h-5 w-5 text-primary" /><p className="mt-2 text-sm font-bold">{t as string}</p><p className="text-xs text-muted-foreground">{s as string}</p></div>;
+              })}
+            </div>
+          </div>
+          {lead && (
+            <a href={`https://moneypechu.com${lead.slug}`} target="_blank" rel="noopener noreferrer" className="group lg:col-span-7">
+              <div className="aspect-[16/10] overflow-hidden bg-muted">
+                <img src={lead.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div className="mt-4 flex items-center gap-2"><CategoryTag tone="bear">Top Story</CategoryTag><CategoryTag>{lead.categoryTa}</CategoryTag></div>
+              <h2 className="mt-3 font-tamil text-2xl font-bold leading-snug group-hover:text-primary md:text-3xl">{lead.title}</h2>
+              <p className="mt-2 font-tamil text-muted-foreground line-clamp-2">{lead.excerpt}</p>
+              <p className="mt-2 text-xs text-muted-foreground">{lead.date} · {lead.readTime}</p>
+            </a>
+          )}
+        </section>
 
-            {/* Featured Book Cards - Bordered Clean White Cards with Hover Elevation */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-              {featuredBooks.map((book) => (
-                <div
-                  key={book.id}
-                  className="group flex flex-col justify-between rounded-2xl bg-white border border-[#E5E7EB] p-6 shadow-xs hover:shadow-xl hover:border-emerald-500/50 transition-all duration-300"
-                >
-                  <div>
-                    {/* Book Cover */}
-                    <div className="relative aspect-4/3 w-full rounded-xl overflow-hidden bg-[#F9FAFB] border border-[#E5E7EB]/60 mb-4 p-2 flex items-center justify-center">
-                      {book.badge && (
-                        <span className="absolute top-2.5 left-2.5 z-10 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500 text-white shadow-xs">
-                          {book.badge}
-                        </span>
-                      )}
-                      <img
-                        src={book.image}
-                        alt={book.title}
-                        loading="lazy"
-                        className="h-full w-auto max-h-43.75 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
+        {/* Domestic */}
+        <section className="mx-auto max-w-7xl px-4 py-12">
+          <SectionHead ta="உள்நாட்டு செய்திகள்" en="Domestic News" to="/national-news" />
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {domestic.slice(0, 6).map((a) => <ArticleCard key={a.id} article={a} />)}
+          </div>
+        </section>
 
-                    <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 font-tamil">
-                      {book.categoryTa}
-                    </span>
-
-                    <h3 className="text-base font-bold text-[#111827] font-tamil leading-[1.75] line-clamp-2 min-h-11.5 mt-2 group-hover:text-emerald-600 transition-colors">
-                      {book.title}
-                    </h3>
-
-                    <p className="text-xs text-gray-500 mt-0.5 mb-2">By {book.author}</p>
-
-                    <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-3">
-                      <div className="flex items-center text-amber-500">
-                        <Star className="w-3.5 h-3.5 fill-current" />
-                        <span className="ml-1 font-bold text-[#111827] text-xs">{book.rating}</span>
-                      </div>
-                      <span>•</span>
-                      <span className="text-[11px]">({book.reviewsCount} வாசகர்கள்)</span>
-                    </div>
-
-                    <p className="text-xs text-gray-600 font-tamil leading-[1.75] line-clamp-2 mb-4">
-                      {book.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#E5E7EB]">
-                    <div className="flex items-baseline justify-between mb-3">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-2xl font-black text-emerald-600 font-sans">
-                          ₹{book.price}
-                        </span>
-                        {book.originalPrice && book.originalPrice > book.price && (
-                          <span className="text-xs text-gray-400 line-through font-sans">
-                            ₹{book.originalPrice}
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs text-emerald-700 font-semibold font-tamil">
-                        இருப்பில் உள்ளது
-                      </span>
-                    </div>
-
-                    <a
-                      href={`/cart?add-to-cart=${book.cartId}`}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary text-white font-bold text-xs sm:text-sm hover:bg-emerald-600 transition-all font-tamil shadow-xs hover:shadow-md cursor-pointer"
-                    >
-                      <ShoppingBag className="w-4 h-4" />
-                      <span>கார்ட்டில் சேர்க்க (Add to Cart)</span>
-                    </a>
-                  </div>
-                </div>
+        {/* International + Markets */}
+        <section className="mx-auto grid max-w-7xl gap-12 px-4 py-12 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <SectionHead ta="சர்வதேச செய்திகள்" en="International News" to="/international-news" />
+            <div className="grid gap-8 sm:grid-cols-2">
+              {(global.length ? global : rest).slice(0, 2).map((a) => <ArticleCard key={a.id} article={a} />)}
+            </div>
+          </div>
+          <aside>
+            <SectionHead ta="சந்தை நிலவரம்" en="Markets" />
+            <ul className="divide-y divide-border border border-border bg-card">
+              {["Sensex", "Nifty 50", "Gold 24K (10g)", "Silver (1kg)", "USD / INR"].map((m) => (
+                <li key={m} className="flex items-center justify-between px-4 py-3 text-sm">
+                  <span className="font-semibold">{m}</span>
+                  <span className="text-muted-foreground">— —</span>
+                </li>
               ))}
+            </ul>
+            <p className="mt-3 text-xs italic text-muted-foreground">Placeholder — live market data source not yet connected.</p>
+            <div className="mt-8">
+              {rest.slice(0, 3).map((a) => <ArticleCard key={a.id} article={a} variant="row" />)}
             </div>
-          </div>
+          </aside>
         </section>
 
-        {/* FINANCIAL TOPICS GRID - Pure White Section */}
-        <section className="py-14 bg-white border-b border-[#E5E7EB]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-              <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
-                கற்றல் பிரிவுகள் • Core Topics
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] font-tamil">
-                நிதி விழிப்புணர்வு பாடங்கள்
-              </h2>
-              <p className="text-sm text-gray-600 font-tamil leading-[1.75]">
-                உங்கள் வாழ்க்கைக்குத் தேவையான முக்கிய நிதிப் பாடங்களை முறைப்படி அறியுங்கள்.
-              </p>
+        {/* Premium */}
+        <section className="bg-ink text-ink-foreground">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">Premium Financial Analysis</p>
+              <h2 className="mt-3 font-display text-4xl font-bold leading-tight">ஆழமான ஆய்வு. <span className="text-primary">தெளிவான முடிவுகள்.</span></h2>
+              <p className="mt-4 font-tamil text-ink-foreground/70">பிரத்யேக கட்டுரைகள், சந்தை அறிக்கைகள் மற்றும் நிபுணர் கருத்துகள் — விளம்பரமின்றி.</p>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-xs hover:shadow-md hover:border-emerald-500/50 transition-all space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
-                  <TrendingUp className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#111827] font-tamil">பங்குச் சந்தை (Stocks)</h3>
-                <p className="text-xs text-gray-600 font-tamil leading-[1.75]">
-                  நீண்டகால முதலீடு, நிறுவனங்களின் பேலன்ஸ் ஷீட் ஆய்வு மற்றும் பங்குத் தேர்வு உத்திகள்.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-xs hover:shadow-md hover:border-emerald-500/50 transition-all space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
-                  <PieChart className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#111827] font-tamil">மியூச்சுவல் ஃபண்ட் & SIP</h3>
-                <p className="text-xs text-gray-600 font-tamil leading-[1.75]">
-                  குறைந்த இடரில் சீரான செல்வ வளர்ச்சியை உருவாக்கும் மாதாந்திர முதலீட்டுத் திட்டங்கள்.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-xs hover:shadow-md hover:border-emerald-500/50 transition-all space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
-                  <Coins className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#111827] font-tamil">தங்கம் & ரியல் எஸ்டேட்</h3>
-                <p className="text-xs text-gray-600 font-tamil leading-[1.75]">
-                  பணவீக்கத்திலிருந்து பாதுகாக்கும் முதலீடுகளான தங்கம் மற்றும் அசையா சொத்துகளின் உண்மை நிலவரம்.
-                </p>
-              </div>
-
-              <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-xs hover:shadow-md hover:border-emerald-500/50 transition-all space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
-                  <Award className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#111827] font-tamil">குழந்தைகளுக்கான நிதி</h3>
-                <p className="text-xs text-gray-600 font-tamil leading-[1.75]">
-                  சிறுவயதிலேயே சேமிப்பு மற்றும் பணப் பழக்கத்தை குழந்தைகளிடம் வளர்க்கும் சிறப்பு பயிற்சிகள்.
-                </p>
+            <div className="border border-ink-foreground/15 p-8">
+              <ul className="space-y-3">
+                {["Ad-free reading experience", "Premium articles & in-depth analysis", "Early access to market reports", "Exclusive member webinars"].map((b) => (
+                  <li key={b} className="flex items-center gap-3 text-sm"><Check className="h-4 w-4 text-primary" /> {b}</li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/pricing" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">View Plans <ArrowRight className="h-4 w-4" /></Link>
+                <Link to="/premium" className="inline-flex items-center gap-2 border border-ink-foreground/30 px-5 py-3 text-sm font-semibold hover:border-primary">Premium Articles</Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* PILLAR 2: FINANCIAL CONTENT & LATEST INSIGHTS - Light Grey Alternate Section */}
-        <section id="financial-content" className="py-14 md:py-20 bg-[#F9FAFB] border-b border-[#E5E7EB]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 tracking-wide uppercase">
-                  <TrendingUp className="w-4 h-4 text-emerald-600" />
-                  <span>சந்தை ஆய்வுகள் • Financial Intelligence</span>
+        {/* Books */}
+        <section className="mx-auto max-w-7xl px-4 py-16">
+          <SectionHead ta="Money Pechu புத்தகங்கள்" en="Books" to="/books" />
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+            {books.map((b) => (
+              <Link key={b.id} to="/books" className="group">
+                <div className="flex aspect-[3/4] items-center justify-center bg-muted p-6">
+                  <img src={b.image} alt={b.title} loading="lazy" className="max-h-full object-contain shadow-md transition-transform group-hover:-translate-y-1" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] font-tamil tracking-tight">
-                  சமீபத்திய பொருளாதாரக் கட்டுரைகள்
-                </h2>
-                <p className="text-sm text-gray-600 font-tamil leading-[1.75] max-w-xl">
-                  உள்நாட்டு மற்றும் சர்வதேச பங்குச் சந்தை நிலவரங்கள் குறித்த எளிய, நேரடி தமிழ் அலசல்கள்.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Link
-                  to="/national-news"
-                  className="px-4 py-2 rounded-xl bg-white border border-[#E5E7EB] text-[#111827] hover:border-emerald-500 hover:text-emerald-600 text-xs sm:text-sm font-semibold font-tamil transition-colors shadow-xs"
-                >
-                  உள்நாட்டு செய்திகள்
-                </Link>
-                <Link
-                  to="/international-news"
-                  className="px-4 py-2 rounded-xl bg-white border border-[#E5E7EB] text-[#111827] hover:border-emerald-500 hover:text-emerald-600 text-xs sm:text-sm font-semibold font-tamil transition-colors shadow-xs"
-                >
-                  சர்வதேச செய்திகள்
-                </Link>
-              </div>
-            </div>
-
-            {/* Articles Grid - Bordered Clean White Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {articlesData.map((article) => (
-                <article
-                  key={article.id}
-                  className="group flex flex-col justify-between bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-xs hover:shadow-xl hover:border-emerald-500/50 transition-all duration-300"
-                >
-                  <div>
-                    {/* Article Thumbnail */}
-                    <div className="relative aspect-16/10 w-full overflow-hidden bg-gray-100">
-                      <img
-                        src={article.image}
-                        alt={article.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs text-emerald-800 border border-emerald-200 text-[11px] font-bold font-tamil shadow-xs">
-                        {article.categoryTa}
-                      </span>
-                    </div>
-
-                    {/* Content Details */}
-                    <div className="p-5 space-y-2.5">
-                      <div className="flex items-center gap-2 text-[11px] text-gray-500 font-sans">
-                        <span>{article.date}</span>
-                        <span>•</span>
-                        <span>{article.readTime}</span>
-                      </div>
-
-                      {/* Title: Proper Tamil Font & Leading 1.75 */}
-                      <h3 className="text-base sm:text-lg font-bold text-[#111827] font-tamil leading-[1.75] group-hover:text-emerald-600 transition-colors text-left line-clamp-2">
-                        <Link to={article.slug}>{article.title}</Link>
-                      </h3>
-
-                      {/* Excerpt: Proper Tamil Font & Leading 1.75 */}
-                      <p className="text-xs sm:text-sm text-gray-600 font-tamil leading-[1.75] text-left line-clamp-3">
-                        {article.excerpt}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Read More Link */}
-                  <div className="px-5 pb-5 pt-2">
-                    <Link
-                      to={article.slug}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors font-tamil"
-                    >
-                      <span>முழுமையாக படிக்க</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
+                <h3 className="mt-3 font-tamil text-sm font-bold leading-snug line-clamp-2 group-hover:text-primary">{b.titleTa ?? b.title}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{b.author}</p>
+                <p className="mt-2 font-bold">₹{b.price}{b.originalPrice && <span className="ml-2 text-xs font-normal text-muted-foreground line-through">₹{b.originalPrice}</span>}</p>
+              </Link>
+            ))}
           </div>
         </section>
 
-        {/* YOUTUBE NETWORK SECTION - Pure White Section */}
-        <section className="py-14 bg-white border-b border-[#E5E7EB]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 uppercase tracking-wider">
-                <Youtube className="w-4 h-4" />
-                இலவச நிதி வீடியோக்கள் • YouTube Ecosystem
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] font-tamil">
-                Money Pechu வீடியோ தளங்கள்
-              </h2>
-              <p className="text-sm text-gray-600 font-tamil leading-[1.75]">
-                தினமும் பங்குச் சந்தை ஆய்வு, தங்க விலை நிலவரம் மற்றும் நிதி வழிகாட்டல் வீடியோக்களைப் பாருங்கள்.
-              </p>
+        {/* Newsletter */}
+        <section className="border-y border-border bg-accent">
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 md:flex-row md:items-center">
+            <div>
+              <h2 className="font-display text-2xl font-bold">Weekly Market Wrap</h2>
+              <p className="mt-1 font-tamil text-sm text-muted-foreground">வாரந்தோறும் முக்கிய சந்தை நிகழ்வுகள் உங்கள் மின்னஞ்சலில்.</p>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <a
-                href="https://www.youtube.com/@MoneyPechu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full border border-red-100">
-                      Tamil Primary
-                    </span>
-                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-red-600" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#111827] font-tamil group-hover:text-red-600 transition-colors leading-[1.75]">
-                    Money Pechu
-                  </h3>
-                  <p className="text-xs text-gray-600 mt-1 font-tamil leading-[1.75]">
-                    தினசரி பங்குச் சந்தை நிலவரம், தங்கம் மற்றும் பொருளாதார ஆய்வுகள்.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-[#E5E7EB] text-xs font-semibold text-red-600 flex items-center gap-1">
-                  <span>சேனலைப் பார்க்க →</span>
-                </div>
-              </a>
-
-              <a
-                href="https://www.youtube.com/@MakkalPechu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full border border-red-100">
-                      Social & Awareness
-                    </span>
-                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-red-600" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#111827] font-tamil group-hover:text-red-600 transition-colors leading-[1.75]">
-                    Makkal Pechu
-                  </h3>
-                  <p className="text-xs text-gray-600 mt-1 font-tamil leading-[1.75]">
-                    மக்கள் நலன், சமூகப் பொருளாதாரம் மற்றும் விழிப்புணர்வுக் கருத்துகள்.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-[#E5E7EB] text-xs font-semibold text-red-600 flex items-center gap-1">
-                  <span>சேனலைப் பார்க்க →</span>
-                </div>
-              </a>
-
-              <a
-                href="https://www.youtube.com/@MoneyMaatalu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full border border-red-100">
-                      Telugu
-                    </span>
-                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-red-600" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#111827] group-hover:text-red-600 transition-colors">
-                    Money Maatalu – Telugu
-                  </h3>
-                  <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                    Financial literacy and market updates presented in Telugu.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-[#E5E7EB] text-xs font-semibold text-red-600 flex items-center gap-1">
-                  <span>View Channel →</span>
-                </div>
-              </a>
-
-              <a
-                href="https://www.youtube.com/@MoneyMaatu-Kannada"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-xs hover:border-red-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full border border-red-100">
-                      Kannada
-                    </span>
-                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-red-600" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#111827] group-hover:text-red-600 transition-colors">
-                    Money Maatu – Kannada
-                  </h3>
-                  <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                    Complete personal finance guidance for Kannada investors.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-[#E5E7EB] text-xs font-semibold text-red-600 flex items-center gap-1">
-                  <span>View Channel →</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* FINANCIAL WISDOM QUOTE - Light Grey Alternate Section */}
-        <section className="py-12 bg-[#F9FAFB]">
-          <div className="max-w-4xl mx-auto px-4 text-center space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 font-sans">
-              ஆனந்த் சீனிவாசன் அவர்களின் நிதி மந்திரம்
-            </span>
-            <blockquote className="text-lg sm:text-2xl font-bold font-tamil text-[#111827] leading-[1.75]">
-              &ldquo;பணம் சம்பாதிப்பதை விட, சம்பாதித்த பணத்தைப் பாதுகாத்து அதை நமக்காக வேலை செய்ய வைப்பதே உண்மையான செல்வம்.&rdquo;
-            </blockquote>
-            <p className="text-xs text-gray-500 font-sans">
-              — Anand Srinivasan, Economist & Author of Bestselling Financial Guides
-            </p>
+            {subscribed ? (
+              <p className="font-semibold text-accent-foreground">நன்றி! Thanks — we'll be in touch.</p>
+            ) : (
+              <form onSubmit={(e) => { e.preventDefault(); if (email) setSubscribed(true); }} className="flex w-full max-w-md">
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" className="min-w-0 flex-1 border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary" />
+                <button className="bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Subscribe</button>
+              </form>
+            )}
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );
