@@ -4,7 +4,9 @@ import { ArrowRight, Check, PlayCircle, ShieldCheck, Sprout, TrendingUp } from "
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArticleCard, CategoryTag } from "@/components/brand/ArticleCard";
-import { articlesData } from "@/data/articles";
+import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
+import { FinancialCalculators } from "@/components/brand/FinancialCalculators";
+import { articlesData, type Article } from "@/data/articles";
 import { booksData } from "@/data/books";
 
 export const Route = createFileRoute("/")({
@@ -42,6 +44,7 @@ function IndexPage() {
   const books = booksData.slice(0, 4);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
@@ -73,15 +76,15 @@ function IndexPage() {
             </div>
           </div>
           {lead && (
-            <a href={`https://moneypechu.com${lead.slug}`} target="_blank" rel="noopener noreferrer" className="group lg:col-span-7">
-              <div className="aspect-[16/10] overflow-hidden bg-muted">
+            <div onClick={() => setSelectedArticle(lead)} className="group lg:col-span-7 cursor-pointer">
+              <div className="aspect-16/10 overflow-hidden bg-muted">
                 <img src={lead.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="mt-4 flex items-center gap-2"><CategoryTag tone="bear">Top Story</CategoryTag><CategoryTag>{lead.categoryTa}</CategoryTag></div>
               <h2 className="mt-3 font-tamil text-2xl font-bold leading-snug group-hover:text-primary md:text-3xl">{lead.title}</h2>
               <p className="mt-2 font-tamil text-muted-foreground line-clamp-2">{lead.excerpt}</p>
               <p className="mt-2 text-xs text-muted-foreground">{lead.date} · {lead.readTime}</p>
-            </a>
+            </div>
           )}
         </section>
 
@@ -89,7 +92,7 @@ function IndexPage() {
         <section className="mx-auto max-w-7xl px-4 py-12">
           <SectionHead ta="உள்நாட்டு செய்திகள்" en="Domestic News" to="/national-news" />
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {domestic.slice(0, 6).map((a) => <ArticleCard key={a.id} article={a} />)}
+            {domestic.slice(0, 6).map((a) => <ArticleCard key={a.id} article={a} onSelect={setSelectedArticle} />)}
           </div>
         </section>
 
@@ -98,7 +101,7 @@ function IndexPage() {
           <div className="lg:col-span-2">
             <SectionHead ta="சர்வதேச செய்திகள்" en="International News" to="/international-news" />
             <div className="grid gap-8 sm:grid-cols-2">
-              {(global.length ? global : rest).slice(0, 2).map((a) => <ArticleCard key={a.id} article={a} />)}
+              {(global.length ? global : rest).slice(0, 2).map((a) => <ArticleCard key={a.id} article={a} onSelect={setSelectedArticle} />)}
             </div>
           </div>
           <aside>
@@ -113,7 +116,7 @@ function IndexPage() {
             </ul>
             <p className="mt-3 text-xs italic text-muted-foreground">Placeholder — live market data source not yet connected.</p>
             <div className="mt-8">
-              {rest.slice(0, 3).map((a) => <ArticleCard key={a.id} article={a} variant="row" />)}
+              {rest.slice(0, 3).map((a) => <ArticleCard key={a.id} article={a} variant="row" onSelect={setSelectedArticle} />)}
             </div>
           </aside>
         </section>
@@ -146,7 +149,7 @@ function IndexPage() {
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {books.map((b) => (
               <Link key={b.id} to="/books" className="group">
-                <div className="flex aspect-[3/4] items-center justify-center bg-muted p-6">
+                <div className="flex aspect-3/4 items-center justify-center bg-muted p-6">
                   <img src={b.image} alt={b.title} loading="lazy" className="max-h-full object-contain shadow-md transition-transform group-hover:-translate-y-1" />
                 </div>
                 <h3 className="mt-3 font-tamil text-sm font-bold leading-snug line-clamp-2 group-hover:text-primary">{b.titleTa ?? b.title}</h3>
@@ -156,6 +159,9 @@ function IndexPage() {
             ))}
           </div>
         </section>
+
+        {/* Interactive Financial Calculators */}
+        <FinancialCalculators />
 
         {/* Newsletter */}
         <section className="border-y border-border bg-accent">
@@ -175,6 +181,7 @@ function IndexPage() {
           </div>
         </section>
       </main>
+      <ArticleReaderModal article={selectedArticle} onClose={() => setSelectedArticle(null)} />
       <Footer />
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, User, X, Youtube } from "lucide-react";
 import { MarketTicker } from "@/components/brand/MarketTicker";
+import { useCart } from "@/context/CartContext";
 
 const navLinks = [
   { href: "/", label: "முகப்பு", sub: "Home" },
@@ -20,6 +21,7 @@ export function Logo({ className = "h-10" }: { className?: string }) {
 export function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { totalCount, openCart } = useCart();
   const isActive = (p: string) => (p === "/" ? pathname === "/" : pathname.startsWith(p));
 
   return (
@@ -52,7 +54,19 @@ export function Header() {
           <div className="flex items-center gap-1">
             <Link to="/archives" aria-label="Search" className="p-2 text-foreground hover:text-primary"><Search className="h-5 w-5" /></Link>
             <Link to="/pricing" aria-label="Account" className="hidden p-2 text-foreground hover:text-primary sm:block"><User className="h-5 w-5" /></Link>
-            <Link to="/books" aria-label="Cart" className="p-2 text-foreground hover:text-primary"><ShoppingBag className="h-5 w-5" /></Link>
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label="Shopping Cart"
+              className="relative p-2 text-foreground hover:text-primary transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="h-5 w-5" />
+              {totalCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground shadow">
+                  {totalCount}
+                </span>
+              )}
+            </button>
             <button onClick={() => setOpen(!open)} aria-label="Menu" className="p-2 lg:hidden">
               {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>

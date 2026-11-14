@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { booksData, type Book } from "@/data/books";
+import { useCart } from "@/context/CartContext";
 import {
   BookOpen,
   ShoppingBag,
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/books")({
 function BooksPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [sortBy, setSortBy] = useState<string>("featured");
+  const { addToCart } = useCart();
 
   const categories = [
     { id: "All", label: "அனைத்தும்", sub: "All Books" },
@@ -233,13 +235,14 @@ function BooksPage() {
                       )}
                     </div>
 
-                    <a
-                      href={`/cart?add-to-cart=${book.cartId}`}
+                    <button
+                      type="button"
+                      onClick={() => addToCart(book)}
                       className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary text-white font-bold text-xs sm:text-sm hover:bg-emerald-600 transition-all font-tamil shadow-xs hover:shadow-md cursor-pointer"
                     >
                       <ShoppingBag className="w-4 h-4 text-white" />
                       <span>கார்ட்டில் சேர்க்க (Add to Cart)</span>
-                    </a>
+                    </button>
                   </div>
                 </div>
               ))}
@@ -268,13 +271,23 @@ function BooksPage() {
                 </div>
 
                 <div className="shrink-0 flex flex-col sm:flex-row gap-3">
-                  <a
-                    href="/cart?add-to-cart=35687"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-bold hover:bg-emerald-600 transition-all font-tamil shadow-lg hover:shadow-emerald-500/20"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addToCart({
+                        id: "combo-pack-3",
+                        title: "முழுமையான முதலீட்டாளர் காம்போ பேக் (3 நூல்கள்)",
+                        author: "ஆனந்த் சீனிவாசன்",
+                        price: 1050,
+                        originalPrice: 1400,
+                        image: "/site-assets/72d25088eb8817a0.png",
+                      })
+                    }
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-bold hover:bg-emerald-600 transition-all font-tamil shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4 text-white" />
                     <span>காம்போ பேக் வாங்க (Buy Combo)</span>
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>

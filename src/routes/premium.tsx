@@ -1,669 +1,370 @@
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Lock, Search, Sparkles, TrendingUp } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import type { CSSProperties } from "react";
-import { useEffect } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import capturedCSS from "../styles/pages/premium.css?raw";
+import { CategoryTag } from "@/components/brand/ArticleCard";
 
 export const Route = createFileRoute("/premium")({
-  head: () => ({ meta: [{ title: "Money Pechu Premium – Exclusive Stock Insights" }] }),
-  staticData: { importedDocument: { html: { "lang": "en-US" }, body: { "className": "page cm-normal-container cm-no-sidebar wide cm-started-content", "data-site-import-responsive-incomplete": "scroll" } } },
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Money Pechu Premium – Exclusive Stock & Wealth Insights" },
+      {
+        name: "description",
+        content:
+          "In-depth market research, equity valuation analyses, and Anand Srinivasan's premium columns in Tamil and English.",
+      },
+    ],
+  }),
+  component: PremiumPage,
 });
 
-function Index() {
-  useImportedLayout();
-  return (
-    <>
-      <style>{`@layer imported-inline {\n${capturedCSS}\n}`}</style>
-      <div className="site [max-width:100%] [@media_screen_and_(max-width:1190px)]:[width:100%]" id="page">
-        <a className={"screen-reader-text wrap-normal! absolute! [overflow:hidden] [&:focus]:left-[5px] [&:focus]:top-[5px] [&:focus]:[z-index:100000]"} href="#main">Skip to content</a>
-        <Header />
-        <div className="cm-content" id="cm-content">
-          <div className="cm-container">
-            <div className="cm-row gap-y-[60px]">
-              <div className="cm-primary" id="cm-primary">
-                <div className="cm-posts clearfix gap-[20px] relative">
-                  <ImportedArticle />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <Footer />
-        <a style={{ display: "none" }} href="#cm-masthead" id="scroll-up">
-          <i className="fa fa-chevron-up items-center justify-center w-[48px]" />
-        </a>
-      </div>
-      <div className={"screen-reader-text wrap-normal! absolute! [overflow:hidden] [&:focus]:left-[5px] [&:focus]:top-[5px] [&:focus]:[z-index:100000]"} role="status" />
-    </>
-  );
+interface PremiumArticle {
+  id: string;
+  slug: string;
+  title: string;
+  titleEn?: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  categoryTa: string;
+  image: string;
+  readTime: string;
+  lang: "ta" | "en";
 }
 
-function ImportedHeader() {
+const premiumArticles: PremiumArticle[] = [
+  {
+    id: "p1",
+    slug: "/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution",
+    title: "மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி",
+    titleEn: "Beyond Clogs: Crocs Builds Its Next Growth Story",
+    excerpt: "சாதாரண பிளாஸ்டிக் பாதணிகளாக அறியப்பட்ட க்ராக்ஸ் எவ்வாறு உலகளாவிய பிரீமியம் பிராண்டாக உருவெடுத்து, முதலீட்டாளர்களுக்கு தொடர் வருவாய் வழங்கி வருகிறது?",
+    date: "November 11, 2026",
+    category: "Global Stocks",
+    categoryTa: "சர்வதேச பங்குகள்",
+    image: "/site-assets/1fecbd59f950bcc5.webp",
+    readTime: "5 min read",
+    lang: "ta",
+  },
+  {
+    id: "p2",
+    slug: "/premium-ta/the-story-of-ai-development-is-microsoft-spending-too-much",
+    title: "AI வளர்ச்சிக் கதை: மைக்ரோசாப்ட் அதிகமாகச் செலவு செய்கிறதா?",
+    titleEn: "The Story of AI Development: Is Microsoft Overspending on Capex?",
+    excerpt: "ஆர்ட்டிஃபிஷியல் இன்டெலிஜென்ஸ் உள்கட்டமைப்புக்காக பில்லியன் கணக்கான டாலர்களை முதலீடு செய்யும் மைக்ரோசாப்ட் — இது அடுத்த புரட்சியா அல்லது வருவாய் சுமையா?",
+    date: "November 09, 2026",
+    category: "Tech Analysis",
+    categoryTa: "தொழில்நுட்ப ஆய்வு",
+    image: "/site-assets/83ce878c91d7adac.webp",
+    readTime: "6 min read",
+    lang: "ta",
+  },
+  {
+    id: "p3",
+    slug: "/premium-ta/a-major-turning-point-for-tmb-in-the-banking-sector-whats-next",
+    title: "TMB-யின் மாபெரும் வங்கித்துறை திருப்புமுனை – அடுத்து என்ன?",
+    titleEn: "A Major Turning Point for TMB in the Banking Sector: What Next?",
+    excerpt: "தமிழ்நாடு மெர்கன்டைல் வங்கியின் சமீபத்திய நிர்வாக மாற்றங்கள், வரவு-செலவு அறிக்கையின் தரம் மற்றும் புதிய வளர்ச்சிக்கான வாய்ப்புகள் ஒரு பார்வை.",
+    date: "November 07, 2026",
+    category: "Banking Sector",
+    categoryTa: "வங்கித்துறை",
+    image: "/site-assets/09440b4386cf93c0.png",
+    readTime: "4 min read",
+    lang: "ta",
+  },
+  {
+    id: "p4",
+    slug: "/premium-ta/the-fmcg-business-serves-as-the-driving-force-behind-itcs-robust-growth",
+    title: "ஐடிசியின் வலுவான வளர்ச்சிக்கு உந்துசக்தியாக விளங்கும் எஃப்எம்சிஜி வணிகம்",
+    titleEn: "FMCG Business Drives Robust Sustainable Growth for ITC",
+    excerpt: "புகையிலைத் தொழிலைத் தாண்டி உணவு, தனிநபர் பராமரிப்பு மற்றும் ஸ்டேஷனரி பிரிவுகளில் ஐடிசி நிலைநிறுத்தும் சந்தைப் பங்களிப்பு மற்றும் பங்கு மதிப்பீடு.",
+    date: "November 05, 2026",
+    category: "FMCG & Value",
+    categoryTa: "மதிப்பு முதலீடு",
+    image: "/site-assets/79de75d3b459c701.webp",
+    readTime: "5 min read",
+    lang: "ta",
+  },
+  {
+    id: "p5",
+    slug: "/premium-ta/reserve-bank-raises-interest-rates-twice-in-a-single-month-once-openly-and-once-quietly",
+    title: "ஒரே மாதத்தில் இரு முறை வட்டிகளை உயர்த்திய ரிசர்வ் வங்கி — ஒருமுறை வெளிப்படையாக, ஒருமுறை அமைதியாக",
+    titleEn: "RBI Hikes Rates Twice in a Single Month: Liquidity & Impact",
+    excerpt: "பணவீக்கத்தைக் கட்டுப்படுத்த ரிசர்வ் வங்கி மேற்கொண்ட வட்டி விகித அதிகரிப்பு மற்றும் சந்தை பணப்புழக்கக் கட்டுப்பாடு முதலீட்டாளர்களை எவ்வாறு பாதிக்கும்?",
+    date: "November 03, 2026",
+    category: "RBI & Economy",
+    categoryTa: "பொருளாதாரம்",
+    image: "/site-assets/4c43c81c19880b3e.webp",
+    readTime: "7 min read",
+    lang: "ta",
+  },
+  {
+    id: "p6",
+    slug: "/premium-ta/lt-shares-rise-on-record-level-new-orders-and-33-profit-growth",
+    title: "சாதனை அளவிலான புதிய ஆர்டர்கள், 33% லாப வளர்ச்சியால் உயரும் L&T பங்குகள்",
+    titleEn: "L&T Shares Rally on Record Order Inflow and 33% Net Profit Surge",
+    excerpt: "இந்தியாவின் முன்னணி பொறியியல் மற்றும் உள்கட்டமைப்பு நிறுவனமான L&T-ன் சர்வதேச ஆர்டர் புக் விரிவடைவதோடு, உள்நாட்டு உற்பத்தியில் அதன் தாக்கம்.",
+    date: "November 01, 2026",
+    category: "Infrastructure",
+    categoryTa: "உள்கட்டமைப்பு",
+    image: "/site-assets/c3130f6f59e34ad3.webp",
+    readTime: "4 min read",
+    lang: "ta",
+  },
+];
+
+function PremiumPage() {
+  const [selectedLang, setSelectedLang] = useState<"all" | "ta" | "en">("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredArticles = premiumArticles.filter((article) => {
+    const matchesLang = selectedLang === "all" || article.lang === selectedLang;
+    const matchesSearch =
+      searchQuery.trim() === "" ||
+      article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      article.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (article.titleEn && article.titleEn.toLowerCase().includes(searchQuery.toLowerCase()));
+    return matchesLang && matchesSearch;
+  });
+
   return (
-    <header className="cm-header-builder cm-layout-1-style-1 cm-full-width" id="cm-masthead">
-      <div className="cm-row cm-desktop-row cm-main-header">
-        <div className="cm-header-top-row">
-          <div className="cm-container">
-            <div className="cm-top-row items-center justify-between">
-              <div className="cm-header-left-col items-center flex gap-[16px]">
-                <div>
-                  <div style={{ fontFamily: "monospace", textAlign: "left" }} id="time">Wed Nov 11 2026 04:20:03</div>
-                </div>
-              </div>
-              <div className="cm-header-center-col items-center flex gap-[16px]" />
-              <div className="cm-header-right-col items-center flex gap-[16px]">
-                <div className="social-icons header-social-icons social-separator-pipe items-center flex gap-[14px]"><a href="https://www.facebook.com/MoneyPechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-facebook" />{"\n\t\t\t\t"}</a><a href="https://x.com/PechuMoney" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-x-twitter" />{"\n\t\t\t\t"}</a><a href="https://www.instagram.com/moneypechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-square-instagram" />{"\n\t\t\t\t"}</a><a href="/youtube-channels" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-youtube" />{"\n\t\t\t\t"}</a></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="cm-header-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row items-center flex justify-between">
-              <div className="cm-header-left-col items-center flex basis-[30%] gap-[16px]">
-                <div className="cm-site-branding">
-                  <a href="/" rel="home">
-                    <img width="957" height="222" src="/site-assets/311a9e9da1ba3adb.png" alt="Money Pechu" decoding="async" fetchPriority="high" srcSet="/site-assets/311a9e9da1ba3adb.png 957w, /site-assets/642fc880f1317438.png 800w, /site-assets/4ce8828020dfe359.png 600w, /site-assets/0092a896bb0855ce.png 300w, /site-assets/bd719b6c1c926f02.png 768w" sizes="(max-width: 957px) 100vw, 957px" />
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        {/* Dark Editorial Hero */}
+        <section className="bg-ink text-ink-foreground py-16 px-4 border-b border-border">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-1.5 bg-primary/20 text-primary px-3 py-1 text-xs font-bold uppercase tracking-widest">
+                  <Sparkles className="h-3.5 w-3.5" /> Money Pechu Premium
+                </span>
+                <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
+                  ஆழமான ஆய்வு. <br className="hidden sm:inline" />
+                  <span className="text-primary font-tamil">தெளிவான முதலீட்டு முடிவுகள்.</span>
+                </h1>
+                <p className="mt-4 font-tamil text-base text-ink-foreground/80 max-w-xl">
+                  அனுபவம் வாய்ந்த ஆய்வாளர்களின் பிரத்யேக சந்தைக் கட்டுரைகள், நிறுவனங்களின் இருப்புநிலை ஆய்வு மற்றும்
+                  நீண்டகால செல்வத்தை உருவாக்கும் வழிமுறைகள்.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-4">
+                  <Link
+                    to="/pricing"
+                    className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
+                  >
+                    சந்தா திட்டங்கள் (Subscribe) <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="#articles"
+                    className="inline-flex items-center gap-2 border border-ink-foreground/30 px-5 py-3 text-sm font-semibold hover:border-primary transition-colors"
+                  >
+                    கட்டுரைகளைப் படிக்க
                   </a>
                 </div>
               </div>
-              <div className="cm-header-center-col items-center flex">
-                <section className="widget widget-header-sidebar-2 widget_text" id="text-6">
-                  <div>
-                    <div className="mp-marquee-bar">
-                      <div className="mp-marquee-inner">
-                        <span className="mp-marquee-label">Latest:</span>
-                        <div className="mp-marquee-outer">
-                          <div className="mp-marquee-track" style={{ animationDuration: "52s" } as CSSProperties}>
-                            <span className="mp-item">
-                              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              </div>
-              <div className="cm-header-right-col items-center flex gap-[16px]">
-                <nav className="cm-secondary-nav menu" id="cm-secondary-nav">
-                  <ul className="flex flex-wrap" id="cm-secondary-menu">
-                    <li className="mesecondry menu-item justify-between relative" id="menu-item-37637">
-                      <a href="/account">Login</a>
-                    </li>
-                    <li className="mesecondry menu-item justify-between relative" id="menu-item-37645">
-                      <a href="/pricing">Subscribe Now</a>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="sticky-wrapper" style={{ height: "51px" }} id="sticky-wrapper" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":692}}"}>
-          <div className="cm-header-bottom-row">
-            <div className="cm-container">
-              <div className="cm-bottom-row">
-                <div className="cm-header-left-col">
-                  <nav className="cm-primary-nav" id="cm-primary-nav">
-                    <ul className="cm-primary-menu menu-scrollbar" id="cm-primary-menu" data-site-import-responsive="91" data-site-import-scroll-header={"{\"mobile\":{\"added\":[\"menu-scrollbar\"],\"removed\":[],\"threshold\":692}}"}>
-                      <li className="menu-item" id="menu-item-677">
-                        <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-39897">
-                        <a href="/international-news">சர்வதேச செய்திகள்</a>
-                      </li>
-                      <li className="menu-item current-menu-item" id="menu-item-679">
-                        <a aria-current="page" href="#">பிரீமியம்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35310">
-                        <a href="/books">புத்தகங்கள் (Books)</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35405">
-                        <a href="/archives">Archives</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35833">
-                        <a href="/cart"><img className="book-cart" src="/site-assets/46fc2bb46517c2cb.png" /> Cart <span /></a>
-                      </li>
-                    </ul>
-                  </nav>
-                </div>
-                <div className="cm-header-center-col" />
-                <div className="cm-header-right-col">
-                  <div className="cm-top-search">
-                    <i className="fa fa-search search-top" />
-                    <div className="search-form-top">
-                      <form className="search-form clearfix mp-autosuggest-form" method="get" role="search">
-                        <div className="search-wrap"><input className="s" type="search" name="s" defaultValue="" placeholder="Search" autoComplete="off" aria-autocomplete="list" /><button className="search-icon" type="submit" /></div>
-                        <div className="mp-title-suggestions" role="listbox" hidden />
-                      </form>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="cm-row cm-mobile-row">
-        <div className="cm-header-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row items-center flex justify-between">
-              <div className="cm-header-left-col items-center flex basis-[30%] gap-[16px]">
-                <div className="cm-site-branding">
-                  <a href="/" rel="home">
-                    <img width="957" height="222" src="/site-assets/311a9e9da1ba3adb.png" alt="Money Pechu" decoding="async" srcSet="/site-assets/311a9e9da1ba3adb.png 957w, /site-assets/642fc880f1317438.png 800w, /site-assets/4ce8828020dfe359.png 600w, /site-assets/0092a896bb0855ce.png 300w, /site-assets/bd719b6c1c926f02.png 768w" sizes="(max-width: 957px) 100vw, 957px" />
-                  </a>
-                </div>
-              </div>
-              <div className="cm-header-center-col items-center flex">
-                <aside className="widget clearfix" id="nav_menu-3">
-                  <div>
-                    <ul className="menu [@media(max-width:480px)]:flex [@media(max-width:768px)]:flex" id="menu-user-login">
-                      <li className="mesecondry menu-item">
-                        <a href="/account">Login</a>
-                      </li>
-                      <li className="mesecondry menu-item">
-                        <a href="/pricing">Subscribe Now</a>
-                      </li>
-                    </ul>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-header-right-col items-center flex gap-[16px]">
-                <div>
-                  <button className="cm-menu-toggle" type="button" aria-expanded="false" aria-label="Menu">{"\n\t\t"}<svg className="cm-icon cm-icon--bars [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 19H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Zm0-6H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Zm0-6H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Z" /></svg>{"\t\t"}<svg className="cm-icon cm-icon--x-mark [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.4 12 8.3-8.3c.4-.4.4-1 0-1.4s-1-.4-1.4 0L12 10.6 3.7 2.3c-.4-.4-1-.4-1.4 0s-.4 1 0 1.4l8.3 8.3-8.3 8.3c-.4.4-.4 1 0 1.4.2.2.4.3.7.3s.5-.1.7-.3l8.3-8.3 8.3 8.3c.2.2.5.3.7.3s.5-.1.7-.3c.4-.4.4-1 0-1.4L13.4 12z" /></svg>{"\t"}</button>
-                  <nav className="cm-mobile-nav cm-mobile-open-container [@media(max-width:768px)]:absolute [@media(max-width:768px)]:[filter:drop-shadow(rgba(153,153,153,0.1)_0px_4px_18px)] [@media(max-width:768px)]:[left:0px] [@media(max-width:768px)]:[right:0px] [@media(max-width:768px)]:[top:100%] [@media(max-width:768px)]:[width:100%] [@media(max-width:768px)]:[z-index:9]" id="cm-mobile-nav">
-                    <div className="cm-mobile-header-row" id="cm-mobile-header-row">
-                      <ul className="cm-mobile-menu" id="cm-mobile-menu">
-                        <li className="menu-item flex-wrap relative">
-                          <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                        </li>
-                        <li className="menu-item flex-wrap relative">
-                          <a href="/international-news">சர்வதேச செய்திகள்</a>
-                        </li>
-                        <li className="menu-item current-menu-item flex-wrap relative">
-                          <a aria-current="page" href="#">பிரீமியம்</a>
-                        </li>
-                        <li className="menu-item flex-wrap relative">
-                          <a href="/books">புத்தகங்கள் (Books)</a>
-                        </li>
-                        <li className="menu-item flex-wrap relative">
-                          <a href="/archives">Archives</a>
-                        </li>
-                        <li className="menu-item flex-wrap relative">
-                          <a href="/cart"><img className="book-cart" src="/site-assets/46fc2bb46517c2cb.png" /> Cart <span /></a>
-                        </li>
-                      </ul>
-                    </div>
-                  </nav>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="sticky-wrapper" style={{ height: "1px" }} id="sticky-wrapper" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":692}}"}>
-          <div className="cm-header-bottom-row">
-            <div className="cm-container">
-              <div className="cm-bottom-row">
-                <div className="cm-header-left-col">
-                  <section className="widget widget-header-sidebar-2 widget_text" id="text-6">
-                    <div>
-                      <div className="mp-marquee-bar">
-                        <div className="mp-marquee-inner">
-                          <span className="mp-marquee-label">Latest:</span>
-                          <div className="mp-marquee-outer">
-                            <div className="mp-marquee-track" style={{ animationDuration: "52s" } as CSSProperties}>
-                              <span className="mp-item">
-                                <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-                </div>
-                <div className="cm-header-center-col" />
-                <div className="cm-header-right-col" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-  );
-}
 
-function ImportedArticle() {
-  return (
-    <article className="page status-publish" id="post-42829">
-      <div className="cm-entry-summary">
-        <div className="clear-both" style={{ height: "30px" }} aria-hidden="true" />
-        <div className="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-b5d277d4 [align-items:normal]!" style={{ paddingRight: "2px", paddingBottom: "24px" }}>
-          <div className="wp-block-column is-layout-flow wrap-break-word [min-width:0px] [word-break:break-word]">
-            <div className="mp-tab-links flex gap-[12px]"><a className="mp-tab-link" style={{ background: "linear-gradient(90deg, rgb(11, 18, 32) 0%, rgb(17, 24, 39) 100%)", color: "rgb(255, 255, 255)", borderColor: "rgb(11, 18, 32)" }} href="/premium/tamil">தமிழ் Premium</a><a className="mp-tab-link" href="/premium/english">English Premium</a></div>
-          </div>
-          <div className="wp-block-column is-layout-flow wp-custom-css-83760fdf wrap-break-word [min-width:0px] [word-break:break-word]">
-            <form className="wp-custom-css-30a849aa wp-block-search mp-autosuggest-form" role="search" method="get">
-              <label className="wp-block-search__label hidden [width:100%]" htmlFor="wp-block-search__input-1">Search</label>
-              <div className="wp-block-search__inside-wrapper flex flex-auto flex-nowrap [max-width:100%]">
-                <input className="wp-block-search__input grow relative [min-width:3rem]" id="wp-block-search__input-1" placeholder="Search posts" defaultValue="" type="search" name="s" required autoComplete="off" aria-autocomplete="list" />
-                <button className="wp-block-search__button wp-element-button items-center justify-center w-[48px] break-normal" aria-label="Search" type="submit">Search</button>
-              </div>
-              <div className="mp-title-suggestions" role="listbox" hidden />
-            </form>
-          </div>
-        </div>
-        <div className="mp-premium-loop grid">
-          <article className="mp-premium-item [box-shadow:rgba(0,0,0,0.06)_0px_6px_18px] [overflow:hidden] [transition:transform_0.2s]">
-            <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">
-              <img className="[transition:transform_0.35s] [width:100%]" decoding="async" width="300" height="200" src="/site-assets/1fecbd59f950bcc5.webp" alt="" srcSet="/site-assets/1fecbd59f950bcc5.webp 300w, /site-assets/55b7f99d427f4c76.webp 600w" sizes="(max-width: 300px) 100vw, 300px" />
-            </a>
-            <h2 className="mp-premium-title [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [overflow:hidden]">
-              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-            </h2>
-            <div className="mp-premium-meta">November 11, 2026 12:54 PM</div>
-          </article>
-          <article className="mp-premium-item [box-shadow:rgba(0,0,0,0.06)_0px_6px_18px] [overflow:hidden] [transition:transform_0.2s]">
-            <a href="/premium-ta/the-story-of-ai-development-is-microsoft-spending-too-much">
-              <img className="[transition:transform_0.35s] [width:100%]" decoding="async" width="300" height="200" src="/site-assets/83ce878c91d7adac.webp" alt="" srcSet="/site-assets/83ce878c91d7adac.webp 300w, /site-assets/d15a869f2cf251ae.webp 600w" sizes="(max-width: 300px) 100vw, 300px" />
-            </a>
-            <h2 className="mp-premium-title [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [overflow:hidden]">
-              <a href="/premium-ta/the-story-of-ai-development-is-microsoft-spending-too-much">AI வளர்ச்சிக் கதை: மைக்ரோசாப்ட் அதிகமாகச் செலவு செய்கிறதா?</a>
-            </h2>
-            <div className="mp-premium-meta">November 9, 2026 11:53 AM</div>
-          </article>
-          <article className="mp-premium-item [box-shadow:rgba(0,0,0,0.06)_0px_6px_18px] [overflow:hidden] [transition:transform_0.2s]">
-            <a href="/premium-ta/a-major-turning-point-for-tmb-in-the-banking-sector-whats-next">
-              <img className="[transition:transform_0.35s] [width:100%]" decoding="async" width="300" height="200" src="/site-assets/09440b4386cf93c0.png" alt="" srcSet="/site-assets/09440b4386cf93c0.png 300w, /site-assets/fd9a1e4eedcae97f.png 750w" sizes="(max-width: 300px) 100vw, 300px" />
-            </a>
-            <h2 className="mp-premium-title [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [overflow:hidden]">
-              <a href="/premium-ta/a-major-turning-point-for-tmb-in-the-banking-sector-whats-next">TMB-யின் மாபெரும் வங்கித்துறை திருப்புமுனை – அடுத்து என்ன?</a>
-            </h2>
-            <div className="mp-premium-meta">November 7, 2026 9:00 AM</div>
-          </article>
-          <article className="mp-premium-item [box-shadow:rgba(0,0,0,0.06)_0px_6px_18px] [overflow:hidden] [transition:transform_0.2s]">
-            <a href="/premium-ta/the-fmcg-business-serves-as-the-driving-force-behind-itcs-robust-growth">
-              <img className="[transition:transform_0.35s] [width:100%]" loading="lazy" decoding="async" width="300" height="200" src="/site-assets/79de75d3b459c701.webp" alt="" srcSet="/site-assets/79de75d3b459c701.webp 300w, /site-assets/13f17af6cf352a93.webp 750w" sizes="auto, (max-width: 300px) 100vw, 300px" />
-            </a>
-            <h2 className="mp-premium-title [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [overflow:hidden]">
-              <a href="/premium-ta/the-fmcg-business-serves-as-the-driving-force-behind-itcs-robust-growth">ஐடிசியின் வலுவான வளர்ச்சிக்கு உந்துசக்தியாக விளங்கும் எஃப்எம்சிஜி வணிகம்</a>
-            </h2>
-            <div className="mp-premium-meta">November 5, 2026 9:00 AM</div>
-          </article>
-          <article className="mp-premium-item [box-shadow:rgba(0,0,0,0.06)_0px_6px_18px] [overflow:hidden] [transition:transform_0.2s]">
-            <a href="/premium-ta/reserve-bank-raises-interest-rates-twice-in-a-single-month-once-openly-and-once-quietly">
-              <img className="[transition:transform_0.35s] [width:100%]" loading="lazy" decoding="async" width="300" height="200" src="/site-assets/4c43c81c19880b3e.webp" alt="" srcSet="/site-assets/4c43c81c19880b3e.webp 300w, /site-assets/d50e185a2285bc16.webp 600w" sizes="auto, (max-width: 300px) 100vw, 300px" />
-            </a>
-            <h2 className="mp-premium-title [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [overflow:hidden]">
-              <a href="/premium-ta/reserve-bank-raises-interest-rates-twice-in-a-single-month-once-openly-and-once-quietly">ஒரே மாதத்தில் இரு முறை வட்டிகளை உயர்த்திய ரிசர்வ் வங்கி — ஒருமுறை வெளிப்படையாக, ஒருமுறை அமைதியாக</a>
-            </h2>
-            <div className="mp-premium-meta">November 3, 2026 11:00 AM</div>
-          </article>
-          <article className="mp-premium-item [box-shadow:rgba(0,0,0,0.06)_0px_6px_18px] [overflow:hidden] [transition:transform_0.2s]">
-            <a href="/premium-ta/lt-shares-rise-on-record-level-new-orders-and-33-profit-growth">
-              <img className="[transition:transform_0.35s] [width:100%]" loading="lazy" decoding="async" width="300" height="200" src="/site-assets/c3130f6f59e34ad3.webp" alt="" srcSet="/site-assets/c3130f6f59e34ad3.webp 300w, /site-assets/8f8a42a56b863627.webp 600w" sizes="auto, (max-width: 300px) 100vw, 300px" />
-            </a>
-            <h2 className="mp-premium-title [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [overflow:hidden]">
-              <a href="/premium-ta/lt-shares-rise-on-record-level-new-orders-and-33-profit-growth">சாதனை அளவிலான புதிய ஆர்டர்கள், 33% லாப வளர்ச்சியால் உயரும் L&amp;T பங்குகள்</a>
-            </h2>
-            <div className="mp-premium-meta">November 1, 2026 11:00 AM</div>
-          </article>
-        </div>
-        <div className="mp-premium-pagination text-center"><span className="page-numbers current content-between" aria-label="Page 1" aria-current="page">1</span><a className="page-numbers content-between" aria-label="Page 2" href="/premium/page/2">2</a><a className="page-numbers content-between" aria-label="Page 3" href="/premium/page/3">3</a><span className="page-numbers content-between">…</span><a className="page-numbers content-between" aria-label="Page 32" href="/premium/page/32">32</a><a className="next page-numbers content-between" href="/premium/page/2">Next »</a></div>
-        <div className="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-7387b849 [align-items:normal]!">
-          <div className="wp-block-column is-layout-flow wrap-break-word [min-width:0px] [word-break:break-word]" />
-        </div>
-      </div>
-      <div className="cm-entry-footer" />
-    </article>
-  );
-}
-
-function ImportedFooter() {
-  return (
-    <footer className="cm-footer cm-footer-builder" id="cm-footer">
-      <div className="cm-row">
-        <div className="cm-footer-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row grid">
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <aside className="widget widget_text" id="text-4">
-                  <h3 className="cm-widget-title">
-                    <span>எங்களை பற்றி</span>
-                  </h3>
+              <div className="lg:col-span-5 bg-card/10 border border-ink-foreground/15 p-6 backdrop-blur-md">
+                <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider">
+                  <Lock className="h-4 w-4" /> Subscriber-Only Access
+                </div>
+                <h3 className="mt-2 font-display text-xl font-bold text-white">
+                  உறுப்பினர்களுக்கு கிடைக்கும் நன்மைகள்
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-xs text-ink-foreground/80">
+                  <li className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <span>முழுமையான விளம்பரமில்லா வாசிப்பு அனுபவம்</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <span>வாரந்தோறும் 2 புதிய ஆழமான பங்கு மதிப்பு பகுப்பாய்வுகள்</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <span>ஆனந்த் சீனிவாசனின் பிரத்யேக முதலீட்டாளர் வகுப்புகள்</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <span>தனிப்பட்ட டெலிகிராம் சமூகத்தில் நேரடி கலந்துரையாடல்</span>
+                  </li>
+                </ul>
+                <div className="mt-6 pt-4 border-t border-ink-foreground/10 flex items-center justify-between">
                   <div>
-                    <p>நாங்கள் ஆழமான பகுப்பாய்வுகள் மற்றும் முதலீட்டு குறிப்புகளை வழங்குகிறோம். இதனால் ஒவ்வொரு வாசகரும் நிதி முடிவுகளை எளிதாக புரிந்துகொள்ள முடியும். எளிமையான மொழி, நிபுணர்களின் கருத்துரைகள் மூலம் பொருளாதாரம், காப்பீடு, நிதித்துறை மற்றும் உலக சந்தைகளை எளிமை படுத்துகிறோம். இதில் இருக்கும் செய்திகள் அனைத்தும் தகவல் மற்றும் கல்வி நோக்கத்திற்காக மட்டுமே. முதலீடு தொடர்பான முடிவுகளை எடுப்பதற்கு முன் அங்கீகாரம் பெற்ற தகுதிவாய்ந்த நிதி ஆலோசகரை அணுகவும்…</p>
+                    <p className="text-[11px] text-ink-foreground/60">தொடங்கும் விலை</p>
+                    <p className="text-xl font-bold text-white">₹499<span className="text-xs font-normal text-ink-foreground/60">/மாதம்</span></p>
                   </div>
-                </aside>
-                <aside className="widget_text widget" id="custom_html-8">
-                  <div>
-                    <div className="social-icons footer-social-icons flex gap-[14px]"><a href="https://www.facebook.com/MoneyPechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-facebook" />{"\n\t\t\t\t"}</a><a href="https://x.com/PechuMoney" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-x-twitter" />{"\n\t\t\t\t"}</a><a href="https://www.instagram.com/moneypechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-square-instagram" />{"\n\t\t\t\t"}</a><a href="/youtube-channels" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-youtube" />{"\n\t\t\t\t"}</a></div>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <aside className="widget" id="nav_menu-2">
-                  <h3 className="cm-widget-title">
-                    <span>பயனுள்ள இணைப்புகள்</span>
-                  </h3>
-                  <div>
-                    <ul className="menu" id="menu-footer-menu">
-                      <li className="menu-item" id="menu-item-35242">
-                        <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35243">
-                        <a href="/international-news">சர்வதேச செய்திகள்</a>
-                      </li>
-                      <li className="menu-item current-menu-item" id="menu-item-35244">
-                        <a aria-current="page" href="#">பிரீமியம்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35400">
-                        <a href="/books">புத்தகங்கள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-41652">
-                        <a href="/pricing">Pricing</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35309">
-                        <a href="/archives">Archives</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36431">
-                        <a href="/privacy-policy">Privacy Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36430">
-                        <a href="/terms-conditions">Terms &amp; Conditions</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36428">
-                        <a href="/shipping-policy">Shipping Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36429">
-                        <a href="/refund-cancellation-policy">Refund &amp; Cancellation Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36688">
-                        <a href="/contact-us">Contact Us</a>
-                      </li>
-                    </ul>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <aside className="widget" id="recent-posts-3">
-                  <h3 className="cm-widget-title">
-                    <span>சமீபத்திய பதிவுகள்</span>
-                  </h3>
-                  <ul>
-                    <li>
-                      <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                    </li>
-                    <li>
-                      <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                    </li>
-                    <li>
-                      <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                    </li>
-                    <li>
-                      <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                    </li>
-                    <li>
-                      <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                    </li>
-                  </ul>
-                </aside>
-                <aside className="widget_text widget" id="custom_html-6">
-                  <div />
-                </aside>
+                  <Link
+                    to="/pricing"
+                    className="bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+                  >
+                    இப்போதே இணைவீர்
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="cm-footer-bottom-row">
-          <div className="cm-container">
-            <div className="cm-bottom-row grid">
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <div className="cm-copyright copyright">
-                  <p>Copyright © 2026 Corona Creative Solutions Private Limited.</p>
-                </div>
-              </div>
-              <div className="cm-footer-col cm-footer-bottom-2-col flex flex-col flex-wrap gap-[8px]">
+        </section>
+
+        {/* Filter & Search Bar */}
+        <section id="articles" className="border-b border-border bg-card py-6 px-4">
+          <div className="mx-auto max-w-7xl flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-1">
+                மொழி (Language):
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedLang("all")}
+                className={`px-3 py-1.5 text-xs font-bold transition-colors ${
+                  selectedLang === "all"
+                    ? "bg-foreground text-background"
+                    : "bg-muted text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                அனைத்தும் (All)
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedLang("ta")}
+                className={`px-3 py-1.5 text-xs font-bold font-tamil transition-colors ${
+                  selectedLang === "ta"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                தமிழ் Premium
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedLang("en")}
+                className={`px-3 py-1.5 text-xs font-bold transition-colors ${
+                  selectedLang === "en"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                English Premium
+              </button>
+            </div>
+
+            <div className="relative w-full sm:w-72">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="கட்டுரைகளைத் தேடுக..."
+                className="w-full bg-background border border-input pl-9 pr-4 py-1.5 text-sm outline-none focus:border-primary transition-colors font-tamil"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Premium Articles Grid */}
+        <section className="mx-auto max-w-7xl px-4 py-12">
+          <div className="mb-8 flex items-center justify-between border-b border-border pb-3">
+            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-primary" /> சமீபத்திய பிரீமியம் பகுப்பாய்வுகள்
+            </h2>
+            <span className="text-xs font-semibold text-muted-foreground">
+              {filteredArticles.length} கட்டுரைகள் காட்டப்படுகின்றன
+            </span>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredArticles.map((article) => (
+              <article
+                key={article.id}
+                className="group relative flex flex-col justify-between border border-border bg-card p-4 transition-all hover:border-foreground/30 hover:shadow-lg"
+              >
                 <div>
-                  <p>
-                    <img style={{ height: "auto" }} src="/site-assets/6b7cb42b0bf48f4a-fdd397dd60c99c5d8276fc6e3bd4d902.png" alt="Payment Logos" width="250" />
+                  <div className="relative aspect-16/10 overflow-hidden bg-muted">
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute top-2 right-2 bg-black/80 backdrop-blur-sm text-amber-400 p-1.5 shadow">
+                      <Lock className="h-3.5 w-3.5" />
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-2">
+                    <CategoryTag tone="ink">{article.categoryTa}</CategoryTag>
+                    <span className="text-[11px] font-medium text-muted-foreground">{article.readTime}</span>
+                  </div>
+
+                  <h3 className="mt-3 font-tamil text-lg font-bold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                    {article.title}
+                  </h3>
+
+                  <p className="mt-2 font-tamil text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                    {article.excerpt}
                   </p>
                 </div>
-              </div>
+
+                <div className="mt-6 pt-3 border-t border-border flex items-center justify-between">
+                  <span className="text-[11px] text-muted-foreground">{article.date}</span>
+                  <Link
+                    to="/pricing"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+                  >
+                    திறக்க (Unlock) <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {filteredArticles.length === 0 && (
+            <div className="py-16 text-center border border-dashed border-border p-8">
+              <p className="font-tamil text-base font-semibold text-muted-foreground">
+                உங்கள் தேடலுக்கு ஏற்ற பிரீமியம் கட்டுரைகள் எதுவும் கிடைக்கவில்லை.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedLang("all");
+                  setSearchQuery("");
+                }}
+                className="mt-4 text-xs font-bold text-primary hover:underline"
+              >
+                வடிகட்டிகளை அழிக்க (Reset Filters)
+              </button>
+            </div>
+          )}
+
+          {/* Simple Pagination */}
+          <div className="mt-12 flex items-center justify-center gap-2">
+            <span className="px-3 py-1 bg-primary text-primary-foreground text-xs font-bold">1</span>
+            <span className="px-3 py-1 bg-muted text-muted-foreground text-xs font-bold hover:text-foreground cursor-pointer">2</span>
+            <span className="px-3 py-1 bg-muted text-muted-foreground text-xs font-bold hover:text-foreground cursor-pointer">3</span>
+            <span className="px-2 text-xs text-muted-foreground">…</span>
+            <span className="px-3 py-1 bg-muted text-muted-foreground text-xs font-bold hover:text-foreground cursor-pointer">Next »</span>
+          </div>
+        </section>
+
+        {/* Upgrade Banner */}
+        <section className="bg-accent border-t border-border py-12 px-4 text-center">
+          <div className="mx-auto max-w-2xl">
+            <h3 className="font-display text-2xl font-bold">முழுமையான பகுப்பாய்வுகளை அணுக வேண்டுமா?</h3>
+            <p className="mt-2 font-tamil text-sm text-muted-foreground">
+              Money Pechu வருடாந்திர சந்தா மூலம் அனைத்து பிரீமியம் கட்டுரைகளையும், மாஸ்டர்கிளாஸ் காணொளிகளையும் பெறுங்கள்.
+            </p>
+            <div className="mt-6">
+              <Link
+                to="/pricing"
+                className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+              >
+                சந்தா திட்டங்களைப் பார்க்க (View Pricing) <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
-        </div>
-      </div>
-    </footer>
+        </section>
+      </main>
+      <Footer />
+    </div>
   );
-}
-
-
-function useImportedLayout() {
-  useEffect(() => {
-    const scrollingAreas = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-root]"));
-    const scrollTop = () =>
-      scrollingAreas.find(
-        (node) =>
-          node.clientHeight > 0 &&
-          node.scrollHeight > node.clientHeight &&
-          /^(auto|scroll)$/.test(getComputedStyle(node).overflowY),
-      )?.scrollTop ?? window.scrollY;
-    const scrollHeaders = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-header]"))
-      .slice(0, 128)
-      .flatMap((node) => {
-        try {
-          const states = JSON.parse(node.dataset["siteImportScrollHeader"] || "{}");
-          if (!states || typeof states !== "object") return [];
-          for (const key of ["desktop", "mobile"]) {
-            const state = states[key];
-            if (
-              !state ||
-              !Array.isArray(state.added) ||
-              !Array.isArray(state.removed) ||
-              state.added.length + state.removed.length > 32
-            )
-              delete states[key];
-          }
-          return [
-            {
-              node,
-              states,
-              original: new Set(node.classList),
-              originalFill: node.getAttribute("fill"),
-              transform: node.style.getPropertyValue("transform"),
-              priority: node.style.getPropertyPriority("transform"),
-            },
-          ];
-        } catch {
-          return [];
-        }
-      });
-    function syncScrollHeaders(reset = false) {
-      for (const { node, states, original, originalFill, transform, priority } of scrollHeaders) {
-        if (!reset && node.getAttribute("data-import-menu-open") === "true") continue;
-        const state = states[innerWidth < 768 ? "mobile" : "desktop"];
-        if ([states.desktop, states.mobile].some((entry) => entry && Object.hasOwn(entry, "fill"))) {
-          if (originalFill === null) node.removeAttribute("fill");
-          else node.setAttribute("fill", originalFill);
-        }
-        if (states.desktop?.transform || states.mobile?.transform) {
-          if (transform) node.style.setProperty("transform", transform, priority);
-          else node.style.removeProperty("transform");
-        }
-        for (const value of [states.desktop, states.mobile].filter(Boolean) as {
-          added: string[];
-          removed: string[];
-        }[]) {
-          for (const token of [...(value.added || []), ...(value.removed || [])]) {
-            if (typeof token !== "string" || !token || /\s/.test(token)) continue;
-            node.classList.toggle(token, original.has(token));
-          }
-        }
-        if (reset || !state || !Number.isFinite(state.threshold) || scrollTop() < state.threshold) continue;
-        let until = state.until;
-        if (
-          typeof state.untilAnchor === "string" &&
-          /^\d$/.test(state.untilAnchor) &&
-          Number.isFinite(state.untilProgress) &&
-          Math.abs(state.untilProgress) <= 2
-        ) {
-          const anchor = document.querySelector<HTMLElement>(
-            '[data-site-import-header-end="' + state.untilAnchor + '"]',
-          );
-          if (anchor) until = anchor.getBoundingClientRect().top + scrollTop() + innerHeight * state.untilProgress;
-        }
-        if (Number.isFinite(until) && scrollTop() >= until) continue;
-        if (state.fill === null) node.removeAttribute("fill");
-        else if (typeof state.fill === "string" && state.fill.length <= 256 && !/url\(/i.test(state.fill))
-          node.setAttribute("fill", state.fill);
-        if (
-          typeof state.transform === "string" &&
-          state.transform.length <= 128 &&
-          CSS.supports("transform", state.transform)
-        )
-          node.style.setProperty("transform", state.transform, "important");
-        for (const token of state.added || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.add(token);
-        for (const token of state.removed || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.remove(token);
-      }
-    }
-    const handleScroll = () => {
-      syncScrollHeaders();
-    };
-    function resizeSummaries() {
-      syncScrollHeaders();
-    }
-    document.addEventListener("load", handleScroll, true);
-    resizeSummaries();
-    const parallaxFrame = requestAnimationFrame(handleScroll);
-    window.addEventListener("resize", resizeSummaries);
-    document.addEventListener("scroll", handleScroll, { passive: true, capture: true });
-    return () => {
-      cancelAnimationFrame(parallaxFrame);
-      syncScrollHeaders(true);
-      document.removeEventListener("load", handleScroll, true);
-      window.removeEventListener("resize", resizeSummaries);
-      document.removeEventListener("scroll", handleScroll, true);
-    };
-  }, []);
 }

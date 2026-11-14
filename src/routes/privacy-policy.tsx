@@ -1,592 +1,177 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, Clock, Mail, Shield, ShieldAlert, ShieldCheck } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import type { CSSProperties } from "react";
-import { useEffect } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import capturedCSS from "../styles/pages/privacy-policy.css?raw";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => ({ meta: [{ title: "privacy policy - Money Pechu" }] }),
-  staticData: { importedDocument: { html: { "lang": "en-US" }, body: { "className": "page cm-normal-container cm-no-sidebar wide cm-started-content", "data-site-import-responsive-incomplete": "scroll" } } },
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Privacy Policy | Money Pechu" },
+      {
+        name: "description",
+        content:
+          "Privacy Policy for Money Pechu (moneypechu.com). Details on how we collect, store, and protect user and subscriber personal data.",
+      },
+    ],
+  }),
+  component: PrivacyPolicyPage,
 });
 
-function Index() {
-  useImportedLayout();
+function PrivacyPolicyPage() {
   return (
-    <>
-      <style>{`@layer imported-inline {\n${capturedCSS}\n}`}</style>
-      <div className="site [max-width:100%] [@media_screen_and_(max-width:1190px)]:[width:100%]" id="page">
-        <a className={"screen-reader-text wrap-normal! absolute! [overflow:hidden] [&:focus]:left-[5px] [&:focus]:top-[5px] [&:focus]:[z-index:100000]"} href="#main">Skip to content</a>
-        <Header />
-        <div className="cm-content" id="cm-content">
-          <div className="cm-container">
-            <div className="cm-row gap-y-[60px]">
-              <div className="cm-primary" id="cm-primary">
-                <div className="cm-posts clearfix gap-[20px] relative">
-                  <article className="page status-publish" id="post-731">
-                    <div className="cm-entry-summary">
-                      <p>At Money Pechu, we value your privacy. This Privacy Policy describes how we collect, use, and protect your personal information when you visit or make a purchase on our website (https://moneypechu.com).</p>
-                      <p>We collect your name, email, phone number, billing/shipping address, and payment details only to process your order and communicate with you. Book purchases are securely processed through PayU, while Premium Subscription payments are securely processed through Razorpay.</p>
-                      <p>We do not sell, rent, or share your data with third parties except as required for order fulfillment or legal obligations.</p>
-                      <p>You can contact us at <a href="mailto:support@moneypechu.com">support@moneypechu.com</a> for any privacy-related queries.</p>
-                      <p />
-                    </div>
-                    <div className="cm-entry-footer" />
-                  </article>
-                </div>
-              </div>
-            </div>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        {/* Header Hero */}
+        <section className="border-b border-border bg-card py-12 px-4">
+          <div className="mx-auto max-w-4xl">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary mb-4 transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> முகப்புப் பக்கத்திற்கு (Back to Home)
+            </Link>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+              <Shield className="h-3.5 w-3.5" /> Legal & Transparency
+            </span>
+            <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">
+              Privacy Policy / தனியுரிமைக் கொள்கை
+            </h1>
+            <p className="mt-2 text-xs text-muted-foreground flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" /> Last updated: November 11, 2026 · Official Policy
+            </p>
           </div>
-        </div>
-        <Footer />
-        <a style={{ display: "none" }} href="#cm-masthead" id="scroll-up">
-          <i className="fa fa-chevron-up items-center justify-center w-[48px]" />
-        </a>
-      </div>
-      <div className={"screen-reader-text wrap-normal! absolute! [overflow:hidden] [&:focus]:left-[5px] [&:focus]:top-[5px] [&:focus]:[z-index:100000]"} role="status" />
-    </>
-  );
-}
+        </section>
 
-function ImportedHeader() {
-  return (
-    <header className="cm-header-builder cm-layout-1-style-1 cm-full-width" id="cm-masthead">
-      <div className="cm-row cm-desktop-row cm-main-header">
-        <div className="cm-header-top-row">
-          <div className="cm-container">
-            <div className="cm-top-row items-center justify-between">
-              <div className="cm-header-left-col items-center flex gap-[16px]">
+        {/* Legal Body */}
+        <section className="mx-auto max-w-4xl px-4 py-12 font-sans">
+          <div className="prose prose-slate dark:prose-invert max-w-none space-y-8 text-foreground/90">
+            {/* Overview Card */}
+            <div className="border border-primary/20 bg-primary/5 p-6 not-prose">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="h-6 w-6 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <div style={{ fontFamily: "monospace", textAlign: "left" }} id="time">Wed Nov 11 2026 04:22:10</div>
-                </div>
-              </div>
-              <div className="cm-header-center-col items-center flex gap-[16px]" />
-              <div className="cm-header-right-col items-center flex gap-[16px]">
-                <div className="social-icons header-social-icons social-separator-pipe items-center flex gap-[14px]"><a href="https://www.facebook.com/MoneyPechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-facebook" />{"\n\t\t\t\t"}</a><a href="https://x.com/PechuMoney" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-x-twitter" />{"\n\t\t\t\t"}</a><a href="https://www.instagram.com/moneypechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-square-instagram" />{"\n\t\t\t\t"}</a><a href="/youtube-channels" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-youtube" />{"\n\t\t\t\t"}</a></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="cm-header-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row items-center flex justify-between">
-              <div className="cm-header-left-col items-center flex basis-[30%] gap-[16px]">
-                <div className="cm-site-branding">
-                  <a href="/" rel="home">
-                    <img width="957" height="222" src="/site-assets/311a9e9da1ba3adb.png" alt="Money Pechu" decoding="async" fetchPriority="high" srcSet="/site-assets/311a9e9da1ba3adb.png 957w, /site-assets/642fc880f1317438.png 800w, /site-assets/4ce8828020dfe359.png 600w, /site-assets/0092a896bb0855ce.png 300w, /site-assets/bd719b6c1c926f02.png 768w" sizes="(max-width: 957px) 100vw, 957px" />
-                  </a>
-                </div>
-              </div>
-              <div className="cm-header-center-col items-center flex">
-                <section className="widget widget-header-sidebar-2 widget_text" id="text-6">
-                  <div>
-                    <div className="mp-marquee-bar">
-                      <div className="mp-marquee-inner">
-                        <span className="mp-marquee-label">Latest:</span>
-                        <div className="mp-marquee-outer">
-                          <div className="mp-marquee-track" style={{ animationDuration: "52s" } as CSSProperties}>
-                            <span className="mp-item">
-                              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                            </span>
-                            <span className="mp-item">
-                              <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              </div>
-              <div className="cm-header-right-col items-center flex gap-[16px]">
-                <nav className="cm-secondary-nav menu" id="cm-secondary-nav">
-                  <ul className="flex flex-wrap" id="cm-secondary-menu">
-                    <li className="mesecondry menu-item justify-between relative" id="menu-item-37637">
-                      <a href="/account">Login</a>
-                    </li>
-                    <li className="mesecondry menu-item justify-between relative" id="menu-item-37645">
-                      <a href="/pricing">Subscribe Now</a>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="sticky-wrapper" style={{ height: "51px" }} id="sticky-wrapper" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":220},\"mobile\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":633}}"} data-site-import-responsive="85">
-          <div className="cm-header-bottom-row">
-            <div className="cm-container">
-              <div className="cm-bottom-row">
-                <div className="cm-header-left-col">
-                  <nav className="cm-primary-nav" id="cm-primary-nav">
-                    <ul className="menu-scrollbar" id="cm-primary-menu" data-site-import-responsive="91">
-                      <li className="menu-item" id="menu-item-677">
-                        <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-39897">
-                        <a href="/international-news">சர்வதேச செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-679">
-                        <a href="/premium">பிரீமியம்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35310">
-                        <a href="/books">புத்தகங்கள் (Books)</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35405">
-                        <a href="/archives">Archives</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35833">
-                        <a href="/cart"><img className="book-cart" src="/site-assets/46fc2bb46517c2cb.png" /> Cart <span /></a>
-                      </li>
-                    </ul>
-                  </nav>
-                </div>
-                <div className="cm-header-center-col" />
-                <div className="cm-header-right-col">
-                  <div className="cm-top-search">
-                    <i className="fa fa-search search-top" />
-                    <div className="search-form-top">
-                      <form className="search-form clearfix mp-autosuggest-form" method="get" role="search">
-                        <div className="search-wrap"><input className="s" type="search" name="s" defaultValue="" placeholder="Search" autoComplete="off" aria-autocomplete="list" /><button className="search-icon" type="submit" /></div>
-                        <div className="mp-title-suggestions" role="listbox" hidden />
-                      </form>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="cm-row cm-mobile-row">
-        <div className="cm-header-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row items-center flex justify-between">
-              <div className="cm-header-left-col items-center flex basis-[30%] gap-[16px]">
-                <div className="cm-site-branding">
-                  <a href="/" rel="home">
-                    <img width="957" height="222" src="/site-assets/311a9e9da1ba3adb.png" alt="Money Pechu" decoding="async" srcSet="/site-assets/311a9e9da1ba3adb.png 957w, /site-assets/642fc880f1317438.png 800w, /site-assets/4ce8828020dfe359.png 600w, /site-assets/0092a896bb0855ce.png 300w, /site-assets/bd719b6c1c926f02.png 768w" sizes="(max-width: 957px) 100vw, 957px" />
-                  </a>
-                </div>
-              </div>
-              <div className="cm-header-center-col items-center flex">
-                <aside className="widget clearfix" id="nav_menu-3">
-                  <div>
-                    <ul className="menu [@media(max-width:480px)]:flex [@media(max-width:768px)]:flex" id="menu-user-login">
-                      <li className="mesecondry menu-item">
-                        <a href="/account">Login</a>
-                      </li>
-                      <li className="mesecondry menu-item">
-                        <a href="/pricing">Subscribe Now</a>
-                      </li>
-                    </ul>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-header-right-col items-center flex gap-[16px]">
-                <div>
-                  <button className="cm-menu-toggle" type="button" aria-expanded="false" aria-label="Menu">{"\n\t\t"}<svg className="cm-icon cm-icon--bars [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 19H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Zm0-6H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Zm0-6H3a1 1 0 0 1 0-2h18a1 1 0 0 1 0 2Z" /></svg>{"\t\t"}<svg className="cm-icon cm-icon--x-mark [transition:0.3s]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.4 12 8.3-8.3c.4-.4.4-1 0-1.4s-1-.4-1.4 0L12 10.6 3.7 2.3c-.4-.4-1-.4-1.4 0s-.4 1 0 1.4l8.3 8.3-8.3 8.3c-.4.4-.4 1 0 1.4.2.2.4.3.7.3s.5-.1.7-.3l8.3-8.3 8.3 8.3c.2.2.5.3.7.3s.5-.1.7-.3c.4-.4.4-1 0-1.4L13.4 12z" /></svg>{"\t"}</button>
-                  <nav className="cm-mobile-nav cm-mobile-open-container [@media(max-width:768px)]:absolute [@media(max-width:768px)]:[filter:drop-shadow(rgba(153,153,153,0.1)_0px_4px_18px)] [@media(max-width:768px)]:[left:0px] [@media(max-width:768px)]:[right:0px] [@media(max-width:768px)]:[top:100%] [@media(max-width:768px)]:[width:100%] [@media(max-width:768px)]:[z-index:9]" id="cm-mobile-nav">
-                    <div className="cm-mobile-header-row" id="cm-mobile-header-row">
-                      <ul className="cm-mobile-menu" id="cm-mobile-menu">
-                        <li className="menu-item flex flex-wrap relative">
-                          <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                        </li>
-                        <li className="menu-item flex flex-wrap relative">
-                          <a href="/international-news">சர்வதேச செய்திகள்</a>
-                        </li>
-                        <li className="menu-item flex flex-wrap relative">
-                          <a href="/premium">பிரீமியம்</a>
-                        </li>
-                        <li className="menu-item flex flex-wrap relative">
-                          <a href="/books">புத்தகங்கள் (Books)</a>
-                        </li>
-                        <li className="menu-item flex flex-wrap relative">
-                          <a href="/archives">Archives</a>
-                        </li>
-                        <li className="menu-item flex flex-wrap relative">
-                          <a href="/cart"><img className="book-cart" src="/site-assets/46fc2bb46517c2cb.png" /> Cart <span /></a>
-                        </li>
-                      </ul>
-                    </div>
-                  </nav>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="sticky-wrapper" style={{ height: "1px" }} id="sticky-wrapper" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":220},\"mobile\":{\"added\":[\"is-sticky\"],\"removed\":[],\"threshold\":633}}"} data-site-import-responsive="249">
-          <div className="cm-header-bottom-row">
-            <div className="cm-container">
-              <div className="cm-bottom-row">
-                <div className="cm-header-left-col">
-                  <section className="widget widget-header-sidebar-2 widget_text" id="text-6">
-                    <div>
-                      <div className="mp-marquee-bar">
-                        <div className="mp-marquee-inner">
-                          <span className="mp-marquee-label">Latest:</span>
-                          <div className="mp-marquee-outer">
-                            <div className="mp-marquee-track" style={{ animationDuration: "52s" } as CSSProperties}>
-                              <span className="mp-item">
-                                <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/indias-grand-diwali-shopping-experiences">இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/pressure-on-gold-prices-likely-to-persist-due-to-the-iran-conflict-and-inflation-concerns">ஈரான் போர், பணவீக்க கவலைகளால் தங்கம் விலை மீதான அழுத்தம் நீடிக்க வாய்ப்பு</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/international-news/berkshire-executes-record-level-share-buybacks">சாதனை அளவிலான பங்குகளைத் திரும்ப வாங்கிய பெர்க்ஷயர்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season">பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்</a>
-                              </span>
-                              <span className="mp-item">
-                                <a href="/domestic-news/stock-markets-ended-on-a-balanced-note-on-diwali">தீபாவளியன்று சமநிலையில் முடிவடைந்த பங்கு சந்தைகள்</a>
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-                </div>
-                <div className="cm-header-center-col" />
-                <div className="cm-header-right-col" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function ImportedFooter() {
-  return (
-    <footer className="cm-footer cm-footer-builder" id="cm-footer">
-      <div className="cm-row">
-        <div className="cm-footer-main-row">
-          <div className="cm-container">
-            <div className="cm-main-row grid">
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <aside className="widget widget_text" id="text-4">
-                  <h3 className="cm-widget-title">
-                    <span>எங்களை பற்றி</span>
+                  <h3 className="font-display text-base font-bold text-foreground">
+                    எங்கள் தனியுரிமை உறுதிமொழி (Our Privacy Commitment)
                   </h3>
-                  <div>
-                    <p>நாங்கள் ஆழமான பகுப்பாய்வுகள் மற்றும் முதலீட்டு குறிப்புகளை வழங்குகிறோம். இதனால் ஒவ்வொரு வாசகரும் நிதி முடிவுகளை எளிதாக புரிந்துகொள்ள முடியும். எளிமையான மொழி, நிபுணர்களின் கருத்துரைகள் மூலம் பொருளாதாரம், காப்பீடு, நிதித்துறை மற்றும் உலக சந்தைகளை எளிமை படுத்துகிறோம். இதில் இருக்கும் செய்திகள் அனைத்தும் தகவல் மற்றும் கல்வி நோக்கத்திற்காக மட்டுமே. முதலீடு தொடர்பான முடிவுகளை எடுப்பதற்கு முன் அங்கீகாரம் பெற்ற தகுதிவாய்ந்த நிதி ஆலோசகரை அணுகவும்…</p>
-                  </div>
-                </aside>
-                <aside className="widget_text widget" id="custom_html-8">
-                  <div>
-                    <div className="social-icons footer-social-icons flex gap-[14px]"><a href="https://www.facebook.com/MoneyPechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-facebook" />{"\n\t\t\t\t"}</a><a href="https://x.com/PechuMoney" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-x-twitter" />{"\n\t\t\t\t"}</a><a href="https://www.instagram.com/moneypechu/" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-square-instagram" />{"\n\t\t\t\t"}</a><a href="/youtube-channels" rel="noopener noreferrer" target="_blank">{"\n\t\t\t\t\t"}<i className="fa-brands fa-youtube" />{"\n\t\t\t\t"}</a></div>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <aside className="widget" id="nav_menu-2">
-                  <h3 className="cm-widget-title">
-                    <span>பயனுள்ள இணைப்புகள்</span>
-                  </h3>
-                  <div>
-                    <ul className="menu" id="menu-footer-menu">
-                      <li className="menu-item" id="menu-item-35242">
-                        <a href="/national-news">உள்நாட்டு செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35243">
-                        <a href="/international-news">சர்வதேச செய்திகள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35244">
-                        <a href="/premium">பிரீமியம்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35400">
-                        <a href="/books">புத்தகங்கள்</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-41652">
-                        <a href="/pricing">Pricing</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-35309">
-                        <a href="/archives">Archives</a>
-                      </li>
-                      <li className="menu-item current-menu-item current_page_item" id="menu-item-36431">
-                        <a aria-current="page" href="#">Privacy Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36430">
-                        <a href="/terms-conditions">Terms &amp; Conditions</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36428">
-                        <a href="/shipping-policy">Shipping Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36429">
-                        <a href="/refund-cancellation-policy">Refund &amp; Cancellation Policy</a>
-                      </li>
-                      <li className="menu-item" id="menu-item-36688">
-                        <a href="/contact-us">Contact Us</a>
-                      </li>
-                    </ul>
-                  </div>
-                </aside>
-              </div>
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <aside className="widget" id="recent-posts-3">
-                  <h3 className="cm-widget-title">
-                    <span>சமீபத்திய பதிவுகள்</span>
-                  </h3>
-                  <ul>
-                    <li>
-                      <a href="/premium-ta/beyond-wooden-clogs-the-next-stage-in-crocs-evolution">மரக்காலணிகளுக்கு அப்பால்: க்ராக்ஸின் அடுத்த கட்ட வளர்ச்சி</a>
-                    </li>
-                    <li>
-                      <a href="/premium-en/beyond-clogs-crocs-builds-its-next-growth-story">Beyond Clogs: Crocs Builds Its Next Growth Story </a>
-                    </li>
-                    <li>
-                      <a href="/domestic-news/increase-in-advertising-expenditure-in-the-fmcg-sector-due-to-an-improved-economic-environment">பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு</a>
-                    </li>
-                    <li>
-                      <a href="/international-news/us-dow-rises-by-1100-points-following-a-drop-in-crude-oil-prices">கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு</a>
-                    </li>
-                    <li>
-                      <a href="/domestic-news/tata-group-what-did-n-chandrasekaran-and-mehli-mistry-discuss">டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் என்ன பேசினார்கள்?</a>
-                    </li>
-                  </ul>
-                </aside>
-                <aside className="widget_text widget" id="custom_html-6">
-                  <div />
-                </aside>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="cm-footer-bottom-row">
-          <div className="cm-container">
-            <div className="cm-bottom-row grid">
-              <div className="cm-footer-col flex flex-col flex-wrap gap-[8px]">
-                <div className="cm-copyright copyright">
-                  <p>Copyright © 2026 Corona Creative Solutions Private Limited.</p>
-                </div>
-              </div>
-              <div className="cm-footer-col cm-footer-bottom-2-col flex flex-col flex-wrap gap-[8px]">
-                <div>
-                  <p>
-                    <img style={{ height: "auto" }} src="/site-assets/6b7cb42b0bf48f4a-fdd397dd60c99c5d8276fc6e3bd4d902.png" alt="Payment Logos" width="250" />
+                  <p className="mt-1 font-tamil text-xs text-muted-foreground leading-relaxed">
+                    Money Pechu (moneypechu.com) வாசகர்களின் தனியுரிமையை நாங்கள் மிகவும் மதிக்கிறோம். உங்கள்
+                    தனிப்பட்ட தரவுகளை ஒருபோதும் மூன்றாம் நபர்களுக்கோ அல்லது விளம்பர நிறுவனங்களுக்கோ விற்க மாட்டோம்.
                   </p>
                 </div>
               </div>
             </div>
+
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground border-b border-border pb-2">
+                1. நாங்கள் சேகரிக்கும் தகவல்கள் (Information We Collect)
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground font-tamil">
+                நீங்கள் எங்கள் தளத்தைப் பார்வையிடும்போது, புத்தகங்களை வாங்கும் போது அல்லது பிரீமியம் சந்தாவில் இணையும்
+                போது பின்வரும் அத்தியாவசிய தகவல்களை மட்டுமே நாங்கள் சேகரிக்கிறோம்:
+              </p>
+              <ul className="mt-3 list-disc pl-5 space-y-1.5 text-xs text-muted-foreground font-tamil">
+                <li>
+                  <strong className="text-foreground">தொடர்புத் தகவல்கள்:</strong> பெயர், மின்னஞ்சல் முகவரி (Email Address), மற்றும் தொலைபேசி எண் (Mobile Number).
+                </li>
+                <li>
+                  <strong className="text-foreground">டெலிவரி முகவரி:</strong> அச்சுப் புத்தகங்களை (Hardcover/Paperback Books) கூரியர் மூலம் உங்களுக்கு அனுப்பத் தேவையான அஞ்சல் முகவரி.
+                </li>
+                <li>
+                  <strong className="text-foreground">பரிவர்த்தனை விவரங்கள்:</strong> உங்கள் ஆர்டர் ஐடி, சந்தா காலம் மற்றும் கட்டண ரசீது தகவல்கள்.
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground border-b border-border pb-2">
+                2. கட்டணப் பாதுகாப்பு (Payment Security & Processing)
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                We strictly do <strong>NOT</strong> store or have direct access to your credit card, debit card numbers, CVV, or banking PINs on our servers.
+              </p>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2 not-prose">
+                <div className="border border-border bg-card p-4">
+                  <span className="text-xs font-bold text-primary uppercase tracking-wider">Book Purchases</span>
+                  <h4 className="font-bold text-sm mt-1">PayU Payment Gateway</h4>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Processed securely via PCI-DSS compliant PayU gateway with 256-bit SSL encryption.
+                  </p>
+                </div>
+                <div className="border border-border bg-card p-4">
+                  <span className="text-xs font-bold text-primary uppercase tracking-wider">Subscriptions</span>
+                  <h4 className="font-bold text-sm mt-1">Razorpay India</h4>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Recurring and one-time membership subscriptions processed securely via Razorpay.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground border-b border-border pb-2">
+                3. தகவல்களைப் பயன்படுத்தும் விதம் (How We Use Your Data)
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground font-tamil">
+                சேகரிக்கப்படும் தகவல்கள் கீழ்க்கண்ட நோக்கங்களுக்காக மட்டுமே பயன்படுத்தப்படுகின்றன:
+              </p>
+              <ul className="mt-3 list-disc pl-5 space-y-1.5 text-xs text-muted-foreground font-tamil">
+                <li>புத்தகங்களை உங்கள் முகவரிக்கு பத்திரமாக அனுப்பி வைப்பதற்கு.</li>
+                <li>பிரீமியம் சந்தா கணக்கை செயல்படுத்துவதற்கும், தனிப்பட்ட லாகின் இணைப்புகளை அனுப்புவதற்கும்.</li>
+                <li>முக்கிய சந்தை எச்சரிக்கைகள் மற்றும் வாராந்திர நிதி சுற்றறிக்கைகளை (Newsletter) மின்னஞ்சலில் அனுப்புவதற்கு.</li>
+                <li>வாடிக்கையாளர் ஆதரவு சேவைகள் மற்றும் சந்தேகங்களுக்கு தீர்வு காண்பதற்கு.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground border-b border-border pb-2">
+                4. குக்கீகள் மற்றும் அனலிட்டிக்ஸ் (Cookies & Analytics)
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                We use standard, non-invasive performance cookies solely to remember your logged-in state, optimize page loading speed, and monitor overall site traffic patterns to improve our journalism experience. You may choose to disable cookies in your browser settings at any time.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground border-b border-border pb-2">
+                5. சட்டரீதியான பொறுப்புத் துறப்பு (Financial Journalism Disclaimer)
+              </h2>
+              <div className="mt-3 border-l-4 border-amber-500 bg-amber-500/10 p-4 not-prose">
+                <div className="flex items-start gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs uppercase tracking-wider">
+                  <ShieldAlert className="h-4 w-4 shrink-0" /> முதலீட்டு எச்சரிக்கை (Statutory Notice)
+                </div>
+                <p className="mt-1 font-tamil text-xs text-foreground/90 leading-relaxed">
+                  Money Pechu தளத்தில் வெளியிடப்படும் அனைத்து தகவல்களும் செய்திகள் மற்றும் நிதி அறிவு நோக்கத்திற்காக
+                  மட்டுமே வழங்கப்படுகின்றன. முதலீடு தொடர்பான இறுதி முடிவுகளை எடுப்பதற்கு முன் செபி (SEBI) அங்கீகாரம்
+                  பெற்ற தகுதிவாய்ந்த நிதி ஆலோசகரை அணுகவும்.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground border-b border-border pb-2">
+                6. எங்களைத் தொடர்பு கொள்ள (Contact & Grievance Redressal)
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                If you have questions regarding this Privacy Policy, wish to update your details, or request removal of your account:
+              </p>
+              <div className="mt-4 border border-border bg-card p-4 not-prose flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <p className="font-bold text-sm">Money Pechu Grievance Officer</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Chennai, Tamil Nadu, India</p>
+                </div>
+                <a
+                  href="mailto:support@moneypechu.com"
+                  className="inline-flex items-center gap-1.5 bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 w-fit"
+                >
+                  <Mail className="h-3.5 w-3.5" /> support@moneypechu.com
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </footer>
+        </section>
+      </main>
+      <Footer />
+    </div>
   );
-}
-
-
-function useImportedLayout() {
-  useEffect(() => {
-    const scrollingAreas = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-root]"));
-    const scrollTop = () =>
-      scrollingAreas.find(
-        (node) =>
-          node.clientHeight > 0 &&
-          node.scrollHeight > node.clientHeight &&
-          /^(auto|scroll)$/.test(getComputedStyle(node).overflowY),
-      )?.scrollTop ?? window.scrollY;
-    const scrollHeaders = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-header]"))
-      .slice(0, 128)
-      .flatMap((node) => {
-        try {
-          const states = JSON.parse(node.dataset["siteImportScrollHeader"] || "{}");
-          if (!states || typeof states !== "object") return [];
-          for (const key of ["desktop", "mobile"]) {
-            const state = states[key];
-            if (
-              !state ||
-              !Array.isArray(state.added) ||
-              !Array.isArray(state.removed) ||
-              state.added.length + state.removed.length > 32
-            )
-              delete states[key];
-          }
-          return [
-            {
-              node,
-              states,
-              original: new Set(node.classList),
-              originalFill: node.getAttribute("fill"),
-              transform: node.style.getPropertyValue("transform"),
-              priority: node.style.getPropertyPriority("transform"),
-            },
-          ];
-        } catch {
-          return [];
-        }
-      });
-    function syncScrollHeaders(reset = false) {
-      for (const { node, states, original, originalFill, transform, priority } of scrollHeaders) {
-        if (!reset && node.getAttribute("data-import-menu-open") === "true") continue;
-        const state = states[innerWidth < 768 ? "mobile" : "desktop"];
-        if ([states.desktop, states.mobile].some((entry) => entry && Object.hasOwn(entry, "fill"))) {
-          if (originalFill === null) node.removeAttribute("fill");
-          else node.setAttribute("fill", originalFill);
-        }
-        if (states.desktop?.transform || states.mobile?.transform) {
-          if (transform) node.style.setProperty("transform", transform, priority);
-          else node.style.removeProperty("transform");
-        }
-        for (const value of [states.desktop, states.mobile].filter(Boolean) as {
-          added: string[];
-          removed: string[];
-        }[]) {
-          for (const token of [...(value.added || []), ...(value.removed || [])]) {
-            if (typeof token !== "string" || !token || /\s/.test(token)) continue;
-            node.classList.toggle(token, original.has(token));
-          }
-        }
-        if (reset || !state || !Number.isFinite(state.threshold) || scrollTop() < state.threshold) continue;
-        let until = state.until;
-        if (
-          typeof state.untilAnchor === "string" &&
-          /^\d$/.test(state.untilAnchor) &&
-          Number.isFinite(state.untilProgress) &&
-          Math.abs(state.untilProgress) <= 2
-        ) {
-          const anchor = document.querySelector<HTMLElement>(
-            '[data-site-import-header-end="' + state.untilAnchor + '"]',
-          );
-          if (anchor) until = anchor.getBoundingClientRect().top + scrollTop() + innerHeight * state.untilProgress;
-        }
-        if (Number.isFinite(until) && scrollTop() >= until) continue;
-        if (state.fill === null) node.removeAttribute("fill");
-        else if (typeof state.fill === "string" && state.fill.length <= 256 && !/url\(/i.test(state.fill))
-          node.setAttribute("fill", state.fill);
-        if (
-          typeof state.transform === "string" &&
-          state.transform.length <= 128 &&
-          CSS.supports("transform", state.transform)
-        )
-          node.style.setProperty("transform", state.transform, "important");
-        for (const token of state.added || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.add(token);
-        for (const token of state.removed || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.remove(token);
-      }
-    }
-    const handleScroll = () => {
-      syncScrollHeaders();
-    };
-    function resizeSummaries() {
-      syncScrollHeaders();
-    }
-    document.addEventListener("load", handleScroll, true);
-    resizeSummaries();
-    const parallaxFrame = requestAnimationFrame(handleScroll);
-    window.addEventListener("resize", resizeSummaries);
-    document.addEventListener("scroll", handleScroll, { passive: true, capture: true });
-    return () => {
-      cancelAnimationFrame(parallaxFrame);
-      syncScrollHeaders(true);
-      document.removeEventListener("load", handleScroll, true);
-      window.removeEventListener("resize", resizeSummaries);
-      document.removeEventListener("scroll", handleScroll, true);
-    };
-  }, []);
 }

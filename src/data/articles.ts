@@ -8,6 +8,7 @@ export interface Article {
   date: string;
   image: string;
   readTime: string;
+  isDomestic?: boolean;
 }
 
 export const articlesData: Article[] = [
@@ -17,10 +18,11 @@ export const articlesData: Article[] = [
     title: "பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு",
     excerpt: "செப்டம்பர் மாதத்துடன் முடிவடைந்த காலாண்டில், முன்னணி FMCG நிறுவனங்கள் தங்கள் விளம்பரச் செலவுகளை அதிகரித்துள்ளன. மேக்ரோ பொருளாதாரச் சூழல் மேம்பட்டு, பண்டிகைக் கால விற்பனை சூடுபிடித்துள்ள நிலையில் நிறுவனங்களின் நிதி நிலை வலுவடைந்துள்ளது.",
     category: "Domestic Economy",
-    categoryTa: "உள்நாட்டு சந்தை",
+    categoryTa: "இந்தியப் பொருளாதாரம்",
     date: "November 10, 2026",
     image: "/site-assets/dad2b653c52d6531.webp",
     readTime: "3 min read",
+    isDomestic: true,
   },
   {
     id: "2",
@@ -32,6 +34,7 @@ export const articlesData: Article[] = [
     date: "November 10, 2026",
     image: "/site-assets/585836d5cbcc3596.webp",
     readTime: "4 min read",
+    isDomestic: false,
   },
   {
     id: "3",
@@ -43,6 +46,7 @@ export const articlesData: Article[] = [
     date: "November 10, 2026",
     image: "/site-assets/e93aac98ff138df2.webp",
     readTime: "4 min read",
+    isDomestic: true,
   },
   {
     id: "4",
@@ -54,6 +58,7 @@ export const articlesData: Article[] = [
     date: "November 10, 2026",
     image: "/site-assets/4a1614f8ea559a40.webp",
     readTime: "5 min read",
+    isDomestic: false,
   },
   {
     id: "5",
@@ -65,6 +70,7 @@ export const articlesData: Article[] = [
     date: "November 10, 2026",
     image: "/site-assets/3f72159aa48d53d2.webp",
     readTime: "3 min read",
+    isDomestic: false,
   },
   {
     id: "6",
@@ -73,9 +79,81 @@ export const articlesData: Article[] = [
     excerpt: "தீபாவளி சிறப்பு முஹுரத் வர்த்தகத்தில் இந்தியப் பங்குச் சந்தைகள் சமநிலையில் நிறைவடைந்தன. சில்லறை முதலீட்டாளர்களின் பங்களிப்பு குறிப்பிடத்தக்க அளவில் அதிகரித்துள்ளது.",
     category: "Stock Market",
     categoryTa: "பங்குச் சந்தை",
-    date: "November 10, 2026",
+    date: "November 09, 2026",
     image: "/site-assets/875086d77366938a.webp",
     readTime: "3 min read",
+    isDomestic: true,
+  },
+  {
+    id: "7",
+    slug: "/domestic-news/indias-grand-diwali-shopping-experiences",
+    title: "இந்தியாவின் பிரம்மாண்டமான தீபாவளி ஷாப்பிங் அனுபவங்கள் மற்றும் சில்லறை வர்த்தக வளர்ச்சி",
+    excerpt: "நாடு முழுவதும் தீபாவளி பண்டிகை காலத்தில் ₹4.25 லட்சம் கோடி மதிப்பிலான வர்த்தகம் நடைபெற்று புதிய சாதனையை படைத்துள்ளது. உள்ளூர் தயாரிப்புகளுக்கு நுகர்வோர் அதிக முக்கியத்துவம் அளித்துள்ளனர்.",
+    category: "Domestic Economy",
+    categoryTa: "இந்தியப் பொருளாதாரம்",
+    date: "November 09, 2026",
+    image: "/site-assets/95221dbfdb92689a.webp",
+    readTime: "4 min read",
+    isDomestic: true,
+  },
+  {
+    id: "8",
+    slug: "/domestic-news/titan-expects-record-breaking-sales-during-the-festive-season",
+    title: "பண்டிகைக் காலத்தில் சாதனை அளவிலான விற்பனையை எதிர்பார்க்கும் டைட்டன்",
+    excerpt: "தங்க நகை மற்றும் வாட்ச் துறையில் முன்னணியில் உள்ள டைட்டன் நிறுவனம் 25% அதிகமான வாடிக்கையாளர் வருகையைப் பதிவு செய்துள்ளது. நவீன தயாரிப்புகள் மற்றும் தள்ளுபடி சலுகைகள் விற்பனையை தூண்டியுள்ளன.",
+    category: "Corporate",
+    categoryTa: "நிறுவனச் செய்திகள்",
+    date: "November 08, 2026",
+    image: "/site-assets/f17a45325b0c0830.webp",
+    readTime: "3 min read",
+    isDomestic: true,
+  },
+  {
+    id: "9",
+    slug: "/domestic-news/rbi-monetary-policy-and-housing-loan-rates-outlook",
+    title: "ரிசர்வ் வங்கியின் பணவியல் கொள்கை: வீட்டுக் கடன் வட்டி விகிதங்களில் மாற்றங்கள்?",
+    excerpt: "வீட்டுக் கடன் வாங்குவோரின் சுமையைக் குறைக்க வங்கிகள் முன்னெடுக்கும் சலுகை வட்டித் திட்டங்கள் மற்றும் ரியல் எஸ்டேட் துறைக்கான நீண்டகால மூலதனப் போக்கு குறித்த சிறப்பு பார்வை.",
+    category: "RBI & Banking",
+    categoryTa: "வங்கி & கடன்",
+    date: "November 07, 2026",
+    image: "/site-assets/4c43c81c19880b3e.webp",
+    readTime: "5 min read",
+    isDomestic: true,
+  },
+  {
+    id: "10",
+    slug: "/international-news/global-semiconductor-chip-manufacturing-surge",
+    title: "உலகளாவிய செமிகண்டக்டர் சிப் உற்பத்தி: ஆசிய சந்தைகளின் ஆதிக்கம்",
+    excerpt: "தைவான், தென் கொரியா மற்றும் அமெரிக்கா இடையிலான சிப் தயாரிப்பு போட்டி அடுத்த கட்டத்தை எட்டியுள்ளது. வாகன உற்பத்தி மற்றும் AI தொழில்நுட்பங்களுக்கான தேவை அதிகரிப்பு.",
+    category: "Global Markets",
+    categoryTa: "சர்வதேச சந்தை",
+    date: "November 07, 2026",
+    image: "/site-assets/c3130f6f59e34ad3.webp",
+    readTime: "4 min read",
+    isDomestic: false,
+  },
+  {
+    id: "11",
+    slug: "/domestic-news/real-estate-trends-metro-cities-residential-demand",
+    title: "இந்திய பெருநகரங்களில் ரியல் எஸ்டேட் வளர்ச்சி: அடுக்குமாடி குடியிருப்புகளின் தேவை அதிகரிப்பு",
+    excerpt: "சென்னை, பெங்களூரு மற்றும் ஹைதராபாத் நகரங்களில் சொத்து விற்பனை புதிய உச்சத்தை எட்டியுள்ளது. வாடகை வருவாயும் 8% வரை அதிகரித்துள்ளதாக ஆய்வுகள் தெரிவிக்கின்றன.",
+    category: "Real Estate",
+    categoryTa: "ரியல் எஸ்டேட்",
+    date: "November 06, 2026",
+    image: "/site-assets/d50e185a2285bc16.webp",
+    readTime: "4 min read",
+    isDomestic: true,
+  },
+  {
+    id: "12",
+    slug: "/international-news/federal-reserve-interest-rate-cut-expectations",
+    title: "அமெரிக்க பெடரல் ரிசர்வ் வட்டி குறைப்பு எதிர்பார்ப்புகள்: உலகப் பங்குச் சந்தைகளில் எதிரொலி",
+    excerpt: "பணவீக்கம் இலக்கை நோக்கி குறைந்து வரும் நிலையில், அமெரிக்க மத்திய வங்கியின் அடுத்தகட்ட நகர்வுகள் ஆசிய மற்றும் ஐரோப்பிய பங்குச் சந்தைகளில் நேர்மறையான தாக்கத்தை ஏற்படுத்தியுள்ளன.",
+    category: "Global Markets",
+    categoryTa: "சர்வதேச சந்தை",
+    date: "November 05, 2026",
+    image: "/site-assets/8f8a42a56b863627.webp",
+    readTime: "5 min read",
+    isDomestic: false,
   },
 ];
-
