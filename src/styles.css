@@ -30,8 +30,13 @@
  */
 
 @theme inline {
-  --font-sans: "Inter", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
-  --font-tamil: "Noto Sans Tamil", "Inter", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "DM Sans", system-ui, sans-serif;
+  --font-display: "Playfair Display", "Noto Serif Tamil", Georgia, serif;
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-bull: var(--bull);
+  --color-bear: var(--bear);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,39 +80,43 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(1 0 0); /* Pure White #FFFFFF */
-  --foreground: oklch(0.208 0.042 265.7); /* Deep Obsidian #111827 */
-  --card: oklch(1 0 0); /* Pure White #FFFFFF */
-  --card-foreground: oklch(0.208 0.042 265.7); /* Deep Obsidian #111827 */
+  --radius: 0.25rem;
+  --background: oklch(0.98 0 0); /* Paper White #F9F9F9 */
+  --foreground: oklch(0.15 0 0); /* Newsroom Black #0C0C0C */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.208 0.042 265.7);
-  --primary: oklch(0.696 0.17 162.48); /* Fresh Electric Mint #10B981 */
-  --primary-foreground: oklch(1 0 0); /* White #FFFFFF */
-  --secondary: oklch(0.985 0.002 247); /* Light Grey #F9FAFB */
-  --secondary-foreground: oklch(0.208 0.042 265.7);
-  --muted: oklch(0.985 0.002 247); /* Light Grey #F9FAFB */
-  --muted-foreground: oklch(0.554 0.046 257.4); /* Slate #6B7280 */
-  --accent: oklch(0.696 0.17 162.48); /* Fresh Electric Mint #10B981 */
-  --accent-foreground: oklch(1 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.928 0.006 264); /* Light Border #E5E7EB */
-  --input: oklch(0.928 0.006 264);
-  --ring: oklch(0.696 0.17 162.48);
-  --chart-1: oklch(0.696 0.17 162.48);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.208 0.042 265.7);
-  --sidebar-primary: oklch(0.696 0.17 162.48);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.68 0.18 144); /* Bull Green #39B54A */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.6 0.23 27); /* Bear Red #E31C24 */
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.95 0.04 144);
+  --accent-foreground: oklch(0.38 0.11 144);
+  --destructive: oklch(0.6 0.23 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.88 0 0);
+  --ring: oklch(0.68 0.18 144);
+  --ink: oklch(0.15 0 0);
+  --ink-foreground: oklch(0.98 0 0);
+  --bull: oklch(0.68 0.18 144);
+  --bear: oklch(0.6 0.23 27);
+  --chart-1: oklch(0.68 0.18 144);
+  --chart-2: oklch(0.6 0.23 27);
+  --chart-3: oklch(0.15 0 0);
+  --chart-4: oklch(0.6 0 0);
+  --chart-5: oklch(0.8 0.1 144);
+  --sidebar: oklch(0.15 0 0);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.68 0.18 144);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.985 0.002 247);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.7);
-  --sidebar-border: oklch(0.928 0.006 264);
-  --sidebar-ring: oklch(0.696 0.17 162.48);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.25 0 0);
+  --sidebar-ring: oklch(0.68 0.18 144);
 }
 
 .dark {
@@ -153,7 +162,9 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+  :lang(ta), .font-tamil { line-height: 1.7; }
 }
 
 /* site-import tokens: begin (generated; re-import replaces this block) */
@@ -161,19 +172,12 @@
    (bg-site-import-primary, text-site-import-foreground, …); edit the
    --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
 :root {
-  --background: oklch(1 0 0);
-  --site-import-background: oklch(1 0 0);
-  --foreground: oklch(0.33289 0 0);
+  --site-import-background: oklch(0.98 0 0);
   --site-import-foreground: oklch(0.33289 0 0);
-  --primary: oklch(0.20768 0.03982 265.75);
-  --site-import-primary: oklch(0.20768 0.03982 265.75);
-  --primary-foreground: oklch(0.985 0 0);
+  --site-import-primary: oklch(0.15 0 0);
   --site-import-primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.35664 0.08645 56.84);
-  --site-import-accent: oklch(0.35664 0.08645 56.84);
-  --border: oklch(0.17764 0 0);
+  --site-import-accent: oklch(0.55 0.16 144);
   --site-import-border: oklch(0.17764 0 0);
-  --muted-foreground: oklch(0.55166 0.01381 285.94);
   --site-import-muted-foreground: oklch(0.55166 0.01381 285.94);
 }
 /* Design tokens captured from the imported site, registered as Tailwind
@@ -285,7 +289,7 @@ body {
   line-height: 1.75;
 }
 
-:lang(ta), [lang="ta"], .tamil-text {
+.tamil-text {
   font-family: var(--font-tamil);
   line-height: 1.75;
   text-rendering: optimizeLegibility;
