@@ -15,7 +15,7 @@ function Index() {
   useImportedLayout();
   return (
     <>
-      <style>{capturedCSS}</style>
+      <style>{`@layer imported-inline {\n${capturedCSS}\n}`}</style>
       <div className="site [max-width:100%] [@media_screen_and_(max-width:1190px)]:[width:100%]" id="page">
         <a className={"screen-reader-text wrap-normal! [overflow:hidden] [&:focus]:left-[5px] [&:focus]:top-[5px]"} href="#main">Skip to content</a>
         <Header />
