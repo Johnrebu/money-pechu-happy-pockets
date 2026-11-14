@@ -241,17 +241,17 @@ function ArchivesPage() {
               </div>
 
               {/* Fast Jump to Books */}
-              <div className="border border-foreground/15 bg-ink text-ink-foreground p-5">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
+              <div className="border border-emerald-500/30 bg-linear-to-br from-[#0B192C] to-[#0A3D2E] text-white p-5 rounded-sm">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">
                   Money Pechu Library
                 </span>
                 <h4 className="mt-1 font-display text-base font-bold">முழுமையான நிதி நூலகம்</h4>
-                <p className="mt-1 font-tamil text-xs text-ink-foreground/75">
+                <p className="mt-1 font-tamil text-xs text-slate-200">
                   கடந்த 10 ஆண்டுகளில் ஆனந்த் சீனிவாசன் எழுதிய புகழ்பெற்ற நிதி நூல்கள் மற்றும் கையேடுகள்.
                 </p>
                 <Link
                   to="/books"
-                  className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+                  className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:underline"
                 >
                   புத்தகக் காப்பகத்தைப் பார்க்க &rarr;
                 </Link>

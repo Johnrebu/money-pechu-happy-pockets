@@ -26,17 +26,27 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-ink text-ink-foreground text-xs">
+      <div className="bg-[#0B192C] text-white text-xs border-b border-white/10 select-none overflow-hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
-          <p className="font-tamil truncate">
-            <span className="mr-2 bg-secondary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-secondary-foreground">Breaking</span>
-            தமிழில் நம்பகமான நிதிச் செய்திகள் — Trust. Growth. Wealth.
-          </p>
-          <div className="hidden shrink-0 items-center gap-4 sm:flex">
-            <a href="https://www.youtube.com/@MoneyPechu" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-primary">
-              <Youtube className="h-3.5 w-3.5" /> YouTube
+          <div className="flex items-center gap-3 overflow-hidden flex-1">
+            <span className="shrink-0 bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-secondary-foreground rounded-xs animate-pulse">
+              Breaking
+            </span>
+            <div className="overflow-hidden relative flex-1">
+              <div className="animate-marquee flex items-center gap-12 font-tamil text-slate-200 text-xs">
+                <span>ஆர்பிஐ ரெப்போ வட்டி விகித முடிவு: முதலீட்டாளர்களுக்கு ஆனந்த் சீனிவாசன் ஆலோசனை •</span>
+                <span>24 காரட் தங்கம் புதிய உச்சம்: தங்கக் காசு வாங்குவதற்கான சரியான நேரம் எது? •</span>
+                <span>நிஃப்டி 50 & சென்செக்ஸ் புதிய ஏற்றம்: லாபத்தை புக் செய்யலாமா? •</span>
+                <span>ஆர்பிஐ ரெப்போ வட்டி விகித முடிவு: முதலீட்டாளர்களுக்கு ஆனந்த் சீனிவாசன் ஆலோசனை •</span>
+                <span>24 காரட் தங்கம் புதிய உச்சம்: தங்கக் காசு வாங்குவதற்கான சரியான நேரம் எது? •</span>
+              </div>
+            </div>
+          </div>
+          <div className="hidden shrink-0 items-center gap-4 sm:flex pl-4 border-l border-white/10">
+            <a href="https://www.youtube.com/@MoneyPechu" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition-colors">
+              <Youtube className="h-3.5 w-3.5 text-rose-500" /> YouTube
             </a>
-            <Link to="/pricing" className="font-semibold text-primary hover:underline">Subscribe Premium</Link>
+            <Link to="/pricing" className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">Subscribe Premium</Link>
           </div>
         </div>
       </div>

@@ -106,7 +106,7 @@ export function FinancialCalculators() {
               onClick={() => setActiveTab("retirement")}
               className={`flex items-center gap-2 px-5 py-2.5 text-xs font-bold transition-all ${
                 activeTab === "retirement"
-                  ? "bg-foreground text-background shadow"
+                  ? "bg-[#0B192C] text-white shadow"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -369,14 +369,14 @@ export function FinancialCalculators() {
                       {formatRupee(futureMonthlyExpenseAtRetirement)}/மாதம்
                     </span>
                   </div>
-                  <div className="bg-ink text-ink-foreground p-4 rounded border border-ink-foreground/20">
-                    <span className="text-xs font-bold text-primary block font-tamil">
+                  <div className="bg-[#0B192C] text-white p-4 rounded border border-[#1E293B]">
+                    <span className="text-xs font-bold text-emerald-400 block font-tamil">
                       தேவைப்படும் குறைந்தபட்ச ஓய்வூதிய நிதி (Target Corpus):
                     </span>
                     <span className="font-display text-3xl font-extrabold text-white font-mono block mt-1">
                       {formatRupee(targetCorpus)}
                     </span>
-                    <p className="text-[10px] text-ink-foreground/60 mt-1 font-tamil">
+                    <p className="text-[10px] text-slate-300 mt-1 font-tamil">
                       25 ஆண்டுகள் மாதாந்திர செலவுகளுக்கு பணவீக்கத்தை ஈடுகட்டும் முதலீடு.
                     </p>
                   </div>

@@ -29,7 +29,7 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
     .slice(0, 3);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex justify-center p-0 sm:p-4 md:p-6 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0B192C]/75 backdrop-blur-md flex justify-center p-0 sm:p-4 md:p-6 animate-in fade-in duration-200">
       <div
         className="relative w-full max-w-4xl bg-background border border-border shadow-2xl flex flex-col min-h-screen sm:min-h-0 sm:my-auto overflow-hidden"
         onClick={(e) => e.stopPropagation()}

@@ -236,13 +236,13 @@ function NationalNewsPage() {
                 <h4 className="mt-2 font-display text-base font-bold">
                   சமீபத்திய சந்தை பகுப்பாய்வு வீடியோ
                 </h4>
-                <div className="relative mt-3 aspect-video overflow-hidden bg-black flex items-center justify-center group cursor-pointer">
+                <div className="relative mt-3 aspect-video overflow-hidden bg-slate-900 flex items-center justify-center group cursor-pointer rounded-xs">
                   <img
                     src="/site-assets/dad2b653c52d6531.webp"
                     alt="Money Pechu YouTube Video"
-                    className="h-full w-full object-cover opacity-80 group-hover:scale-105 transition-transform"
+                    className="h-full w-full object-cover opacity-85 group-hover:scale-105 transition-transform"
                   />
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition-colors">
+                  <div className="absolute inset-0 bg-slate-950/40 flex items-center justify-center group-hover:bg-slate-950/20 transition-colors">
                     <PlayCircle className="h-12 w-12 text-white fill-red-600/80 drop-shadow-md group-hover:scale-110 transition-transform" />
                   </div>
                 </div>

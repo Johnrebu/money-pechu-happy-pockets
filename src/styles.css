@@ -35,6 +35,8 @@
   --font-display: "Playfair Display", "Noto Serif Tamil", Georgia, serif;
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
   --color-bull: var(--bull);
   --color-bear: var(--bear);
   --radius-sm: calc(var(--radius) - 4px);
@@ -100,8 +102,10 @@
   --border: oklch(0.9 0 0);
   --input: oklch(0.88 0 0);
   --ring: oklch(0.68 0.18 144);
-  --ink: oklch(0.15 0 0);
+  --ink: oklch(0.22 0.055 250); /* Deep Navy #0B192C */
   --ink-foreground: oklch(0.98 0 0);
+  --navy: oklch(0.22 0.055 250);
+  --navy-foreground: oklch(0.98 0 0);
   --bull: oklch(0.68 0.18 144);
   --bear: oklch(0.6 0.23 27);
   --chart-1: oklch(0.68 0.18 144);
@@ -109,13 +113,13 @@
   --chart-3: oklch(0.15 0 0);
   --chart-4: oklch(0.6 0 0);
   --chart-5: oklch(0.8 0.1 144);
-  --sidebar: oklch(0.15 0 0);
+  --sidebar: oklch(0.22 0.055 250); /* Deep Navy #0B192C */
   --sidebar-foreground: oklch(0.98 0 0);
   --sidebar-primary: oklch(0.68 0.18 144);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent: oklch(0.28 0.04 250);
   --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.25 0 0);
+  --sidebar-border: oklch(0.3 0.03 250);
   --sidebar-ring: oklch(0.68 0.18 144);
 }
 
@@ -139,6 +143,10 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.551 0.027 264.364);
+  --ink: oklch(0.18 0.045 250);
+  --ink-foreground: oklch(0.984 0.003 247.858);
+  --navy: oklch(0.18 0.045 250);
+  --navy-foreground: oklch(0.984 0.003 247.858);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -294,4 +302,99 @@ body {
   line-height: 1.75;
   text-rendering: optimizeLegibility;
 }
+
+/* 3D Perspective & Motion Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* 3D Float Animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-2deg);
+  }
+}
+
+@keyframes coin-spin-y {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes gold-sheen {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 6s ease-in-out infinite;
+}
+
+.animate-coin-spin {
+  animation: coin-spin-y 12s linear infinite;
+}
+
+.animate-gold-sheen {
+  background-size: 200% auto;
+  animation: gold-sheen 4s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 

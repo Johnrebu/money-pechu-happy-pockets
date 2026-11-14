@@ -2,7 +2,7 @@ import React from "react";
 import type { Article } from "@/data/articles";
 
 export function CategoryTag({ children, tone = "bull" }: { children: React.ReactNode; tone?: "bull" | "bear" | "ink" }) {
-  const cls = tone === "bear" ? "bg-secondary text-secondary-foreground" : tone === "ink" ? "bg-ink text-ink-foreground" : "bg-primary text-primary-foreground";
+  const cls = tone === "bear" ? "bg-secondary text-secondary-foreground" : tone === "ink" ? "bg-[#0B192C] text-white" : "bg-primary text-primary-foreground";
   return <span className={`inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${cls}`}>{children}</span>;
 }
 

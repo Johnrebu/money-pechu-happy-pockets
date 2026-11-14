@@ -4,6 +4,8 @@ import { ArrowRight, Check, Lock, Search, Sparkles, TrendingUp } from "lucide-re
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CategoryTag } from "@/components/brand/ArticleCard";
+import { TiltCard3D } from "@/components/brand/TiltCard3D";
+import { FloatingCoin } from "@/components/brand/FloatingCoin";
 
 export const Route = createFileRoute("/premium")({
   head: () => ({
@@ -132,19 +134,19 @@ function PremiumPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        {/* Dark Editorial Hero */}
-        <section className="bg-ink text-ink-foreground py-16 px-4 border-b border-border">
+        {/* Editorial Hero */}
+        <section className="bg-linear-to-br from-[#0B192C] via-[#0E2F44] to-[#0A3D2E] text-white py-16 px-4 border-b border-border">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 bg-primary/20 text-primary px-3 py-1 text-xs font-bold uppercase tracking-widest">
+                <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 px-3 py-1 text-xs font-bold uppercase tracking-widest border border-emerald-500/30">
                   <Sparkles className="h-3.5 w-3.5" /> Money Pechu Premium
                 </span>
                 <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
                   ஆழமான ஆய்வு. <br className="hidden sm:inline" />
-                  <span className="text-primary font-tamil">தெளிவான முதலீட்டு முடிவுகள்.</span>
+                  <span className="text-emerald-400 font-tamil">தெளிவான முதலீட்டு முடிவுகள்.</span>
                 </h1>
-                <p className="mt-4 font-tamil text-base text-ink-foreground/80 max-w-xl">
+                <p className="mt-4 font-tamil text-base text-slate-200 max-w-xl">
                   அனுபவம் வாய்ந்த ஆய்வாளர்களின் பிரத்யேக சந்தைக் கட்டுரைகள், நிறுவனங்களின் இருப்புநிலை ஆய்வு மற்றும்
                   நீண்டகால செல்வத்தை உருவாக்கும் வழிமுறைகள்.
                 </p>
@@ -157,42 +159,42 @@ function PremiumPage() {
                   </Link>
                   <a
                     href="#articles"
-                    className="inline-flex items-center gap-2 border border-ink-foreground/30 px-5 py-3 text-sm font-semibold hover:border-primary transition-colors"
+                    className="inline-flex items-center gap-2 border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-emerald-400 hover:text-emerald-300 transition-colors"
                   >
                     கட்டுரைகளைப் படிக்க
                   </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-card/10 border border-ink-foreground/15 p-6 backdrop-blur-md">
-                <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider">
+              <div className="lg:col-span-5 bg-white/5 border border-white/15 p-6 backdrop-blur-md rounded-sm">
+                <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
                   <Lock className="h-4 w-4" /> Subscriber-Only Access
                 </div>
                 <h3 className="mt-2 font-display text-xl font-bold text-white">
                   உறுப்பினர்களுக்கு கிடைக்கும் நன்மைகள்
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-xs text-ink-foreground/80">
+                <ul className="mt-4 space-y-2.5 text-xs text-slate-200">
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                     <span>முழுமையான விளம்பரமில்லா வாசிப்பு அனுபவம்</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                     <span>வாரந்தோறும் 2 புதிய ஆழமான பங்கு மதிப்பு பகுப்பாய்வுகள்</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                     <span>ஆனந்த் சீனிவாசனின் பிரத்யேக முதலீட்டாளர் வகுப்புகள்</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                     <span>தனிப்பட்ட டெலிகிராம் சமூகத்தில் நேரடி கலந்துரையாடல்</span>
                   </li>
                 </ul>
-                <div className="mt-6 pt-4 border-t border-ink-foreground/10 flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] text-ink-foreground/60">தொடங்கும் விலை</p>
-                    <p className="text-xl font-bold text-white">₹499<span className="text-xs font-normal text-ink-foreground/60">/மாதம்</span></p>
+                    <p className="text-[11px] text-slate-400">தொடங்கும் விலை</p>
+                    <p className="text-xl font-bold text-white">₹499<span className="text-xs font-normal text-slate-400">/மாதம்</span></p>
                   </div>
                   <Link
                     to="/pricing"
@@ -218,7 +220,7 @@ function PremiumPage() {
                 onClick={() => setSelectedLang("all")}
                 className={`px-3 py-1.5 text-xs font-bold transition-colors ${
                   selectedLang === "all"
-                    ? "bg-foreground text-background"
+                    ? "bg-[#0B192C] text-white shadow-xs"
                     : "bg-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -274,19 +276,22 @@ function PremiumPage() {
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {filteredArticles.map((article) => (
-              <article
+              <TiltCard3D
                 key={article.id}
-                className="group relative flex flex-col justify-between border border-border bg-card p-4 transition-all hover:border-foreground/30 hover:shadow-lg"
+                maxTilt={7}
+                scaleOnHover={1.02}
+                glowColor="rgba(5, 150, 105, 0.15)"
+                className="group relative flex flex-col justify-between border border-border bg-card p-4 transition-all hover:border-foreground/30 hover:shadow-lg rounded-sm"
               >
                 <div>
-                  <div className="relative aspect-16/10 overflow-hidden bg-muted">
+                  <div className="relative aspect-16/10 overflow-hidden bg-muted rounded-xs">
                     <img
                       src={article.image}
                       alt={article.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-2 right-2 bg-black/80 backdrop-blur-sm text-amber-400 p-1.5 shadow">
+                    <div className="absolute top-2 right-2 bg-[#0B192C]/90 backdrop-blur-sm text-amber-400 p-1.5 shadow border border-amber-400/20 rounded-xs">
                       <Lock className="h-3.5 w-3.5" />
                     </div>
                   </div>
@@ -314,7 +319,7 @@ function PremiumPage() {
                     திறக்க (Unlock) <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>
-              </article>
+              </TiltCard3D>
             ))}
           </div>
 

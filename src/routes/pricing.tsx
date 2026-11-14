@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Crown, HelpCircle, ShieldCheck, Sparkles, Star, Users, Zap } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { TiltCard3D } from "@/components/brand/TiltCard3D";
 import {
   Accordion,
   AccordionContent,
@@ -193,9 +194,12 @@ function PricingPage() {
               const isPopular = plan.popular;
               const isVip = plan.vip;
               return (
-                <div
+                <TiltCard3D
                   key={plan.id}
-                  className={`relative flex flex-col justify-between border bg-card p-6 transition-all duration-200 ${
+                  maxTilt={8}
+                  scaleOnHover={1.02}
+                  glowColor={isPopular ? "rgba(5, 150, 105, 0.25)" : isVip ? "rgba(217, 119, 6, 0.25)" : undefined}
+                  className={`relative flex flex-col justify-between border bg-card p-6 rounded-lg transition-all duration-200 ${
                     isPopular
                       ? "border-primary shadow-xl ring-2 ring-primary/20 scale-[1.02] z-10"
                       : isVip
@@ -205,7 +209,7 @@ function PricingPage() {
                 >
                   {plan.badge && (
                     <div
-                      className={`absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 text-[11px] font-bold tracking-wider uppercase text-white shadow ${
+                      className={`absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 text-[11px] font-bold tracking-wider uppercase text-white shadow rounded-xs z-30 ${
                         isPopular ? "bg-primary" : "bg-amber-600"
                       }`}
                     >
@@ -250,12 +254,12 @@ function PricingPage() {
                   <div className="mt-8 pt-4">
                     <button
                       type="button"
-                      className={`w-full py-3 text-sm font-semibold transition-all ${
+                      className={`w-full py-3 text-sm font-semibold transition-all rounded-xs cursor-pointer ${
                         isPopular
                           ? "bg-primary text-primary-foreground shadow hover:bg-primary/90"
                           : isVip
                           ? "bg-amber-600 text-white hover:bg-amber-700"
-                          : "border border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background"
+                          : "border border-foreground/30 bg-transparent text-foreground hover:bg-primary hover:text-white hover:border-primary"
                       }`}
                     >
                       {plan.ctaText}
@@ -264,21 +268,21 @@ function PricingPage() {
                       பாதுகாப்பான பரிவர்த்தனை · 100% Secure Checkout
                     </p>
                   </div>
-                </div>
+                </TiltCard3D>
               );
             })}
           </div>
         </section>
 
         {/* Member Perks Section */}
-        <section className="border-y border-border bg-ink text-ink-foreground py-16">
+        <section className="border-y border-[#1E293B] bg-linear-to-br from-[#0B192C] via-[#0F2942] to-[#0A3D2E] text-white py-16">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">Exclusive Member Perks</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">Exclusive Member Perks</p>
               <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl">
                 உறுப்பினர்களுக்கான தனித்துவ பலன்கள்
               </h2>
-              <p className="mt-3 font-tamil text-sm text-ink-foreground/70 max-w-2xl mx-auto">
+              <p className="mt-3 font-tamil text-sm text-slate-300 max-w-2xl mx-auto">
                 சாதாரண நிதிச் செய்திகளுக்கு அப்பாற்பட்டு, மூலதனத்தைப் பாதுகாத்து பெருக்கும் வழிகள்.
               </p>
             </div>
@@ -289,14 +293,14 @@ function PricingPage() {
                 return (
                   <div
                     key={idx}
-                    className="border border-ink-foreground/10 bg-white/5 p-6 backdrop-blur-sm transition-transform hover:-translate-y-1"
+                    className="border border-white/15 bg-white/5 p-6 backdrop-blur-sm transition-transform hover:-translate-y-1 rounded-sm"
                   >
-                    <div className="inline-flex p-3 bg-primary/20 text-primary">
+                    <div className="inline-flex p-3 bg-emerald-500/20 text-emerald-400 rounded-sm">
                       <Icon className="h-6 w-6" />
                     </div>
                     <h3 className="mt-4 font-display text-lg font-bold">{p.title}</h3>
-                    <p className="mt-1 font-tamil text-xs font-semibold text-primary">{p.titleTa}</p>
-                    <p className="mt-3 font-tamil text-xs text-ink-foreground/75 leading-relaxed">
+                    <p className="mt-1 font-tamil text-xs font-semibold text-emerald-400">{p.titleTa}</p>
+                    <p className="mt-3 font-tamil text-xs text-slate-300 leading-relaxed">
                       {p.desc}
                     </p>
                   </div>
@@ -333,7 +337,7 @@ function PricingPage() {
         </section>
 
         {/* Bottom CTA Banner */}
-        <section className="bg-linear-to-r from-emerald-950 via-slate-900 to-emerald-950 text-white py-16 text-center px-4">
+        <section className="bg-linear-to-r from-[#0B192C] via-[#0E3528] to-[#0B192C] text-white py-16 text-center px-4 border-t border-[#1E293B]">
           <div className="mx-auto max-w-3xl">
             <h2 className="font-display text-3xl font-bold md:text-4xl">
               இன்றே உங்கள் நிதி சுதந்திரப் பயணத்தைத் தொடங்குங்கள்

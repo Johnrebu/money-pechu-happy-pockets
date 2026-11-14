@@ -4,6 +4,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { booksData, type Book } from "@/data/books";
 import { useCart } from "@/context/CartContext";
+import { TiltCard3D } from "@/components/brand/TiltCard3D";
+import { Viewer360 } from "@/components/brand/Viewer360";
 import {
   BookOpen,
   ShoppingBag,
@@ -14,6 +16,9 @@ import {
   Shield,
   ArrowRight,
   Filter,
+  Eye,
+  Box,
+  X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/books")({
@@ -33,6 +38,7 @@ export const Route = createFileRoute("/books")({
 function BooksPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [sortBy, setSortBy] = useState<string>("featured");
+  const [show360Modal, setShow360Modal] = useState<boolean>(false);
   const { addToCart } = useCart();
 
   const categories = [
@@ -73,8 +79,18 @@ function BooksPage() {
                 ஆனந்த் சீனிவாசன் அவர்களின் நிதி நூல்கள்
               </h1>
               <p className="text-base sm:text-lg text-gray-600 font-tamil leading-[1.75]">
-                பங்குச் சந்தை முதலீடு, மியூச்சுவல் ஃபண்ட், பண மேலாண்மை மற்றும் குழந்தைகளுக்கான நிதி அறிவை எளிய தமிழில் கற்றுக் தரும் சிறந்த நூல்கள்.
+                பங்குச் சந்தை முதலீடு, மியூச்சுвал ஃபண்ட், பண மேலாண்மை மற்றும் குழந்தைகளுக்கான நிதி அறிவை எளிய தமிழில் கற்றுக் தரும் சிறந்த நூல்கள்.
               </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShow360Modal(true)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B192C] text-white text-xs font-bold hover:bg-emerald-600 transition-all shadow-md hover:-translate-y-0.5"
+                >
+                  <Box className="w-4 h-4 text-emerald-400" />
+                  <span>3D 360° புத்தக மாதிரி & காசு ஆய்வு (360° Interactive Viewer)</span>
+                </button>
+              </div>
             </div>
 
             {/* Quick Trust Badges */}
@@ -161,11 +177,14 @@ function BooksPage() {
               </div>
             </div>
 
-            {/* Book Cards Grid - Bordered Clean White Cards with Hover Elevation */}
+            {/* Book Cards Grid - Bordered Clean White Cards with 3D Tilt */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
               {sortedBooks.map((book) => (
-                <div
+                <TiltCard3D
                   key={book.id}
+                  maxTilt={8}
+                  scaleOnHover={1.02}
+                  glowColor="rgba(5, 150, 105, 0.15)"
                   className="group flex flex-col justify-between rounded-2xl bg-white border border-[#E5E7EB] p-5 shadow-xs hover:shadow-xl hover:border-emerald-500/50 transition-all duration-300"
                 >
                   {/* Book Image */}
@@ -176,6 +195,18 @@ function BooksPage() {
                           {book.badge}
                         </span>
                       )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setShow360Modal(true);
+                        }}
+                        title="Open 3D 360° Inspection"
+                        className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-md bg-[#0B192C]/85 hover:bg-emerald-600 text-white shadow-sm transition-colors cursor-pointer"
+                      >
+                        <Box className="h-3 w-3 text-emerald-400" />
+                        <span>3D பார்வை</span>
+                      </button>
                       <img
                         src={book.image}
                         alt={book.title}
@@ -244,12 +275,12 @@ function BooksPage() {
                       <span>கார்ட்டில் சேர்க்க (Add to Cart)</span>
                     </button>
                   </div>
-                </div>
+                </TiltCard3D>
               ))}
             </div>
 
-            {/* Bestseller Bundle Feature Section - High-Contrast Deep Obsidian Card */}
-            <div className="mt-16 rounded-3xl bg-[#111827] text-white p-6 sm:p-10 border border-gray-800 shadow-xl">
+            {/* Bestseller Bundle Feature Section - Money Pechu Deep Navy & Emerald Card */}
+            <div className="mt-16 rounded-3xl bg-linear-to-br from-[#0B192C] via-[#0E2F44] to-[#0A3D2E] text-white p-6 sm:p-10 border border-emerald-500/30 shadow-xl">
               <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div className="space-y-4 max-w-2xl text-center lg:text-left">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
@@ -294,6 +325,27 @@ function BooksPage() {
           </div>
         </section>
       </main>
+
+      {/* 360° Interactive 3D Book & Asset Inspection Modal */}
+      {show360Modal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B192C]/75 backdrop-blur-md overflow-y-auto"
+        >
+          <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto my-auto animate-in fade-in zoom-in-95 duration-200">
+            <button
+              type="button"
+              onClick={() => setShow360Modal(false)}
+              className="absolute top-4 right-4 z-50 p-2 rounded-full bg-white/90 text-slate-700 hover:text-slate-950 shadow-md hover:bg-white transition-all cursor-pointer"
+              title="Close 360° Viewer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <Viewer360 initialMode="book" />
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>
