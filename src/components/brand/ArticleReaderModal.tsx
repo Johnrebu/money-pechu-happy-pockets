@@ -127,7 +127,7 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
           </div>
 
           {/* Featured Image */}
-          <div className="aspect-16/9 overflow-hidden bg-muted border border-border shadow-sm">
+          <div className="aspect-video overflow-hidden bg-muted border border-border shadow-sm">
             <img
               src={article.image}
               alt={article.title}
