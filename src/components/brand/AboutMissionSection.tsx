@@ -21,7 +21,7 @@ export function AboutMissionSection() {
             <span>எங்கள் நோக்கம் • The Money Pechu Philosophy</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-tamil text-[#0B2A4A] leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-tamil text-[#1E293B] leading-tight">
             நம்பிக்கை. வளர்ச்சி. செல்வம்.
             <span className="block text-lg sm:text-xl font-normal font-sans text-gray-500 mt-1">
               Trust. Growth. Wealth for Every Tamil Family.
@@ -43,18 +43,18 @@ export function AboutMissionSection() {
           {/* Core Values Pill Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#E5E5DF]">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 mb-2" />
-              <h4 className="font-bold text-xs text-[#0B2A4A] font-tamil">100% நம்பகத்தன்மை</h4>
+              <ShieldCheck className="w-5 h-5 text-[#39B54A] mb-2" />
+              <h4 className="font-bold text-xs text-[#1E293B] font-tamil">100% நம்பகத்தன்மை</h4>
               <p className="text-[11px] text-gray-500 font-tamil mt-1">கமிஷன் அற்ற நடுநிலையான கருத்துகள்</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-              <Award className="w-5 h-5 text-emerald-600 mb-2" />
-              <h4 className="font-bold text-xs text-[#0B2A4A] font-tamil">ஆழ்ந்த அனுபவம்</h4>
+              <Award className="w-5 h-5 text-[#39B54A] mb-2" />
+              <h4 className="font-bold text-xs text-[#1E293B] font-tamil">ஆழ்ந்த அனுபவம்</h4>
               <p className="text-[11px] text-gray-500 font-tamil mt-1">30+ ஆண்டுகால முதலீட்டு அறிவு</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-              <Users className="w-5 h-5 text-emerald-600 mb-2" />
-              <h4 className="font-bold text-xs text-[#0B2A4A] font-tamil">எளிய தமிழ் விளக்கம்</h4>
+              <Users className="w-5 h-5 text-[#39B54A] mb-2" />
+              <h4 className="font-bold text-xs text-[#1E293B] font-tamil">எளிய தமிழ் விளக்கம்</h4>
               <p className="text-[11px] text-gray-500 font-tamil mt-1">அனைவருக்கும் புரியும் தெளிவான நடை</p>
             </div>
           </div>
@@ -62,7 +62,7 @@ export function AboutMissionSection() {
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
               to="/books"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0B2A4A] text-white text-xs sm:text-sm font-bold hover:bg-[#0F9D58] transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#39B54A] text-white text-xs sm:text-sm font-bold hover:bg-[#2e943c] transition-colors shadow-sm"
             >
               <span>ஆனந்த் சீனிவாசன் நூல்கள்</span>
               <BookOpen className="w-4 h-4" />
@@ -82,16 +82,16 @@ export function AboutMissionSection() {
           <TiltCard3D
             maxTilt={7}
             scaleOnHover={1.02}
-            glowColor="rgba(15, 157, 88, 0.15)"
+            glowColor="rgba(57, 181, 74, 0.15)"
             className="rounded-3xl border border-[#E5E5DF] bg-white p-7 sm:p-9 shadow-xl relative overflow-hidden"
           >
             {/* Subtle background badge */}
-            <div className="absolute top-0 right-0 p-8 opacity-5 text-[#0B2A4A] pointer-events-none font-serif text-8xl font-black">
+            <div className="absolute top-0 right-0 p-8 opacity-5 text-[#1E293B] pointer-events-none font-serif text-8xl font-black">
               MP
             </div>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-emerald-500 bg-gray-100 shadow-md shrink-0">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#39B54A] bg-gray-100 shadow-md shrink-0">
                 <img
                   src="/site-assets/605db0d606138676.jpg"
                   alt="Anand Srinivasan"
@@ -99,10 +99,10 @@ export function AboutMissionSection() {
                 />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#39B54A] bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
                   நிறுவனர் & தலைமை ஆசிரியர்
                 </span>
-                <h3 className="text-xl font-extrabold font-tamil text-[#0B2A4A] mt-1">
+                <h3 className="text-xl font-extrabold font-tamil text-[#1E293B] mt-1">
                   ஆனந்த் சீனிவாசன்
                 </h3>
                 <p className="text-xs text-gray-500 font-sans">Anand Srinivasan · Financial Author & Economist</p>
@@ -118,7 +118,7 @@ export function AboutMissionSection() {
             <div className="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-gray-100">
               {stats.map((s, idx) => (
                 <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
-                  <span className="text-xl font-black font-sans text-[#0B2A4A] block">{s.value}</span>
+                  <span className="text-xl font-black font-sans text-[#1E293B] block">{s.value}</span>
                   <span className="text-xs font-bold font-tamil text-emerald-800 block mt-0.5">{s.labelTa}</span>
                   <span className="text-[10px] text-gray-500 font-sans block">{s.labelEn}</span>
                 </div>

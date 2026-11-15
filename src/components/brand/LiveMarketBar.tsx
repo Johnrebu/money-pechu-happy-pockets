@@ -33,7 +33,7 @@ export function LiveMarketBar() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0F9D58]" />
           </div>
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#0B2A4A] font-sans">
+          <span className="text-[11px] font-black uppercase tracking-wider text-[#1E293B] font-sans">
             LIVE MARKETS
           </span>
         </div>
@@ -51,7 +51,7 @@ export function LiveMarketBar() {
                 ) : (
                   <span className="text-gray-300 text-[10px]">•</span>
                 )}
-                <span className="font-bold text-[#0B2A4A] font-sans group-hover:text-emerald-700 transition-colors">
+                <span className="font-bold text-[#1E293B] font-sans group-hover:text-emerald-700 transition-colors">
                   {item.symbol}
                 </span>
                 <span className="font-mono text-gray-900 font-extrabold">{item.price}</span>

@@ -2,8 +2,8 @@ import React from "react";
 import type { Article } from "@/data/articles";
 
 export function CategoryTag({ children, tone = "bull" }: { children: React.ReactNode; tone?: "bull" | "bear" | "ink" }) {
-  const cls = tone === "bear" ? "bg-secondary text-secondary-foreground" : tone === "ink" ? "bg-[#0B192C] text-white" : "bg-primary text-primary-foreground";
-  return <span className={`inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${cls}`}>{children}</span>;
+  const cls = tone === "bear" ? "bg-[#E31C24] text-white" : tone === "ink" ? "bg-slate-700 text-white" : "bg-[#39B54A] text-white";
+  return <span className={`inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded ${cls}`}>{children}</span>;
 }
 
 export function ArticleCard({

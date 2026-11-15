@@ -31,6 +31,8 @@ import { TiltCard3D } from "@/components/brand/TiltCard3D";
 import { Viewer360 } from "@/components/brand/Viewer360";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
 import { FinancialJournalBook } from "@/components/book/FinancialJournalBook";
+import { MoneyPechuQuartoBook } from "@/components/book/MoneyPechuQuartoBook";
+import { HeroBullBear3D } from "@/components/brand/HeroBullBear3D";
 import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthHeroCard";
 import { articlesData, type Article } from "@/data/articles";
 import { booksData } from "@/data/books";
@@ -88,7 +90,7 @@ export function IndexPage() {
   if (viewMode === "book") {
     return (
       <div className="min-h-screen bg-[#F5F2EA] text-[#12304A] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
-        <FinancialJournalBook
+        <MoneyPechuQuartoBook
           onOpenArticle={(articleId) => {
             const found = articlesData.find((a) => a.id === articleId) ?? (articlesData[0] || null);
             setSelectedArticle(found);
@@ -106,8 +108,8 @@ export function IndexPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF7] text-[#111827] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
-      {/* Floating Pill Button to switch back to Book View from anywhere */}
+    <div className="min-h-screen bg-[#F9F9F9] text-[#1E293B] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
+      {/* Floating Pill Button to switch back to Book View from anywhere (NO BLACK) */}
       <div className="fixed bottom-6 right-6 z-40">
         <button
           type="button"
@@ -115,10 +117,10 @@ export function IndexPage() {
             setViewMode("book");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0B2A4A] text-white shadow-xl hover:shadow-2xl hover:bg-[#0F9D58] border border-[#B78B36]/50 transition-all cursor-pointer group"
+          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#39B54A] text-white shadow-xl hover:shadow-2xl hover:bg-[#2e943c] border border-white/50 transition-all cursor-pointer group"
           title="புத்தக வடிவம் (Read Financial Journal Book)"
         >
-          <BookOpen className="w-4 h-4 text-[#B78B36] group-hover:scale-110 transition-transform" />
+          <BookOpen className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
           <span className="font-tamil font-bold text-xs">நிதி நாளிதழ் (Book View)</span>
         </button>
       </div>
@@ -130,107 +132,139 @@ export function IndexPage() {
       <LiveMarketBar />
 
       <main>
-        {/* 3. Hero Section: Short, Sweet & Creative Financial Wealth Studio */}
-        <section className="relative overflow-hidden pt-6 pb-14 lg:py-16 border-b border-[#E5E5DF]">
-          {/* Subtle Ambient Radial Glow */}
+        {/* 3. Hero Section: Official Brand Guide Desktop Landing with 3D Low-Poly Bull & Bear */}
+        <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 border-b border-[#E5E5DF] bg-white">
+          {/* Subtle Ambient Radial Glow (Bull Green & Bear Red Aura Diffusion) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-60"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-50"
             style={{
               background:
-                "radial-gradient(ellipse at 50% 20%, rgba(224, 242, 254, 0.4) 0%, rgba(220, 252, 231, 0.3) 40%, transparent 75%)",
+                "radial-gradient(ellipse at 50% 25%, rgba(57, 181, 74, 0.15) 0%, rgba(227, 28, 36, 0.08) 45%, transparent 75%)",
             }}
           />
 
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Column: Short & Sweet Headlines, Subheading & CTAs */}
-              <div className="lg:col-span-7 space-y-5 text-left">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Official Brand Headline, Subhead, CTAs & Trust Marks */}
+              <div className="lg:col-span-7 space-y-6 text-left">
                 {/* Brand Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#0F9D58] text-xs font-bold border border-emerald-200 shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#39B54A] text-xs font-bold border border-emerald-200 shadow-2xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" />
                   <span className="font-tamil">நம்பிக்கை · வளர்ச்சி · செல்வம்</span>
-                  <span className="text-emerald-300">•</span>
-                  <span className="font-sans text-[11px] font-semibold text-emerald-900">
-                    Tamil Financial Journalism
+                  <span className="text-gray-300">•</span>
+                  <span className="font-sans text-[11px] font-semibold text-gray-700">
+                    Trust. Growth. Wealth.
                   </span>
                 </div>
 
-                {/* Primary Large Tamil Headline (Short & Sweet, High Creative Energy) */}
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B2A4A] tracking-tight leading-[1.14] font-tamil">
-                  பணத்தை பெருக்க{" "}
-                  <span className="relative inline-block text-[#0F9D58]">
-                    தெளிவான வழி
-                    <svg
-                      className="absolute -bottom-2 left-0 w-full h-2.5 text-emerald-400 opacity-80"
-                      viewBox="0 0 100 12"
-                      preserveAspectRatio="none"
-                    >
-                      <path
-                        d="M0,8 Q25,0 50,8 T100,8"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </h1>
+                {/* Primary Headline Matching Official Brand Guide (Image 3) */}
+                <div className="space-y-1">
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E293B] tracking-tight leading-[1.12]">
+                    Simplify Finance <br className="hidden sm:inline" />
+                    in Tamil and English
+                  </h1>
+                  <p className="font-tamil text-xl sm:text-2xl font-bold text-[#39B54A] pt-1">
+                    பணத்தை புரிந்துகொள்ள எளிமையான வழி
+                  </p>
+                </div>
 
-                {/* English Subheadline */}
-                <p className="font-sans text-base sm:text-lg font-medium text-gray-700 leading-snug">
-                  Clear, practical wealth education in simple Tamil for every family.
+                {/* Subheadlines Matching Brand Guide */}
+                <p className="font-sans text-base sm:text-lg font-medium text-gray-600 leading-relaxed max-w-xl">
+                  Unbiased financial journalism and independent analysis for retail investors and
+                  entrepreneurs.
                 </p>
 
-                {/* Tamil descriptive support (Crisp & Concise) */}
-                <p className="font-tamil text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl">
-                  பங்குச் சந்தை, மியூச்சுவல் ஃபண்ட், தங்கம் & தனிநபர் நிதி — சிக்கலான புள்ளிவிவரங்கள்
-                  இன்றி எளிய தமிழில் கற்று உங்கள் செல்வத்தைப் பெருக்குங்கள்.
+                <p className="font-tamil text-sm text-gray-500 leading-relaxed max-w-xl">
+                  சுயாதீனமான நிதி இதழியல் மற்றும் நடுநிலையான முதலீட்டுக் கல்வி — நடுத்தர குடும்பங்கள்
+                  மற்றும் சிறு முதலீட்டாளர்களுக்காக.
                 </p>
 
-                {/* CTAs */}
-                <div className="pt-1 flex flex-wrap items-center gap-3 sm:gap-4">
+                {/* CTAs (Bull Green #39B54A & Bear Red #E31C24 Accents) */}
+                <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
                   <Link
                     to="/archives"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F9D58] text-white text-sm font-bold font-tamil hover:bg-[#0c8248] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#39B54A] text-white text-sm font-bold font-sans hover:bg-[#2e943c] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
                   >
-                    <span>இலவசமாக கற்கத் தொடங்குங்கள்</span>
+                    <span>Explore Latest News</span>
                     <ArrowRight className="w-4 h-4 text-emerald-100" />
                   </Link>
 
                   <Link
-                    to="/national-news"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-gray-300 bg-white text-sm font-bold font-tamil text-[#0B2A4A] hover:bg-gray-50 transition-all shadow-2xs hover:border-[#0B2A4A] cursor-pointer hover:-translate-y-0.5"
+                    to="/youtube-channels"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border-2 border-gray-200 bg-white text-sm font-bold font-sans text-[#1E293B] hover:bg-gray-50 transition-all shadow-2xs hover:border-[#E31C24] cursor-pointer"
                   >
-                    <TrendingUp className="w-4 h-4 text-[#0F9D58]" />
-                    <span>சந்தை நேரலை (Live Markets)</span>
+                    <PlayCircle className="w-4 h-4 text-[#E31C24]" />
+                    <span>Watch Market Update</span>
                   </Link>
                 </div>
 
-                {/* Short & Sweet Trust Strip (No Clumsy Gray Boxes) */}
-                <div className="pt-4 border-t border-[#E5E5DF] flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-gray-600">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="font-tamil font-bold text-[#0B2A4A]">18+ லட்சம் வாசகர்கள்</span>
+                {/* Exact Trust Indicators from Image 3 (Trust, Growth, Wealth) */}
+                <div className="pt-6 border-t border-[#E5E5DF] grid grid-cols-3 gap-3 sm:gap-6">
+                  <div className="flex items-start gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
+                        Trust.
+                      </p>
+                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
+                        Independent & Unbiased
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-gray-300 hidden sm:block">•</div>
-                  <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#0F9D58]" />
-                    <span className="font-tamil font-medium">நடுநிலையான நிதி ஆய்வு</span>
+
+                  <div className="flex items-start gap-2">
+                    <TrendingUp className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
+                        Growth.
+                      </p>
+                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
+                        Insights that compound
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-gray-300 hidden sm:block">•</div>
-                  <div className="flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                    <span className="font-tamil font-medium">ஆனந்த் சீனிவாசன் வழிகாட்டல்</span>
+
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
+                        Wealth.
+                      </p>
+                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
+                        For every investor
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: Creative Interactive Wealth Studio Card with Content Animations */}
+              {/* Right Column: 3D Geometric Low-Poly Bull & Bear Scene */}
               <div className="lg:col-span-5 flex justify-center">
-                <InteractiveWealthHeroCard />
+                <HeroBullBear3D />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* 4. Interactive Wealth Studio: SIP Compounding, 24K Gold & Stock Analysis */}
+        <section className="py-12 sm:py-16 bg-[#F9F9F9] border-b border-[#E5E5DF]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#39B54A] text-xs font-bold border border-emerald-200">
+                <TrendingUp className="w-3.5 h-3.5" />
+                <span>Interactive Wealth Studio · ஊடாடும் நிதி ஆய்வகம்</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E293B] font-display mt-3">
+                கூட்டு வட்டி, தங்கம் & சந்தைப் பார்வைகளை நீங்களே பரிசோதிக்கவும்
+              </h2>
+              <p className="text-gray-600 font-tamil mt-2 text-sm sm:text-base">
+                மியூச்சுவல் ஃபண்ட் SIP-யின் 10-20 ஆண்டு கூட்டு வளர்ச்சி மற்றும் 24K தங்கத்தின் பணவீக்கப்
+                பாதுகாப்பை கீழே நேரடியாக மாற்றி கணக்கிடுங்கள்.
+              </p>
+            </div>
+
+            <InteractiveWealthHeroCard />
           </div>
         </section>
 
@@ -240,7 +274,7 @@ export function IndexPage() {
             <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#E5E5DF]">
               <div className="flex items-center gap-2">
                 <Flame className="w-5 h-5 text-amber-500" />
-                <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#0B2A4A]">
+                <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#1E293B]">
                   இன்றைய தலைப்புச் செய்தி • Featured Editorial Story
                 </h2>
               </div>
@@ -252,7 +286,7 @@ export function IndexPage() {
             <TiltCard3D
               maxTilt={6}
               scaleOnHover={1.01}
-              glowColor="rgba(11, 42, 74, 0.12)"
+              glowColor="rgba(57, 181, 74, 0.15)"
               onClick={() => setSelectedArticle(leadStory)}
               className="group cursor-pointer rounded-3xl border border-[#E5E5DF] bg-white p-6 sm:p-8 lg:p-10 shadow-lg hover:shadow-2xl transition-all"
             >
@@ -263,24 +297,24 @@ export function IndexPage() {
                     alt={leadStory.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold font-sans uppercase tracking-wider shadow-sm">
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#E31C24] text-white text-xs font-bold font-sans uppercase tracking-wider shadow-sm">
                     Lead Analysis
                   </div>
-                  <div className="absolute bottom-4 right-4 z-10 px-3 py-1 rounded-full bg-[#0B2A4A]/80 backdrop-blur-xs text-white text-xs font-mono font-semibold">
+                  <div className="absolute bottom-4 right-4 z-10 px-3 py-1 rounded-full bg-slate-800/85 backdrop-blur-xs text-white text-xs font-mono font-semibold">
                     {leadStory.readTime}
                   </div>
                 </div>
 
                 <div className="lg:col-span-5 space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold">
-                    <span className="text-[#0F9D58] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 font-tamil">
+                    <span className="text-[#39B54A] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 font-tamil">
                       {leadStory.categoryTa}
                     </span>
                     <span className="text-gray-400">•</span>
                     <span className="text-gray-500 font-sans">{leadStory.date}</span>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold font-tamil text-[#0B2A4A] leading-snug group-hover:text-[#0F9D58] transition-colors">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold font-tamil text-[#1E293B] leading-snug group-hover:text-[#39B54A] transition-colors">
                     {leadStory.title}
                   </h3>
 
@@ -294,12 +328,12 @@ export function IndexPage() {
                         AS
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-[#0B2A4A]">ஆனந்த் சீனிவாசன்</p>
+                        <p className="text-xs font-bold text-[#1E293B]">ஆனந்த் சீனிவாசன்</p>
                         <p className="text-[10px] text-gray-400 font-sans">Lead Market Analyst</p>
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F9D58] group-hover:translate-x-1 transition-transform font-tamil">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#39B54A] group-hover:translate-x-1 transition-transform font-tamil">
                       <span>முழுமையாக வாசிக்க</span>
                       <ArrowRight className="w-4 h-4" />
                     </span>
@@ -314,18 +348,18 @@ export function IndexPage() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[#E5E5DF]">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-                <Compass className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#39B54A] text-xs font-bold border border-emerald-200">
+                <Compass className="w-3.5 h-3.5 text-[#39B54A]" />
                 <span>சமீபத்திய நிதிச் செய்திகள் • Financial Newsdesk</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#0B2A4A] mt-3">
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
                 சந்தை, முதலீடு மற்றும் நிறுவனச் செய்திகள்
               </h2>
             </div>
 
             <Link
               to="/national-news"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F9D58] hover:underline font-tamil w-fit"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#39B54A] hover:underline font-tamil w-fit"
             >
               <span>அனைத்து செய்திகளையும் பார்க்க (View All)</span>
               <ArrowRight className="w-4 h-4" />
@@ -342,7 +376,7 @@ export function IndexPage() {
                 className={cn(
                   "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                   activeCategory === cat.id
-                    ? "bg-[#0B2A4A] text-white shadow-xs"
+                    ? "bg-[#39B54A] text-white shadow-xs"
                     : "bg-white text-gray-700 border border-[#E5E5DF] hover:bg-gray-50"
                 )}
               >
@@ -359,7 +393,7 @@ export function IndexPage() {
                 key={article.id}
                 maxTilt={6}
                 scaleOnHover={1.02}
-                glowColor="rgba(15, 157, 88, 0.1)"
+                glowColor="rgba(57, 181, 74, 0.15)"
                 onClick={() => setSelectedArticle(article)}
                 className="group cursor-pointer flex flex-col justify-between rounded-2xl bg-white border border-[#E5E5DF] p-5 shadow-xs hover:shadow-xl transition-all"
               >
@@ -371,20 +405,20 @@ export function IndexPage() {
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white font-mono text-[10px] font-semibold">
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-800/80 text-white font-mono text-[10px] font-semibold">
                       {article.readTime}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-2">
-                    <span className="text-emerald-700 font-bold font-tamil bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                    <span className="text-[#39B54A] font-bold font-tamil bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
                       {article.categoryTa}
                     </span>
                     <span>•</span>
                     <span className="font-sans text-[11px]">{article.date}</span>
                   </div>
 
-                  <h3 className="text-base font-bold font-tamil text-[#0B2A4A] leading-snug line-clamp-2 group-hover:text-[#0F9D58] transition-colors">
+                  <h3 className="text-base font-bold font-tamil text-[#1E293B] leading-snug line-clamp-2 group-hover:text-[#39B54A] transition-colors">
                     {article.title}
                   </h3>
 
@@ -393,7 +427,7 @@ export function IndexPage() {
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-emerald-700 font-bold font-tamil">
+                <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-[#39B54A] font-bold font-tamil">
                   <span>முழுவதும் வாசிக்க</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -425,7 +459,7 @@ export function IndexPage() {
                 <Box className="w-3.5 h-3.5 text-amber-600" />
                 <span>3D Interactive Inspection • 360° பிரத்யேக பார்வை</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#0B2A4A] mt-3">
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
                 24K தங்கக் காசு & ஆனந்த் சீனிவாசன் நூல்கள் — நேரடி 360° ஆய்வு
               </h2>
               <p className="text-gray-600 font-tamil mt-2 text-sm sm:text-base">

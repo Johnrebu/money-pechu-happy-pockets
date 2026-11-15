@@ -95,7 +95,7 @@ export function FeaturedGuidesHorizontal() {
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
               <span>பிரத்யேக தொடர் வழிகாட்டிகள் • Guided Learning Tracks</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#0B2A4A] mt-3">
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
               படிப்படியாக நிதி சுதந்திரம் அடையுங்கள்
             </h2>
             <p className="text-gray-600 font-tamil mt-2 text-sm sm:text-base">
@@ -108,7 +108,7 @@ export function FeaturedGuidesHorizontal() {
               type="button"
               onClick={() => scroll("left")}
               aria-label="Scroll left"
-              className="p-2.5 rounded-full border border-gray-200 bg-white text-gray-700 hover:bg-gray-100 hover:text-[#0B2A4A] shadow-xs transition-colors cursor-pointer"
+              className="p-2.5 rounded-full border border-gray-200 bg-white text-gray-700 hover:bg-gray-100 hover:text-[#1E293B] shadow-xs transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -116,7 +116,7 @@ export function FeaturedGuidesHorizontal() {
               type="button"
               onClick={() => scroll("right")}
               aria-label="Scroll right"
-              className="p-2.5 rounded-full border border-gray-200 bg-white text-gray-700 hover:bg-gray-100 hover:text-[#0B2A4A] shadow-xs transition-colors cursor-pointer"
+              className="p-2.5 rounded-full border border-gray-200 bg-white text-gray-700 hover:bg-gray-100 hover:text-[#1E293B] shadow-xs transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -149,7 +149,7 @@ export function FeaturedGuidesHorizontal() {
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                     />
-                    <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#0B2A4A]/85 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider font-sans">
+                    <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#39B54A] text-white text-[10px] font-bold uppercase tracking-wider font-sans shadow-sm">
                       {guide.series}
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export function FeaturedGuidesHorizontal() {
                   </div>
 
                   {/* Headline */}
-                  <h3 className="text-base font-bold font-tamil text-[#0B2A4A] leading-snug line-clamp-2">
+                  <h3 className="text-base font-bold font-tamil text-[#1E293B] leading-snug line-clamp-2">
                     {guide.titleTa}
                   </h3>
                   <p className="text-[11px] text-gray-400 font-sans mt-0.5">{guide.titleEn}</p>

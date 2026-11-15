@@ -33,15 +33,15 @@ export function MarketTicker() {
   }, []);
 
   return (
-    <div className="relative border-t border-[#1E293B] bg-[#0B192C] text-white overflow-hidden select-none">
+    <div className="relative border-b border-[#E5E5DF] bg-[#F9F9F9] text-[#1E293B] overflow-hidden select-none">
       <div className="mx-auto max-w-7xl flex items-center px-4 py-2">
         {/* Live Indicator Pill */}
-        <div className="z-10 flex shrink-0 items-center gap-2 pr-4 border-r border-white/10 bg-[#0B192C]">
+        <div className="z-10 flex shrink-0 items-center gap-2 pr-4 border-r border-[#E5E5DF] bg-[#F9F9F9]">
           <div className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#39B54A]" />
           </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#39B54A]">
             சந்தை நிலவரம்
           </span>
         </div>
@@ -58,15 +58,15 @@ export function MarketTicker() {
                 {item.isGold ? (
                   <FloatingCoin size="xs" animate={false} className="shrink-0" />
                 ) : (
-                  <span className="text-slate-400 text-[10px]">•</span>
+                  <span className="text-slate-300 text-[10px]">•</span>
                 )}
-                <span className="font-semibold text-slate-200 group-hover:text-white transition-colors">
+                <span className="font-semibold text-slate-700 group-hover:text-[#39B54A] transition-colors">
                   {item.symbol}
                 </span>
-                <span className="font-mono text-slate-100 font-bold">{item.price}</span>
+                <span className="font-mono text-[#1E293B] font-bold">{item.price}</span>
                 <span
                   className={`inline-flex items-center gap-0.5 font-mono text-[11px] font-bold ${
-                    item.up ? "text-emerald-400" : "text-rose-400"
+                    item.up ? "text-[#39B54A]" : "text-[#E31C24]"
                   }`}
                 >
                   {item.up ? (

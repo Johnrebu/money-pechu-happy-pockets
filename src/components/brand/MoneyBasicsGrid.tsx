@@ -116,7 +116,7 @@ export function MoneyBasicsGrid() {
             <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
             <span>நிதி அறிவுப் பாடங்கள் • Money Basics Curriculum</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#0B2A4A] mt-3">
+          <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
             ஒவ்வொருவரும் அறிய வேண்டிய 6 நிதித் தூண்கள்
           </h2>
           <p className="text-gray-600 font-tamil mt-2 text-base">
@@ -127,7 +127,7 @@ export function MoneyBasicsGrid() {
 
         <Link
           to="/archives"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E5E5DF] bg-white text-xs font-bold text-[#0B2A4A] hover:bg-gray-50 transition-colors shadow-xs w-fit"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E5E5DF] bg-white text-xs font-bold text-[#1E293B] hover:bg-gray-50 transition-colors shadow-xs w-fit"
         >
           <span>அனைத்து பாடங்களையும் பார்க்க</span>
           <ArrowRight className="w-4 h-4 text-emerald-600" />
@@ -165,7 +165,7 @@ export function MoneyBasicsGrid() {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg font-bold font-tamil text-[#0B2A4A] leading-snug">
+                <h3 className="text-lg font-bold font-tamil text-[#1E293B] leading-snug">
                   {mod.titleTa}
                 </h3>
                 <p className="text-xs text-gray-500 font-sans mt-0.5">{mod.titleEn}</p>

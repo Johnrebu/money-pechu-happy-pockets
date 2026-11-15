@@ -275,14 +275,14 @@ function PricingPage() {
         </section>
 
         {/* Member Perks Section */}
-        <section className="border-y border-[#1E293B] bg-linear-to-br from-[#0B192C] via-[#0F2942] to-[#0A3D2E] text-white py-16">
+        <section className="border-y border-[#E5E5DF] bg-[#F9F9F9] text-[#1E293B] py-16">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">Exclusive Member Perks</p>
-              <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#39B54A]">Exclusive Member Perks</p>
+              <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl text-[#1E293B]">
                 உறுப்பினர்களுக்கான தனித்துவ பலன்கள்
               </h2>
-              <p className="mt-3 font-tamil text-sm text-slate-300 max-w-2xl mx-auto">
+              <p className="mt-3 font-tamil text-sm text-gray-600 max-w-2xl mx-auto">
                 சாதாரண நிதிச் செய்திகளுக்கு அப்பாற்பட்டு, மூலதனத்தைப் பாதுகாத்து பெருக்கும் வழிகள்.
               </p>
             </div>
@@ -293,14 +293,14 @@ function PricingPage() {
                 return (
                   <div
                     key={idx}
-                    className="border border-white/15 bg-white/5 p-6 backdrop-blur-sm transition-transform hover:-translate-y-1 rounded-sm"
+                    className="border border-[#E5E5DF] bg-white p-6 shadow-xs rounded-2xl transition-transform hover:-translate-y-1 hover:shadow-md"
                   >
-                    <div className="inline-flex p-3 bg-emerald-500/20 text-emerald-400 rounded-sm">
+                    <div className="inline-flex p-3 bg-emerald-50 text-[#39B54A] rounded-xl border border-emerald-100">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-bold">{p.title}</h3>
-                    <p className="mt-1 font-tamil text-xs font-semibold text-emerald-400">{p.titleTa}</p>
-                    <p className="mt-3 font-tamil text-xs text-slate-300 leading-relaxed">
+                    <h3 className="mt-4 font-display text-lg font-bold text-[#1E293B]">{p.title}</h3>
+                    <p className="mt-1 font-tamil text-xs font-semibold text-[#39B54A]">{p.titleTa}</p>
+                    <p className="mt-3 font-tamil text-xs text-gray-600 leading-relaxed">
                       {p.desc}
                     </p>
                   </div>
@@ -337,12 +337,12 @@ function PricingPage() {
         </section>
 
         {/* Bottom CTA Banner */}
-        <section className="bg-linear-to-r from-[#0B192C] via-[#0E3528] to-[#0B192C] text-white py-16 text-center px-4 border-t border-[#1E293B]">
+        <section className="bg-linear-to-r from-emerald-50 via-white to-emerald-50 text-[#1E293B] py-16 text-center px-4 border-t-2 border-[#39B54A]">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-display text-3xl font-bold md:text-4xl">
+            <h2 className="font-display text-3xl font-bold md:text-4xl text-[#1E293B]">
               இன்றே உங்கள் நிதி சுதந்திரப் பயணத்தைத் தொடங்குங்கள்
             </h2>
-            <p className="mt-4 font-tamil text-sm text-slate-300">
+            <p className="mt-4 font-tamil text-sm text-gray-600">
               சிறிய முதலீட்டாளர்களும் பெரிய செல்வந்தர்களும் நம்பிக்கையுடன் பின்பற்றும் Money Pechu பிரீமியம்
               குடும்பத்தில் இணையுங்கள்.
             </p>
@@ -353,7 +353,7 @@ function PricingPage() {
                   e.preventDefault();
                   window.scrollTo({ top: 400, behavior: "smooth" });
                 }}
-                className="bg-primary px-8 py-3 text-sm font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all"
+                className="bg-[#39B54A] px-8 py-3 text-sm font-bold text-white shadow-lg hover:bg-[#2e943c] transition-all rounded-xl"
               >
                 சந்தா திட்டங்களைத் தேர்வு செய்க
               </a>

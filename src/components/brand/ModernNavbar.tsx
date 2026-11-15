@@ -68,7 +68,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
                     "px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all cursor-pointer",
                     active
                       ? "text-[#0F9D58] bg-emerald-50/80 font-bold"
-                      : "text-gray-700 hover:text-[#0B2A4A] hover:bg-gray-100/60"
+                      : "text-gray-700 hover:text-[#39B54A] hover:bg-gray-100/60"
                   )}
                 >
                   <span className="font-tamil">{lang === "ta" ? item.labelTa : item.labelEn}</span>
@@ -109,7 +109,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
               type="button"
               onClick={openCart}
               aria-label="Open Cart"
-              className="relative p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:text-[#0B2A4A] hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
+              className="relative p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:text-[#39B54A] hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               {totalCount > 0 && (
@@ -119,10 +119,10 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
               )}
             </button>
 
-            {/* Subscribe CTA Button */}
+            {/* Subscribe CTA Button in Bull Green (#39B54A) */}
             <Link
               to="/pricing"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0B2A4A] text-white text-xs sm:text-sm font-bold hover:bg-[#0F9D58] transition-all shadow-sm hover:shadow-md cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#39B54A] text-white text-xs sm:text-sm font-bold hover:bg-[#2e943c] transition-all shadow-sm hover:shadow-md cursor-pointer"
             >
               <span>{lang === "ta" ? "சந்தா (Subscribe)" : "Subscribe"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -154,7 +154,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex justify-end bg-[#0B2A4A]/60 backdrop-blur-xs animate-in fade-in"
+          className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs animate-in fade-in"
         >
           <div className="w-full max-w-sm bg-[#FAFAF7] h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300">
             <div>
@@ -207,7 +207,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
               <Link
                 to="/pricing"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#0B2A4A] text-white text-sm font-bold font-tamil hover:bg-[#0F9D58] shadow-md"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#39B54A] text-white text-sm font-bold font-tamil hover:bg-[#2e943c] shadow-md"
               >
                 <span>பிரீமியம் சந்தா (Subscribe Now)</span>
                 <ArrowRight className="w-4 h-4" />

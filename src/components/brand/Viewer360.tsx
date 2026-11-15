@@ -191,11 +191,11 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             className={cn(
               "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all",
               mode === "coin"
-                ? "bg-[#0B192C] text-white shadow-xs"
+                ? "bg-[#39B54A] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             )}
           >
-            <Coins className="h-3.5 w-3.5 text-amber-400" />
+            <Coins className="h-3.5 w-3.5 text-amber-300" />
             <span>24K தங்கக் காசு 360°</span>
           </button>
           <button
@@ -207,7 +207,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             className={cn(
               "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all",
               mode === "book"
-                ? "bg-[#0B192C] text-white shadow-xs"
+                ? "bg-[#39B54A] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             )}
           >
@@ -280,7 +280,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
             style={{
               backgroundImage:
-                "radial-gradient(#0B192C 1px, transparent 1px), radial-gradient(#0B192C 1px, transparent 1px)",
+                "radial-gradient(#94A3B8 1px, transparent 1px), radial-gradient(#94A3B8 1px, transparent 1px)",
               backgroundSize: "24px 24px",
             }}
           />
@@ -571,7 +571,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             <button
               type="button"
               onClick={() => setIsBookOpen(!isBookOpen)}
-              className="mt-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#0B192C] px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-[#0F2942] transition-colors"
+              className="mt-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#39B54A] px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-[#2e943c] transition-colors"
             >
               <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
               <span>{isBookOpen ? "புத்தகத்தை மூடுக (Close Cover)" : "உள்ளே பார்க்க (Peek Inside Pages)"}</span>
@@ -589,7 +589,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                   <Sparkles className="w-3 h-3 text-amber-600" />
                   <span>24 Karat 999.9 Sovereign Gold</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#0B192C] mt-2">
+                <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#1E293B] mt-2">
                   மணி பேச்சு பிரத்யேக தங்கக் காசு (8g)
                 </h3>
                 <p className="text-xs text-slate-600 font-tamil mt-1">
@@ -602,7 +602,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">எடை (Weight)</span>
-                  <span className="text-sm font-black text-[#0B192C]">8 Grams (1 பவுன்)</span>
+                  <span className="text-sm font-black text-[#1E293B]">8 Grams (1 பவுன்)</span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">தூய்மை (Purity)</span>
@@ -610,13 +610,13 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">சான்றிதழ் (Assay)</span>
-                  <span className="text-xs font-bold text-[#0B192C] flex items-center gap-1 mt-0.5">
+                  <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1 mt-0.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> BIS Hallmarked
                   </span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">விளிம்பு (Edge)</span>
-                  <span className="text-xs font-bold text-[#0B192C] mt-0.5 block">Reeded Milled Rim</span>
+                  <span className="text-xs font-bold text-[#1E293B] mt-0.5 block">Reeded Milled Rim</span>
                 </div>
               </div>
 
@@ -645,7 +645,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
                   3D Book Inspection
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#0B192C] mt-1">
+                <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#1E293B] mt-1">
                   {selectedBook.title}
                 </h3>
                 <p className="text-xs text-slate-500">{selectedBook.titleEn}</p>
@@ -669,7 +669,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                       className={cn(
                         "w-full text-left p-2.5 rounded-lg border text-xs transition-all flex items-center justify-between",
                         selectedBookIndex === idx
-                          ? "border-emerald-500 bg-emerald-50/70 text-[#0B192C] font-bold shadow-xs"
+                          ? "border-emerald-500 bg-emerald-50/70 text-[#1E293B] font-bold shadow-xs"
                           : "border-slate-200 hover:bg-slate-50 text-slate-700"
                       )}
                     >
@@ -698,7 +698,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             {mode === "book" ? (
               <a
                 href="/books"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B192C] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#39B54A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2e943c] transition-colors"
               >
                 <span>அங்காடிக்குச் செல்க</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -706,7 +706,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             ) : (
               <a
                 href="/national-news"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B192C] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#39B54A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2e943c] transition-colors"
               >
                 <span>தங்க சந்தை செய்திகள்</span>
                 <ChevronRight className="w-3.5 h-3.5" />

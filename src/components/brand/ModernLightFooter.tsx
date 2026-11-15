@@ -42,7 +42,7 @@ export function ModernLightFooter() {
                 href="https://www.moneypechu.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white border border-gray-300 flex items-center justify-center text-[#0B2A4A] hover:bg-gray-100 transition-colors shadow-2xs"
+                className="w-9 h-9 rounded-full bg-white border border-gray-300 flex items-center justify-center text-[#1E293B] hover:bg-gray-100 transition-colors shadow-2xs"
                 title="Official Website"
               >
                 <ArrowUpRight className="w-4 h-4" />
@@ -52,32 +52,32 @@ export function ModernLightFooter() {
 
           {/* Column 2: Sections */}
           <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-[#0B2A4A] font-sans mb-4">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1E293B] font-sans mb-4">
               செய்திப் பிரிவுகள்
             </h4>
             <ul className="space-y-2.5 text-xs font-tamil">
               <li>
-                <Link to="/national-news" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/national-news" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   உள்நாட்டு செய்திகள் (Domestic News)
                 </Link>
               </li>
               <li>
-                <Link to="/international-news" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/international-news" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   சர்வதேச வணிகம் (Global Markets)
                 </Link>
               </li>
               <li>
-                <Link to="/national-news" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/national-news" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   இந்திய பொருளாதாரம் & ஜிடிபி
                 </Link>
               </li>
               <li>
-                <Link to="/national-news" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/national-news" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   ஆர்பிஐ கொள்கை & வட்டி விகிதங்கள்
                 </Link>
               </li>
               <li>
-                <Link to="/national-news" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/national-news" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   தங்கம் & வெள்ளி சந்தை நிலவரம்
                 </Link>
               </li>
@@ -86,32 +86,32 @@ export function ModernLightFooter() {
 
           {/* Column 3: Learning & Books */}
           <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-[#0B2A4A] font-sans mb-4">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1E293B] font-sans mb-4">
               நூல்கள் & கற்றல்
             </h4>
             <ul className="space-y-2.5 text-xs font-tamil">
               <li>
-                <Link to="/books" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/books" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   அனைத்து நூல்கள் (Bookstore)
                 </Link>
               </li>
               <li>
-                <Link to="/books" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/books" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   எளிய தமிழில் பங்குச் சந்தை
                 </Link>
               </li>
               <li>
-                <Link to="/books" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/books" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   பணப் புழக்கம் (Cash Flow)
                 </Link>
               </li>
               <li>
-                <Link to="/archives" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/archives" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   கட்டுரைகள் காப்பகம் (Archives)
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/pricing" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   பிரீமியம் உறுப்பினர் திட்டம்
                 </Link>
               </li>
@@ -120,27 +120,27 @@ export function ModernLightFooter() {
 
           {/* Column 4: Trust & Legal */}
           <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-[#0B2A4A] font-sans mb-4">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1E293B] font-sans mb-4">
               தகவல் & கொள்கைகள்
             </h4>
             <ul className="space-y-2.5 text-xs font-tamil">
               <li>
-                <Link to="/privacy-policy" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/privacy-policy" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   தனியுரிமைக் கொள்கை (Privacy Policy)
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/privacy-policy" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   விதிமுறைகள் & நிபந்தனைகள்
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <Link to="/pricing" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   பணத்தைத் திரும்பப்பெறுதல் கொள்கை
                 </Link>
               </li>
               <li>
-                <a href="mailto:support@moneypechu.com" className="text-gray-600 hover:text-[#0F9D58] transition-colors">
+                <a href="mailto:support@moneypechu.com" className="text-gray-600 hover:text-[#39B54A] transition-colors">
                   தொடர்புக்கு (Contact Support)
                 </a>
               </li>

@@ -57,7 +57,7 @@ export function ExplainerVideoSection() {
               <Youtube className="w-3.5 h-3.5 text-rose-600" />
               <span>காணொளி விளக்கங்கள் • Video Masterclasses</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#0B2A4A] mt-3">
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
               பார்த்து கற்றுக்கொள்ளுங்கள்: ஆனந்த் சீனிவாசன் வீடியோக்கள்
             </h2>
             <p className="text-gray-600 font-tamil mt-2 text-base">
@@ -93,21 +93,21 @@ export function ExplainerVideoSection() {
                   href={vid.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block aspect-video rounded-xl overflow-hidden bg-slate-900 mb-4"
+                  className="group relative block aspect-video rounded-xl overflow-hidden bg-slate-100 mb-4"
                 >
                   <img
                     src={vid.thumbnail}
                     alt={vid.titleTa}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div className="absolute inset-0 bg-slate-800/10 group-hover:bg-transparent transition-colors flex items-center justify-center">
                     <div className="w-13 h-13 rounded-full bg-white/95 text-rose-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                       <PlayCircle className="w-7 h-7 fill-rose-600 text-white" />
                     </div>
                   </div>
                   {/* Duration Badge */}
-                  <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-white font-mono text-[11px] font-bold">
+                  <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-slate-800/85 text-white font-mono text-[11px] font-bold">
                     {vid.duration}
                   </span>
                 </a>
@@ -122,7 +122,7 @@ export function ExplainerVideoSection() {
                 </div>
 
                 {/* Headline */}
-                <h3 className="text-base font-bold font-tamil text-[#0B2A4A] leading-snug line-clamp-2 hover:text-[#0F9D58] transition-colors">
+                <h3 className="text-base font-bold font-tamil text-[#1E293B] leading-snug line-clamp-2 hover:text-[#39B54A] transition-colors">
                   <a href={vid.url} target="_blank" rel="noopener noreferrer">
                     {vid.titleTa}
                   </a>

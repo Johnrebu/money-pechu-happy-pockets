@@ -20,7 +20,7 @@ export function NewsletterLightSection() {
           <span>வாராந்திர நிதி மடல்கள் • Weekly Market Wrap Newsletter</span>
         </div>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-tamil text-[#0B2A4A] tracking-tight">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-tamil text-[#1E293B] tracking-tight">
           நிதி அறிவை உங்கள் இன்பாக்ஸில் பெறுங்கள்
         </h2>
         <p className="mt-4 text-base sm:text-lg text-gray-600 font-tamil max-w-2xl mx-auto leading-relaxed">
@@ -46,7 +46,7 @@ export function NewsletterLightSection() {
               />
               <button
                 type="submit"
-                className="px-6 py-3.5 rounded-xl bg-[#0B2A4A] text-white font-bold text-sm hover:bg-[#0F9D58] transition-all shadow-md hover:shadow-lg font-tamil shrink-0 flex items-center justify-center gap-2 cursor-pointer"
+                className="px-6 py-3.5 rounded-xl bg-[#39B54A] text-white font-bold text-sm hover:bg-[#2e943c] transition-all shadow-md hover:shadow-lg font-tamil shrink-0 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>இணைவீர் (Subscribe)</span>
                 <ArrowRight className="w-4 h-4" />

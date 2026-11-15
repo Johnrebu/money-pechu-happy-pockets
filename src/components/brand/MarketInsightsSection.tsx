@@ -29,7 +29,7 @@ export function MarketInsightsSection() {
           <BarChart3 className="w-3.5 h-3.5 text-emerald-600" />
           <span>சந்தை ஆழமான ஆய்வு • Deep Market Analysis & Snapshot</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#0B2A4A] mt-3">
+        <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
           நிபுணர் பார்வை: இந்த வார சந்தை நகர்வுகள்
         </h2>
         <p className="text-gray-600 font-tamil mt-2 text-base">
@@ -58,7 +58,7 @@ export function MarketInsightsSection() {
                     />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#0B2A4A] font-tamil">
+                    <h4 className="font-bold text-sm text-[#1E293B] font-tamil">
                       ஆனந்த் சீனிவாசன் பிரத்யேக கட்டுரை
                     </h4>
                     <p className="text-xs text-gray-500 font-sans">Anand Srinivasan, Chief Editor</p>
@@ -69,7 +69,7 @@ export function MarketInsightsSection() {
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#0B2A4A] leading-snug">
+              <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#1E293B] leading-snug">
                 "வங்கிப் பங்குகளின் எழுச்சியும் தங்கத்தின் புதிய உச்சமும்: முதலீட்டாளர்கள் கவனிக்க
                 வேண்டிய 3 ரகசியங்கள்"
               </h3>
@@ -118,7 +118,7 @@ export function MarketInsightsSection() {
           {/* Sectoral Heatmap Box */}
           <div className="rounded-2xl border border-[#E5E5DF] bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
-              <h4 className="font-bold text-sm text-[#0B2A4A] font-tamil flex items-center gap-2">
+              <h4 className="font-bold text-sm text-[#1E293B] font-tamil flex items-center gap-2">
                 <Flame className="w-4 h-4 text-amber-500" />
                 <span>துறைசார்ந்த சந்தை நிலவரம் (Sector Momentum)</span>
               </h4>
@@ -155,7 +155,7 @@ export function MarketInsightsSection() {
               <Sparkles className="w-4 h-4 text-[#D4AF37]" />
               <span>ஆனந்த் சீனிவாசன் போர்ட்ஃபோலியோ விதி</span>
             </div>
-            <h5 className="font-bold text-sm text-[#0B2A4A] font-tamil">
+            <h5 className="font-bold text-sm text-[#1E293B] font-tamil">
               பாதுகாப்பான 100 - வயது விதி (Asset Allocation Rule)
             </h5>
             <p className="text-xs text-gray-600 font-tamil mt-2 leading-relaxed">

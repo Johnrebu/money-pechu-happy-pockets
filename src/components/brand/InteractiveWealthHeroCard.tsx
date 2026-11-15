@@ -109,7 +109,7 @@ export function InteractiveWealthHeroCard() {
 
       <div
         aria-hidden="true"
-        className="absolute -bottom-3 -left-3 z-40 hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B2A4A] text-white text-[11px] font-bold shadow-md"
+        className="absolute -bottom-3 -left-3 z-40 hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#39B54A] text-white text-[11px] font-bold shadow-md"
       >
         <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
         <span className="font-tamil">SEBI தர வழிகாட்டல்</span>
@@ -138,7 +138,7 @@ export function InteractiveWealthHeroCard() {
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-tamil",
               activeTab === "stocks"
-                ? "bg-white text-[#0B2A4A] shadow-xs"
+                ? "bg-white text-[#1E293B] shadow-xs"
                 : "text-gray-600 hover:text-gray-900"
             )}
           >
@@ -179,7 +179,7 @@ export function InteractiveWealthHeroCard() {
               <p className="text-xs text-gray-500 font-tamil">
                 {sipYears} ஆண்டு கூட்டு வளர்ச்சி (12% CAGR)
               </p>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A] font-mono tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B] font-mono tracking-tight">
                 {formatLakhs(maturityCorpus)}
               </h3>
             </div>
@@ -287,7 +287,7 @@ export function InteractiveWealthHeroCard() {
                   className={cn(
                     "px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer",
                     sipYears === yr
-                      ? "bg-[#0B2A4A] text-white"
+                      ? "bg-[#39B54A] text-white"
                       : "text-gray-600 hover:bg-gray-100"
                   )}
                 >
@@ -305,7 +305,7 @@ export function InteractiveWealthHeroCard() {
           <div className="flex items-baseline justify-between">
             <div>
               <p className="text-xs text-gray-500 font-sans font-medium">NIFTY 50 INDEX</p>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A] font-mono tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B] font-mono tracking-tight">
                 24,480.25
               </h3>
             </div>
@@ -385,7 +385,7 @@ export function InteractiveWealthHeroCard() {
           <div className="flex items-baseline justify-between">
             <div>
               <p className="text-xs text-gray-500 font-tamil">24K தூய தங்கம் (8 கிராம் / பவுன்)</p>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A] font-mono tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B] font-mono tracking-tight">
                 ₹62,480
               </h3>
             </div>
@@ -404,7 +404,7 @@ export function InteractiveWealthHeroCard() {
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded font-sans">
                 Gold Sovereign
               </span>
-              <h4 className="font-tamil text-sm font-bold text-[#0B2A4A]">
+              <h4 className="font-tamil text-sm font-bold text-[#1E293B]">
                 பணவீக்கத்திற்கு எதிரான பாதுகாப்பு
               </h4>
               <p className="font-tamil text-[11px] text-gray-600">

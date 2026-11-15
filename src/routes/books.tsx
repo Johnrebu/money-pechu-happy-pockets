@@ -85,7 +85,7 @@ function BooksPage() {
                 <button
                   type="button"
                   onClick={() => setShow360Modal(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B192C] text-white text-xs font-bold hover:bg-emerald-600 transition-all shadow-md hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#39B54A] text-white text-xs font-bold hover:bg-[#2e943c] transition-all shadow-md hover:-translate-y-0.5"
                 >
                   <Box className="w-4 h-4 text-emerald-400" />
                   <span>3D 360° புத்தக மாதிரி & காசு ஆய்வு (360° Interactive Viewer)</span>
@@ -202,7 +202,7 @@ function BooksPage() {
                           setShow360Modal(true);
                         }}
                         title="Open 3D 360° Inspection"
-                        className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-md bg-[#0B192C]/85 hover:bg-emerald-600 text-white shadow-sm transition-colors cursor-pointer"
+                        className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-md bg-[#39B54A] hover:bg-[#2e943c] text-white shadow-sm transition-colors cursor-pointer"
                       >
                         <Box className="h-3 w-3 text-emerald-400" />
                         <span>3D பார்வை</span>
@@ -279,23 +279,23 @@ function BooksPage() {
               ))}
             </div>
 
-            {/* Bestseller Bundle Feature Section - Money Pechu Deep Navy & Emerald Card */}
-            <div className="mt-16 rounded-3xl bg-linear-to-br from-[#0B192C] via-[#0E2F44] to-[#0A3D2E] text-white p-6 sm:p-10 border border-emerald-500/30 shadow-xl">
+            {/* Bestseller Bundle Feature Section - Money Pechu Bull Green & Crisp Paper Card */}
+            <div className="mt-16 rounded-3xl bg-linear-to-br from-emerald-50 via-white to-emerald-100/60 text-[#1E293B] p-6 sm:p-10 border-2 border-emerald-300 shadow-xl">
               <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div className="space-y-4 max-w-2xl text-center lg:text-left">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-400" /> சிறப்பு தள்ளுபடி சலுகை • Special Bundle
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-[#39B54A] border border-emerald-300 text-xs font-bold uppercase tracking-wider">
+                    <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" /> சிறப்பு தள்ளுபடி சலுகை • Special Bundle
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold font-tamil leading-[1.75]">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold font-tamil text-[#1E293B] leading-[1.75]">
                     முழுமையான முதலீட்டாளர் காம்போ பேக் (Complete Wealth Combo)
                   </h2>
-                  <p className="text-sm text-gray-300 font-tamil leading-[1.75]">
+                  <p className="text-sm text-gray-600 font-tamil leading-[1.75]">
                     ஆனந்த் சீனிவாசன் அவர்களின் 3 முக்கியமான நூல்கள்: <strong>சாதாரண பங்கு அசாதாரண லாபம்</strong> + <strong>பணம் எனும் மந்திரம்</strong> + <strong>தெரிந்து கொள்வோம் Mutual Fund</strong>. ஒன்றாக வாங்கி 25% சேமித்திடுங்கள்!
                   </p>
                   <div className="flex items-baseline justify-center lg:justify-start gap-3">
-                    <span className="text-3xl font-black text-emerald-400 font-sans">₹1,050</span>
-                    <span className="text-base text-gray-500 line-through font-sans">₹1,400</span>
-                    <span className="text-xs bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700">
+                    <span className="text-3xl font-black text-[#39B54A] font-sans">₹1,050</span>
+                    <span className="text-base text-gray-400 line-through font-sans">₹1,400</span>
+                    <span className="text-xs bg-emerald-100 text-[#39B54A] px-2 py-0.5 rounded border border-emerald-300 font-bold">
                       ₹350 சேமிப்பு
                     </span>
                   </div>
@@ -314,7 +314,7 @@ function BooksPage() {
                         image: "/site-assets/72d25088eb8817a0.png",
                       })
                     }
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-bold hover:bg-emerald-600 transition-all font-tamil shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#39B54A] text-white font-bold hover:bg-[#2e943c] transition-all font-tamil shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4 text-white" />
                     <span>காம்போ பேக் வாங்க (Buy Combo)</span>
@@ -331,7 +331,7 @@ function BooksPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B192C]/75 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md overflow-y-auto"
         >
           <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto my-auto animate-in fade-in zoom-in-95 duration-200">
             <button

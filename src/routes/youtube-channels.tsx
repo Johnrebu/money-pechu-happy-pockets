@@ -200,43 +200,43 @@ function YouTubeChannelsPage() {
       <Header />
       <main>
         {/* Hero Section */}
-        <section className="bg-linear-to-br from-[#0B192C] via-[#0F2942] to-[#1E293B] text-white py-16 px-4 border-b border-[#1E293B]">
+        <section className="bg-linear-to-br from-red-50/60 via-white to-emerald-50/50 text-[#1E293B] py-16 px-4 border-b border-[#E5E5DF]">
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 bg-red-600/20 text-red-400 px-3 py-1 text-xs font-bold uppercase tracking-widest border border-red-500/30">
+                <span className="inline-flex items-center gap-1.5 bg-red-100 text-[#E31C24] px-3 py-1 text-xs font-bold uppercase tracking-widest border border-red-200 rounded-full">
                   <Youtube className="h-4 w-4" /> YouTube Media Network
                 </span>
-                <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
-                  Money Pechu <span className="text-red-500">YouTube</span> அலைவரிசைகள்
+                <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl text-[#1E293B]">
+                  Money Pechu <span className="text-[#E31C24]">YouTube</span> அலைவரிசைகள்
                 </h1>
-                <p className="mt-3 font-tamil text-base text-slate-200 max-w-2xl">
+                <p className="mt-3 font-tamil text-base text-gray-600 max-w-2xl">
                   ஆனந்த் சீனிவாசன் மற்றும் எங்கள் ஆய்வுக் குழு வழங்கும் நம்பகமான காணொளிகள், பங்குச் சந்தை
                   விளக்கங்கள் மற்றும் நிதி விழிப்புணர்வு தொடர்கள்.
                 </p>
               </div>
 
               {/* Network Stats */}
-              <div className="grid grid-cols-2 gap-4 border border-white/15 bg-white/5 p-6 backdrop-blur-sm sm:grid-cols-2 rounded-sm">
+              <div className="grid grid-cols-2 gap-4 border border-gray-200 bg-white p-6 shadow-xs sm:grid-cols-2 rounded-2xl">
                 <div>
-                  <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase">
+                  <div className="flex items-center gap-1.5 text-[#39B54A] text-xs font-bold uppercase">
                     <Users className="h-4 w-4" /> மொத்த சந்தாதாரர்கள்
                   </div>
-                  <p className="mt-1 font-display text-3xl font-extrabold text-white">2.5M+</p>
-                  <p className="text-[11px] text-slate-300">Across 6 Channels</p>
+                  <p className="mt-1 font-display text-3xl font-extrabold text-[#1E293B]">2.5M+</p>
+                  <p className="text-[11px] text-gray-500">Across 6 Channels</p>
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5 text-red-400 text-xs font-bold uppercase">
+                  <div className="flex items-center gap-1.5 text-[#E31C24] text-xs font-bold uppercase">
                     <Video className="h-4 w-4" /> பதிவேற்றங்கள்
                   </div>
-                  <p className="mt-1 font-display text-3xl font-extrabold text-white">6,000+</p>
-                  <p className="text-[11px] text-slate-300">Daily Video Updates</p>
+                  <p className="mt-1 font-display text-3xl font-extrabold text-[#1E293B]">6,000+</p>
+                  <p className="text-[11px] text-gray-500">Daily Video Updates</p>
                 </div>
               </div>
             </div>
 
             {/* Filter Tabs */}
-            <div className="mt-10 flex flex-wrap gap-2 border-t border-white/10 pt-6">
+            <div className="mt-10 flex flex-wrap gap-2 border-t border-gray-200 pt-6">
               {[
                 { id: "all", label: "அனைத்து அலைவரிசைகளும் (All Channels)" },
                 { id: "tamil", label: "தமிழ் சேனல்கள் (Tamil)" },
@@ -247,10 +247,10 @@ function YouTubeChannelsPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                  className={`px-4 py-2 text-xs font-semibold transition-all rounded-sm ${
+                  className={`px-4 py-2 text-xs font-semibold transition-all rounded-xl ${
                     activeTab === tab.id
-                      ? "bg-red-600 text-white font-bold shadow-md"
-                      : "bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white"
+                      ? "bg-[#E31C24] text-white font-bold shadow-md"
+                      : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
                   }`}
                 >
                   {tab.label}
@@ -316,7 +316,7 @@ function YouTubeChannelsPage() {
                       <div className="absolute inset-0 flex items-center justify-center bg-slate-950/30 group-hover/vid:bg-slate-950/10 transition-colors">
                         <PlayCircle className="h-10 w-10 text-white fill-red-600/90 drop-shadow" />
                       </div>
-                      <span className="absolute bottom-1.5 right-1.5 bg-[#0B192C]/90 px-1.5 py-0.5 text-[10px] font-mono font-bold text-white border border-white/20 rounded-xs">
+                      <span className="absolute bottom-1.5 right-1.5 bg-slate-800/85 px-1.5 py-0.5 text-[10px] font-mono font-bold text-white border border-white/20 rounded-xs">
                         {channel.featuredVideo.duration}
                       </span>
                     </div>
@@ -382,7 +382,7 @@ function YouTubeChannelsPage() {
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-950/20 group-hover:bg-transparent">
                       <PlayCircle className="h-10 w-10 text-white fill-red-600 drop-shadow" />
                     </div>
-                    <span className="absolute bottom-2 right-2 bg-[#0B192C]/90 px-1.5 py-0.5 text-[10px] font-mono text-white border border-white/20 rounded-xs">
+                    <span className="absolute bottom-2 right-2 bg-slate-800/85 px-1.5 py-0.5 text-[10px] font-mono text-white border border-white/20 rounded-xs">
                       {short.duration}
                     </span>
                   </div>

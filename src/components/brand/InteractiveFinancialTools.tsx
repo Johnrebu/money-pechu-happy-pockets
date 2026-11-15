@@ -96,7 +96,7 @@ export function InteractiveFinancialTools() {
           <Calculator className="w-3.5 h-3.5 text-emerald-600" />
           <span>இலவச நிதி கால்குலேட்டர்கள் • Financial Decision Tools</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#0B2A4A] mt-3">
+        <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
           உங்கள் நிதி இலக்குகளை திட்டமிடுங்கள்
         </h2>
         <p className="text-gray-600 font-tamil mt-2 text-base">
@@ -118,7 +118,7 @@ export function InteractiveFinancialTools() {
               className={cn(
                 "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer",
                 isActive
-                  ? "bg-[#0B2A4A] text-white shadow-md"
+                  ? "bg-[#39B54A] text-white shadow-md"
                   : "bg-white text-gray-700 border border-[#E5E5DF] hover:bg-gray-50"
               )}
             >
@@ -138,7 +138,7 @@ export function InteractiveFinancialTools() {
             <div className="lg:col-span-7 space-y-7">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     மாதாந்திர முதலீடு (Monthly SIP)
                   </label>
                   <span className="text-base font-black font-sans text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100">
@@ -163,7 +163,7 @@ export function InteractiveFinancialTools() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     எதிர்பார்க்கப்படும் ஆண்டு வருமானம் (Expected Return Rate)
                   </label>
                   <span className="text-base font-black font-sans text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100">
@@ -188,7 +188,7 @@ export function InteractiveFinancialTools() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     முதலீட்டுக் காலம் (Time Horizon)
                   </label>
                   <span className="text-base font-black font-sans text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100">
@@ -218,7 +218,7 @@ export function InteractiveFinancialTools() {
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                   மதிப்பிடப்பட்ட முதிர்வுத் தொகை (Total Maturity Value)
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#0B2A4A] mt-1">
+                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#1E293B] mt-1">
                   {formatINR(sipFutureValue)}
                 </h3>
 
@@ -227,7 +227,7 @@ export function InteractiveFinancialTools() {
                   <div className="h-3 w-full rounded-full bg-gray-200 overflow-hidden flex">
                     <div
                       style={{ width: `${sipInvestedPct}%` }}
-                      className="bg-[#0B2A4A] transition-all duration-300"
+                      className="bg-[#39B54A] transition-all duration-300"
                     />
                     <div
                       style={{ width: `${sipReturnsPct}%` }}
@@ -235,8 +235,8 @@ export function InteractiveFinancialTools() {
                     />
                   </div>
                   <div className="flex justify-between text-xs font-semibold mt-2">
-                    <span className="flex items-center gap-1.5 text-[#0B2A4A]">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#0B2A4A]" /> நீங்கள் முதலீடு செய்தது:{" "}
+                    <span className="flex items-center gap-1.5 text-[#1E293B]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#39B54A]" /> நீங்கள் முதலீடு செய்தது:{" "}
                       {formatINR(sipTotalInvested)} ({sipInvestedPct}%)
                     </span>
                     <span className="flex items-center gap-1.5 text-emerald-700">
@@ -263,7 +263,7 @@ export function InteractiveFinancialTools() {
             <div className="lg:col-span-7 space-y-7">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     கடன் தொகை (Loan Amount)
                   </label>
                   <span className="text-base font-black font-sans text-rose-600 bg-rose-50 px-3 py-1 rounded-lg border border-rose-100">
@@ -283,7 +283,7 @@ export function InteractiveFinancialTools() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     வட்டி விகிதம் (Interest Rate % p.a.)
                   </label>
                   <span className="text-base font-black font-sans text-rose-600 bg-rose-50 px-3 py-1 rounded-lg border border-rose-100">
@@ -303,7 +303,7 @@ export function InteractiveFinancialTools() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     கடன் காலம் (Tenure in Years)
                   </label>
                   <span className="text-base font-black font-sans text-rose-600 bg-rose-50 px-3 py-1 rounded-lg border border-rose-100">
@@ -328,7 +328,7 @@ export function InteractiveFinancialTools() {
                 <span className="text-xs font-bold uppercase tracking-wider text-rose-700">
                   மாதாந்திர EMI தவணை (Monthly Payment)
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#0B2A4A] mt-1">
+                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#1E293B] mt-1">
                   {formatINR(emiMonthly)}/mo
                 </h3>
 
@@ -336,7 +336,7 @@ export function InteractiveFinancialTools() {
                   <div className="h-3 w-full rounded-full bg-gray-200 overflow-hidden flex">
                     <div
                       style={{ width: `${emiPrincipalPct}%` }}
-                      className="bg-[#0B2A4A] transition-all duration-300"
+                      className="bg-[#39B54A] transition-all duration-300"
                     />
                     <div
                       style={{ width: `${emiInterestPct}%` }}
@@ -344,7 +344,7 @@ export function InteractiveFinancialTools() {
                     />
                   </div>
                   <div className="flex justify-between text-xs font-semibold mt-2">
-                    <span className="text-[#0B2A4A]">அசல்: {formatINR(loanAmount)}</span>
+                    <span className="text-[#1E293B]">அசல்: {formatINR(loanAmount)}</span>
                     <span className="text-rose-700">வட்டி: {formatINR(emiTotalInterest)}</span>
                   </div>
                 </div>
@@ -352,7 +352,7 @@ export function InteractiveFinancialTools() {
                 <div className="bg-white p-3 rounded-xl border border-rose-100 text-xs text-gray-700 space-y-1">
                   <div className="flex justify-between">
                     <span>மொத்த திருப்பி செலுத்தும் தொகை:</span>
-                    <span className="font-bold text-[#0B2A4A]">{formatINR(emiTotalPayment)}</span>
+                    <span className="font-bold text-[#1E293B]">{formatINR(emiTotalPayment)}</span>
                   </div>
                 </div>
               </div>
@@ -373,7 +373,7 @@ export function InteractiveFinancialTools() {
             <div className="lg:col-span-7 space-y-7">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     ஆரம்ப முதலீடு (Principal Investment)
                   </label>
                   <span className="text-base font-black font-sans text-amber-600 bg-amber-50 px-3 py-1 rounded-lg border border-amber-100">
@@ -393,7 +393,7 @@ export function InteractiveFinancialTools() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     ஆண்டு கூட்டு வட்டி விகிதம் (Annual Interest Rate %)
                   </label>
                   <span className="text-base font-black font-sans text-amber-600 bg-amber-50 px-3 py-1 rounded-lg border border-amber-100">
@@ -413,7 +413,7 @@ export function InteractiveFinancialTools() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     முதலீட்டுக் காலம் (Compounding Years)
                   </label>
                   <span className="text-base font-black font-sans text-amber-600 bg-amber-50 px-3 py-1 rounded-lg border border-amber-100">
@@ -441,7 +441,7 @@ export function InteractiveFinancialTools() {
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-800 block">
                   கூட்டு வட்டி முதிர்வுத் தொகை (Total Compounded Value)
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#0B2A4A] mt-1">
+                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#1E293B] mt-1">
                   {formatINR(ciAmount)}
                 </h3>
 
@@ -473,7 +473,7 @@ export function InteractiveFinancialTools() {
             <div className="lg:col-span-7 space-y-7">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     இலக்குத் தொகை (Target Corpus Needed)
                   </label>
                   <span className="text-base font-black font-sans text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100">
@@ -493,7 +493,7 @@ export function InteractiveFinancialTools() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold font-tamil text-[#0B2A4A]">
+                  <label className="text-sm font-bold font-tamil text-[#1E293B]">
                     இலக்கை அடைய உள்ள ஆண்டுகள் (Years to Reach Goal)
                   </label>
                   <span className="text-base font-black font-sans text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100">
@@ -512,7 +512,7 @@ export function InteractiveFinancialTools() {
               </div>
 
               <div>
-                <label className="text-sm font-bold font-tamil text-[#0B2A4A] block mb-2">
+                <label className="text-sm font-bold font-tamil text-[#1E293B] block mb-2">
                   முதலீட்டு அணுகுமுறை (Risk Profile & Strategy)
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -548,7 +548,7 @@ export function InteractiveFinancialTools() {
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 block">
                   தேவையான மாதாந்திர சேமிப்பு (Required Monthly Savings)
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#0B2A4A] mt-1">
+                <h3 className="text-3xl sm:text-4xl font-extrabold font-sans text-[#1E293B] mt-1">
                   {formatINR(goalMonthlyRequired)}/mo
                 </h3>
 

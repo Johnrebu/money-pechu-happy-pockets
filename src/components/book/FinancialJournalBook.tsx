@@ -21,6 +21,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+export { MoneyPechuQuartoBook } from "./MoneyPechuQuartoBook";
 
 interface FinancialJournalBookProps {
   onOpenArticle?: (articleId: string) => void;
@@ -248,7 +249,7 @@ export function FinancialJournalBook({
                     "px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer",
                     isActive
                       ? "bg-[#13865C] text-white shadow-2xs"
-                      : "text-[#12304A]/75 hover:text-[#12304A] hover:bg-black/5"
+                      : "text-[#12304A]/75 hover:text-[#12304A] hover:bg-slate-200/50"
                   )}
                 >
                   <span className="font-tamil">{ch.titleTa}</span>
@@ -641,7 +642,7 @@ function Spread1Right({ onOpenArticle }: { onOpenArticle?: ((id: string) => void
 
       {/* 3 Concise Headlines */}
       <div className="space-y-3">
-        <div className="p-3 rounded-lg bg-black/[0.02] border border-[#12304A]/8">
+        <div className="p-3 rounded-lg bg-slate-50/70 border border-[#12304A]/8">
           <span className="text-[10px] font-bold text-[#13865C] font-sans">01 · GLOBAL MARKETS</span>
           <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
             கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு
@@ -651,7 +652,7 @@ function Spread1Right({ onOpenArticle }: { onOpenArticle?: ((id: string) => void
           </p>
         </div>
 
-        <div className="p-3 rounded-lg bg-black/[0.02] border border-[#12304A]/8">
+        <div className="p-3 rounded-lg bg-slate-50/70 border border-[#12304A]/8">
           <span className="text-[10px] font-bold text-[#B78B36] font-sans">02 · CORPORATE</span>
           <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
             டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் முக்கிய சந்திப்பு
@@ -661,7 +662,7 @@ function Spread1Right({ onOpenArticle }: { onOpenArticle?: ((id: string) => void
           </p>
         </div>
 
-        <div className="p-3 rounded-lg bg-black/[0.02] border border-[#12304A]/8">
+        <div className="p-3 rounded-lg bg-slate-50/70 border border-[#12304A]/8">
           <span className="text-[10px] font-bold text-blue-700 font-sans">03 · RBI POLICY</span>
           <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
             ஆர்பிஐ ரெப்போ வட்டி விகிதம்: வீட்டுக் கடன் வாங்கியவர்களுக்கு எப்போது நிம்மதி?
@@ -1176,7 +1177,7 @@ function Spread5Left() {
             <Play className="w-5 h-5 fill-current ml-0.5" />
           </div>
         </div>
-        <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-white text-[10px] font-mono">
+        <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-800/85 text-white text-[10px] font-mono">
           18:42
         </span>
       </a>
@@ -1213,7 +1214,7 @@ function Spread5Right() {
             alt="Thumbnail"
             className="w-full h-full object-cover"
           />
-          <span className="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-white text-[9px] font-mono">
+          <span className="absolute bottom-1 right-1 px-1 rounded bg-slate-800/85 text-white text-[9px] font-mono">
             22:15
           </span>
         </div>
@@ -1239,7 +1240,7 @@ function Spread5Right() {
             alt="Thumbnail"
             className="w-full h-full object-cover"
           />
-          <span className="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-white text-[9px] font-mono">
+          <span className="absolute bottom-1 right-1 px-1 rounded bg-slate-800/85 text-white text-[9px] font-mono">
             15:30
           </span>
         </div>

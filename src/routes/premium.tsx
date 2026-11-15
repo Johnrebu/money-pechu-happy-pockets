@@ -135,47 +135,47 @@ function PremiumPage() {
       <Header />
       <main>
         {/* Editorial Hero */}
-        <section className="bg-linear-to-br from-[#0B192C] via-[#0E2F44] to-[#0A3D2E] text-white py-16 px-4 border-b border-border">
+        <section className="bg-linear-to-br from-emerald-50 via-white to-emerald-100/50 text-[#1E293B] py-16 px-4 border-b border-[#E5E5DF]">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 px-3 py-1 text-xs font-bold uppercase tracking-widest border border-emerald-500/30">
+                <span className="inline-flex items-center gap-1.5 bg-emerald-100 text-[#39B54A] px-3 py-1 text-xs font-bold uppercase tracking-widest border border-emerald-300 rounded-full">
                   <Sparkles className="h-3.5 w-3.5" /> Money Pechu Premium
                 </span>
-                <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
+                <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl text-[#1E293B]">
                   ஆழமான ஆய்வு. <br className="hidden sm:inline" />
-                  <span className="text-emerald-400 font-tamil">தெளிவான முதலீட்டு முடிவுகள்.</span>
+                  <span className="text-[#39B54A] font-tamil">தெளிவான முதலீட்டு முடிவுகள்.</span>
                 </h1>
-                <p className="mt-4 font-tamil text-base text-slate-200 max-w-xl">
+                <p className="mt-4 font-tamil text-base text-slate-600 max-w-xl">
                   அனுபவம் வாய்ந்த ஆய்வாளர்களின் பிரத்யேக சந்தைக் கட்டுரைகள், நிறுவனங்களின் இருப்புநிலை ஆய்வு மற்றும்
                   நீண்டகால செல்வத்தை உருவாக்கும் வழிமுறைகள்.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
                   <Link
                     to="/pricing"
-                    className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#39B54A] px-6 py-3 text-sm font-bold text-white hover:bg-[#2e943c] transition-colors rounded-xl shadow-md"
                   >
                     சந்தா திட்டங்கள் (Subscribe) <ArrowRight className="h-4 w-4" />
                   </Link>
                   <a
                     href="#articles"
-                    className="inline-flex items-center gap-2 border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-emerald-400 hover:text-emerald-300 transition-colors"
+                    className="inline-flex items-center gap-2 border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#1E293B] hover:border-[#39B54A] hover:text-[#39B54A] transition-colors rounded-xl"
                   >
                     கட்டுரைகளைப் படிக்க
                   </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-white/5 border border-white/15 p-6 backdrop-blur-md rounded-sm">
-                <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
+              <div className="lg:col-span-5 bg-white border border-emerald-200 p-6 rounded-2xl shadow-md">
+                <div className="flex items-center gap-2 text-[#39B54A] font-bold text-xs uppercase tracking-wider">
                   <Lock className="h-4 w-4" /> Subscriber-Only Access
                 </div>
-                <h3 className="mt-2 font-display text-xl font-bold text-white">
+                <h3 className="mt-2 font-display text-xl font-bold text-[#1E293B]">
                   உறுப்பினர்களுக்கு கிடைக்கும் நன்மைகள்
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-xs text-slate-200">
+                <ul className="mt-4 space-y-2.5 text-xs text-slate-600">
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <Check className="h-4 w-4 text-[#39B54A] shrink-0" />
                     <span>முழுமையான விளம்பரமில்லா வாசிப்பு அனுபவம்</span>
                   </li>
                   <li className="flex items-center gap-2">
@@ -220,7 +220,7 @@ function PremiumPage() {
                 onClick={() => setSelectedLang("all")}
                 className={`px-3 py-1.5 text-xs font-bold transition-colors ${
                   selectedLang === "all"
-                    ? "bg-[#0B192C] text-white shadow-xs"
+                    ? "bg-[#39B54A] text-white shadow-xs rounded-sm"
                     : "bg-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -291,7 +291,7 @@ function PremiumPage() {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-2 right-2 bg-[#0B192C]/90 backdrop-blur-sm text-amber-400 p-1.5 shadow border border-amber-400/20 rounded-xs">
+                    <div className="absolute top-2 right-2 bg-slate-800/85 backdrop-blur-sm text-amber-400 p-1.5 shadow border border-amber-400/20 rounded-xs">
                       <Lock className="h-3.5 w-3.5" />
                     </div>
                   </div>
