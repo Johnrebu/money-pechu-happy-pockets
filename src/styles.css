@@ -401,11 +401,67 @@ body {
  * Physical Book & Paper Curl Utilities (Money Pechu Journal)
  * ========================================================================= */
 .book-surface {
-  background-color: #F5F2EA;
+  background-color: #EFE7D6;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 248, 230, 0.7), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(120, 80, 40, 0.08), transparent 50%);
+}
+
+.font-hand {
+  font-family: "Caveat", "Noto Sans Tamil", cursive;
+}
+
+/* Vintage Moroccan leather with grain + stitched edge */
+.book-leather {
+  background-color: #3B1F14;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(255, 210, 150, 0.12), transparent 50%),
+    radial-gradient(circle at 80% 85%, rgba(0, 0, 0, 0.35), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #4A2618 0%, #2E160D 60%, #24110A 100%);
+  box-shadow:
+    inset 0 0 0 6px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 7px rgba(201, 160, 78, 0.0),
+    inset 0 0 40px rgba(0, 0, 0, 0.55);
+  outline: 1.5px dashed rgba(233, 211, 161, 0.35);
+  outline-offset: -10px;
+}
+
+.book-foil-plate {
+  background: linear-gradient(110deg, #F7EBC8 0%, #FFF9E8 35%, #E3C27A 50%, #FFF9E8 65%, #F2E2B4 100%);
+  background-size: 250% 100%;
+  animation: foil-shimmer 5s ease-in-out infinite;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px #B78B36, 0 0 0 4px rgba(183, 139, 54, 0.25);
+}
+
+@keyframes foil-shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+.book-wax-seal {
+  background: radial-gradient(circle at 35% 30%, #C8402F, #8E1C14 60%, #5E0F0A);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255, 180, 160, 0.3);
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+}
+
+.book-ribbon {
+  transform-origin: top center;
+  animation: ribbon-sway 4.5s ease-in-out infinite;
+}
+
+@keyframes ribbon-sway {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2.5deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-ribbon, .book-foil-plate { animation: none; }
 }
 
 .book-paper {
-  background-color: #FFFEFA;
+  background-color: #FAF6EE;
+  box-shadow: inset 0 0 30px rgba(140, 100, 50, 0.08);
   background-image: 
     radial-gradient(ellipse at 50% 0%, rgba(245, 242, 234, 0.4) 0%, transparent 70%),
     linear-gradient(to right, rgba(18, 48, 74, 0.015) 0%, transparent 10%, transparent 90%, rgba(18, 48, 74, 0.02) 100%);
