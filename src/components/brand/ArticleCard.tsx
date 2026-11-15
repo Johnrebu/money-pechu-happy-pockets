@@ -33,7 +33,15 @@ export function ArticleCard({
         rel={onSelect ? undefined : "noopener noreferrer"}
         className="group flex gap-4 border-b border-border py-4 last:border-0 cursor-pointer"
       >
-        <img src={article.image} alt="" loading="lazy" className="h-20 w-28 shrink-0 bg-muted object-cover" />
+        <img
+          src={article.image}
+          alt={article.title}
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+          }}
+          className="h-20 w-28 shrink-0 bg-muted object-cover"
+        />
         <div className="min-w-0">
           <CategoryTag>{article.categoryTa}</CategoryTag>
           <h3 className="mt-1.5 font-tamil text-sm font-semibold leading-snug group-hover:text-primary line-clamp-2 transition-colors">
@@ -56,8 +64,11 @@ export function ArticleCard({
       <div className="aspect-16/10 overflow-hidden bg-muted">
         <img
           src={article.image}
-          alt=""
+          alt={article.title}
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+          }}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>

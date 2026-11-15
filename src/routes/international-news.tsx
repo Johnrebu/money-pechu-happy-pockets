@@ -116,6 +116,9 @@ function InternationalNewsPage() {
                 <img
                   src={leadArticle.image}
                   alt={leadArticle.title}
+                  onError={(e) => {
+                    e.currentTarget.src = "/site-assets/585836d5cbcc3596.webp";
+                  }}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

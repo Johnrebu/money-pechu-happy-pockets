@@ -90,6 +90,9 @@ export function CartSheet() {
                       <img
                         src={item.image}
                         alt={item.title}
+                        onError={(e) => {
+                          e.currentTarget.src = "/site-assets/bab42595798c9695.png";
+                        }}
                         className="h-20 w-16 object-contain bg-muted p-1 shrink-0 border border-border"
                       />
                       <div className="min-w-0 flex-1 flex flex-col justify-between">

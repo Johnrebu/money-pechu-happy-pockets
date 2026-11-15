@@ -1321,7 +1321,7 @@ function Spread5Left() {
         className="group block aspect-video rounded-xl overflow-hidden bg-slate-900 relative shadow-sm"
       >
         <img
-          src="/site-assets/605db0d606138676.jpg"
+          src="/site-assets/4a1614f8ea559a40.webp"
           alt="Video thumbnail"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
         />

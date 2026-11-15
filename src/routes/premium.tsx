@@ -289,6 +289,9 @@ function PremiumPage() {
                       src={article.image}
                       alt={article.title}
                       loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                      }}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-2 right-2 bg-slate-800/85 backdrop-blur-sm text-amber-400 p-1.5 shadow border border-amber-400/20 rounded-xs">

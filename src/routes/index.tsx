@@ -295,6 +295,9 @@ export function IndexPage() {
                   <img
                     src={leadStory.image}
                     alt={leadStory.title}
+                    onError={(e) => {
+                      e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                    }}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#E31C24] text-white text-xs font-bold font-sans uppercase tracking-wider shadow-sm">
@@ -403,6 +406,9 @@ export function IndexPage() {
                       src={article.image}
                       alt={article.title}
                       loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                      }}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-800/80 text-white font-mono text-[10px] font-semibold">

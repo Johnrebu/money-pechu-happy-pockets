@@ -23,7 +23,7 @@ const guides: GuideItem[] = [
     titleEn: "Stock Market for Complete Beginners",
     readTime: "8 நிமிடங்கள்",
     level: "தொடக்க நிலை",
-    image: "/site-assets/605db0d606138676.jpg",
+    image: "/site-assets/875086d77366938a.webp",
     color: "from-emerald-50 to-teal-50",
     summaryTa: "டிமேட் கணக்கு தொடங்குவது முதல் முதல் பங்கை தேர்வு செய்வது வரையிலான 7 அத்தியாவசிய விதிகள்.",
   },
@@ -45,7 +45,7 @@ const guides: GuideItem[] = [
     titleEn: "Physical Gold vs Sovereign Gold Bonds",
     readTime: "7 நிமிடங்கள்",
     level: "அனைவருக்கும்",
-    image: "/site-assets/6f130b9ee27b089d.jpg",
+    image: "/site-assets/4a1614f8ea559a40.webp",
     color: "from-yellow-50 to-amber-50",
     summaryTa: "செய்கூலி, சேதாரம் போன்ற இழப்புகளின்றி தங்கத்தில் புத்திசாலித்தனமாக சேமிக்கும் நடைமுறை வழிகள்.",
   },
@@ -56,7 +56,7 @@ const guides: GuideItem[] = [
     titleEn: "Selecting the Right Mutual Funds",
     readTime: "9 நிமிடங்கள்",
     level: "இடைநிலை",
-    image: "/site-assets/72d25088eb8817a0.png",
+    image: "/site-assets/6f130b9ee27b089d.jpg",
     color: "from-blue-50 to-indigo-50",
     summaryTa: "Expense ratio, Alpha, Beta மற்றும் ஃபண்ட் மேனேஜரின் வரலாற்றை ஆய்வு செய்யும் முறை.",
   },
@@ -67,7 +67,7 @@ const guides: GuideItem[] = [
     titleEn: "The 15x15x15 Compounding Rule",
     readTime: "6 நிமிடங்கள்",
     level: "குடும்ப நிதி",
-    image: "/site-assets/1f9e2b10df111776.jpg",
+    image: "/site-assets/72d25088eb8817a0.png",
     color: "from-purple-50 to-pink-50",
     summaryTa: "மாதம் ₹15,000, 15% வருமானம், 15 ஆண்டுகள் — கூட்டு வட்டியின் உண்மையான வலிமை.",
   },
@@ -147,6 +147,9 @@ export function FeaturedGuidesHorizontal() {
                       src={guide.image}
                       alt={guide.titleTa}
                       loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                      }}
                       className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                     />
                     <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#39B54A] text-white text-[10px] font-bold uppercase tracking-wider font-sans shadow-sm">

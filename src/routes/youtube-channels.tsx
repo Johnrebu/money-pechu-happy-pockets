@@ -311,6 +311,9 @@ function YouTubeChannelsPage() {
                       <img
                         src={channel.featuredVideo.thumbnail}
                         alt={channel.featuredVideo.title}
+                        onError={(e) => {
+                          e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                        }}
                         className="h-full w-full object-cover opacity-90 group-hover/vid:scale-105 transition-transform"
                       />
                       <div className="absolute inset-0 flex items-center justify-center bg-slate-950/30 group-hover/vid:bg-slate-950/10 transition-colors">
@@ -377,6 +380,9 @@ function YouTubeChannelsPage() {
                     <img
                       src={short.thumbnail}
                       alt={short.title}
+                      onError={(e) => {
+                        e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                      }}
                       className="h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform"
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-950/20 group-hover:bg-transparent">

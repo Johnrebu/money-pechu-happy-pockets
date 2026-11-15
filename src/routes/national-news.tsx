@@ -116,6 +116,9 @@ function NationalNewsPage() {
                 <img
                   src={leadArticle.image}
                   alt={leadArticle.title}
+                  onError={(e) => {
+                    e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                  }}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

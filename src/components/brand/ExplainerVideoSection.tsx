@@ -21,7 +21,7 @@ const videos: VideoCard[] = [
     duration: "18:42",
     views: "248K views",
     channel: "Money Pechu Tamil",
-    thumbnail: "/site-assets/605db0d606138676.jpg",
+    thumbnail: "/site-assets/4a1614f8ea559a40.webp",
     url: "https://www.youtube.com/@MoneyPechu",
   },
   {
@@ -99,6 +99,9 @@ export function ExplainerVideoSection() {
                     src={vid.thumbnail}
                     alt={vid.titleTa}
                     loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                    }}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-slate-800/10 group-hover:bg-transparent transition-colors flex items-center justify-center">

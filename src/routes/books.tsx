@@ -211,6 +211,9 @@ function BooksPage() {
                         src={book.image}
                         alt={book.title}
                         loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.src = "/site-assets/bab42595798c9695.png";
+                        }}
                         className="h-full w-auto max-h-47.5 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
