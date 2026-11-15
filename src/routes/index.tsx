@@ -30,6 +30,7 @@ import { ModernLightFooter } from "@/components/brand/ModernLightFooter";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
 import { Viewer360 } from "@/components/brand/Viewer360";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
+import { FinancialJournalBook } from "@/components/book/FinancialJournalBook";
 import { articlesData, type Article } from "@/data/articles";
 import { booksData } from "@/data/books";
 import { cn } from "@/lib/utils";
@@ -56,6 +57,7 @@ export const Route = createFileRoute("/")({
 });
 
 export function IndexPage() {
+  const [viewMode, setViewMode] = useState<"book" | "standard">("book");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
@@ -82,8 +84,61 @@ export function IndexPage() {
     return true;
   });
 
+  if (viewMode === "book") {
+    return (
+      <div className="min-h-screen bg-[#F5F2EA] text-[#12304A] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
+        <FinancialJournalBook
+          onOpenArticle={(articleId) => {
+            const found = articlesData.find((a) => a.id === articleId) ?? (articlesData[0] || null);
+            setSelectedArticle(found);
+          }}
+          onSwitchToStandard={() => setViewMode("standard")}
+        />
+
+        {/* Article Reader Modal */}
+        <ArticleReaderModal
+          article={selectedArticle}
+          onClose={() => setSelectedArticle(null)}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#FAFAF7] text-[#111827] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
+      {/* Top Banner to switch back to Book View */}
+      <div className="bg-[#12304A] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs border-b border-[#B78B36]/30">
+        <div className="flex items-center gap-2">
+          <BookOpen className="w-4 h-4 text-[#B78B36]" />
+          <span className="font-tamil font-medium">
+            மணி பேச்சு பிரத்யேக நிதி நாளிதழ் (Physical Journal Book) வடிவில் வாசிக்க:
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setViewMode("book")}
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#13865C] text-white font-tamil font-bold hover:bg-[#0F6F4C] transition-colors shadow-2xs cursor-pointer"
+        >
+          <span>📖 புத்தக வடிவம் (Open Book Journal)</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {/* Floating Pill Button to switch back to Book View from anywhere */}
+      <div className="fixed bottom-6 right-6 z-40">
+        <button
+          type="button"
+          onClick={() => {
+            setViewMode("book");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#12304A] text-white shadow-xl hover:shadow-2xl hover:bg-[#163B5C] border border-[#B78B36]/50 transition-all cursor-pointer group"
+        >
+          <BookOpen className="w-4 h-4 text-[#B78B36] group-hover:scale-110 transition-transform" />
+          <span className="font-tamil font-bold text-xs">புத்தக வடிவம் (Book Mode)</span>
+        </button>
+      </div>
+
       {/* 1. Sticky Glass Navbar with Ivory Light Blur & Scroll Progress Bar */}
       <ModernNavbar />
 

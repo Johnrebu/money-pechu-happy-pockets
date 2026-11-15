@@ -397,4 +397,85 @@ body {
   animation-play-state: paused;
 }
 
+/* =========================================================================
+ * Physical Book & Paper Curl Utilities (Money Pechu Journal)
+ * ========================================================================= */
+.book-surface {
+  background-color: #F5F2EA;
+}
+
+.book-paper {
+  background-color: #FFFEFA;
+  background-image: 
+    radial-gradient(ellipse at 50% 0%, rgba(245, 242, 234, 0.4) 0%, transparent 70%),
+    linear-gradient(to right, rgba(18, 48, 74, 0.015) 0%, transparent 10%, transparent 90%, rgba(18, 48, 74, 0.02) 100%);
+  color: #12304A;
+}
+
+.book-stack-left {
+  box-shadow:
+    -1px 0 0 #f0ede4,
+    -2px 0 0 #fffefa,
+    -3px 0 0 #eae6dc,
+    -4px 0 0 #fffefa,
+    -5px 0 0 #e4dfd3,
+    -6px 0 0 #fffefa,
+    -7px 0 0 #ded8cb,
+    -12px 14px 28px -4px rgba(18, 48, 74, 0.12),
+    -4px 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.book-stack-right {
+  box-shadow:
+    1px 0 0 #f0ede4,
+    2px 0 0 #fffefa,
+    3px 0 0 #eae6dc,
+    4px 0 0 #fffefa,
+    5px 0 0 #e4dfd3,
+    6px 0 0 #fffefa,
+    7px 0 0 #ded8cb,
+    12px 14px 28px -4px rgba(18, 48, 74, 0.12),
+    4px 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.book-spine-crease {
+  background: linear-gradient(
+    to right,
+    rgba(18, 48, 74, 0.03) 0%,
+    rgba(18, 48, 74, 0.14) 47%,
+    rgba(18, 48, 74, 0.22) 50%,
+    rgba(18, 48, 74, 0.14) 53%,
+    rgba(18, 48, 74, 0.03) 100%
+  );
+}
+
+.drop-cap-tamil {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  line-height: 0.85;
+  padding-top: 4px;
+  padding-right: 8px;
+  color: #13865C;
+  font-weight: 800;
+}
+
+.editorial-divider {
+  border-top: 1px solid rgba(18, 48, 74, 0.1);
+  position: relative;
+}
+
+.editorial-divider::after {
+  content: "♦";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #FFFEFA;
+  padding: 0 8px;
+  font-size: 10px;
+  color: #B78B36;
+}
+
+
 
