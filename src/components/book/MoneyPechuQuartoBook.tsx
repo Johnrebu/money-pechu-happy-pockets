@@ -729,7 +729,7 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
         <span key={pos} aria-hidden="true" className={`absolute ${pos} w-7 h-7 border-t-2 border-l-2 border-[#C9A04E] rounded-tl-md opacity-80 pointer-events-none`} />
       ))}
       {/* Wax seal */}
-      <div aria-hidden="true" className="absolute bottom-20 right-6 z-10 w-14 h-14 rounded-full book-wax-seal flex items-center justify-center rotate-[-12deg]">
+      <div aria-hidden="true" className="absolute top-[44%] right-5 z-10 w-12 h-12 rounded-full book-wax-seal flex items-center justify-center rotate-[-12deg]">
         <span className="font-display italic text-[11px] text-[#FBE3D0]/90 leading-none">A.S.</span>
       </div>
       {/* Gold Ribbon bookmark */}
