@@ -93,9 +93,9 @@ export function AboutMissionSection() {
             <div className="flex items-center gap-4 mb-6">
               <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#39B54A] bg-gray-100 shadow-md shrink-0">
                 <img
-                  src="/site-assets/605db0d606138676.jpg"
+                  src="/__l5e/assets-v1/9d128e17-034c-4ffa-a85a-11f6b7f2f709/anand-srinivasan.jpg"
                   alt="Anand Srinivasan"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
               <div>
