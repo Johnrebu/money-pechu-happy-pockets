@@ -9,16 +9,18 @@ import {
   ArrowRight,
   TrendingUp,
   Sparkles,
+  BookOpen,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useScrollProgress } from "@/hooks/useLenisScroll";
 import { cn } from "@/lib/utils";
 
 interface ModernNavbarProps {
-  onSearchClick?: () => void;
+  onSearchClick?: (() => void) | undefined;
+  onToggleJournal?: (() => void) | undefined;
 }
 
-export function ModernNavbar({ onSearchClick }: ModernNavbarProps) {
+export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [lang, setLang] = useState<"ta" | "en">("ta");
   const { pathname } = useLocation();
@@ -87,6 +89,20 @@ export function ModernNavbar({ onSearchClick }: ModernNavbarProps) {
               <Globe className="w-3.5 h-3.5 text-emerald-600" />
               <span>{lang === "ta" ? "English" : "தமிழ்"}</span>
             </button>
+
+            {/* Optional Financial Journal Book Button */}
+            {onToggleJournal && (
+              <button
+                type="button"
+                onClick={onToggleJournal}
+                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50/80 text-xs font-bold text-[#0F9D58] hover:bg-emerald-100 transition-colors shadow-2xs cursor-pointer font-tamil"
+                title="புத்தக வடிவம் (Read Financial Journal Book)"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="hidden xl:inline">நிதி நாளிதழ்</span>
+                <span className="xl:hidden">புத்தகம்</span>
+              </button>
+            )}
 
             {/* Cart Trigger */}
             <button

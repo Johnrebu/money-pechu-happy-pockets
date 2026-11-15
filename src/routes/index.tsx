@@ -31,6 +31,7 @@ import { TiltCard3D } from "@/components/brand/TiltCard3D";
 import { Viewer360 } from "@/components/brand/Viewer360";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
 import { FinancialJournalBook } from "@/components/book/FinancialJournalBook";
+import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthHeroCard";
 import { articlesData, type Article } from "@/data/articles";
 import { booksData } from "@/data/books";
 import { cn } from "@/lib/utils";
@@ -106,24 +107,6 @@ export function IndexPage() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] text-[#111827] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
-      {/* Top Banner to switch back to Book View */}
-      <div className="bg-[#12304A] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs border-b border-[#B78B36]/30">
-        <div className="flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-[#B78B36]" />
-          <span className="font-tamil font-medium">
-            மணி பேச்சு பிரத்யேக நிதி நாளிதழ் (Physical Journal Book) வடிவில் வாசிக்க:
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={() => setViewMode("book")}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#13865C] text-white font-tamil font-bold hover:bg-[#0F6F4C] transition-colors shadow-2xs cursor-pointer"
-        >
-          <span>📖 புத்தக வடிவம் (Open Book Journal)</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
       {/* Floating Pill Button to switch back to Book View from anywhere */}
       <div className="fixed bottom-6 right-6 z-40">
         <button
@@ -132,22 +115,23 @@ export function IndexPage() {
             setViewMode("book");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#12304A] text-white shadow-xl hover:shadow-2xl hover:bg-[#163B5C] border border-[#B78B36]/50 transition-all cursor-pointer group"
+          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0B2A4A] text-white shadow-xl hover:shadow-2xl hover:bg-[#0F9D58] border border-[#B78B36]/50 transition-all cursor-pointer group"
+          title="புத்தக வடிவம் (Read Financial Journal Book)"
         >
           <BookOpen className="w-4 h-4 text-[#B78B36] group-hover:scale-110 transition-transform" />
-          <span className="font-tamil font-bold text-xs">புத்தக வடிவம் (Book Mode)</span>
+          <span className="font-tamil font-bold text-xs">நிதி நாளிதழ் (Book View)</span>
         </button>
       </div>
 
       {/* 1. Sticky Glass Navbar with Ivory Light Blur & Scroll Progress Bar */}
-      <ModernNavbar />
+      <ModernNavbar onToggleJournal={() => setViewMode("book")} />
 
       {/* 2. Live Market Ticker with NIFTY, SENSEX, USD/INR, Gold, Bitcoin, and Top Movers */}
       <LiveMarketBar />
 
       <main>
-        {/* 3. Hero Section: Full-screen light hero with large Tamil headline & 3D Interactive Scene */}
-        <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 border-b border-[#E5E5DF]">
+        {/* 3. Hero Section: Short, Sweet & Creative Financial Wealth Studio */}
+        <section className="relative overflow-hidden pt-6 pb-14 lg:py-16 border-b border-[#E5E5DF]">
           {/* Subtle Ambient Radial Glow */}
           <div
             aria-hidden="true"
@@ -159,95 +143,92 @@ export function IndexPage() {
           />
 
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Headlines, Subheading & CTAs */}
-              <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Column: Short & Sweet Headlines, Subheading & CTAs */}
+              <div className="lg:col-span-7 space-y-5 text-left">
                 {/* Brand Badge */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 shadow-2xs">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#0F9D58] text-xs font-bold border border-emerald-200 shadow-2xs">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
                   <span className="font-tamil">நம்பிக்கை · வளர்ச்சி · செல்வம்</span>
-                  <span className="text-gray-300">•</span>
-                  <span className="font-sans text-[11px] font-semibold text-gray-600">
-                    Trust. Growth. Wealth.
+                  <span className="text-emerald-300">•</span>
+                  <span className="font-sans text-[11px] font-semibold text-emerald-900">
+                    Tamil Financial Journalism
                   </span>
                 </div>
 
-                {/* Primary Large Tamil Headline */}
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B2A4A] tracking-tight leading-[1.15] font-tamil">
-                  பணத்தை புரிந்துகொள்ள{" "}
-                  <span className="text-[#0F9D58] underline decoration-emerald-300 decoration-wavy underline-offset-8">
-                    எளிமையான
-                  </span>{" "}
-                  வழி
+                {/* Primary Large Tamil Headline (Short & Sweet, High Creative Energy) */}
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0B2A4A] tracking-tight leading-[1.14] font-tamil">
+                  பணத்தை பெருக்க{" "}
+                  <span className="relative inline-block text-[#0F9D58]">
+                    தெளிவான வழி
+                    <svg
+                      className="absolute -bottom-2 left-0 w-full h-2.5 text-emerald-400 opacity-80"
+                      viewBox="0 0 100 12"
+                      preserveAspectRatio="none"
+                    >
+                      <path
+                        d="M0,8 Q25,0 50,8 T100,8"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
                 </h1>
 
                 {/* English Subheadline */}
-                <p className="font-sans text-lg sm:text-xl font-medium text-gray-700 leading-relaxed">
-                  Clear, practical financial literacy for every generation.
+                <p className="font-sans text-base sm:text-lg font-medium text-gray-700 leading-snug">
+                  Clear, practical wealth education in simple Tamil for every family.
                 </p>
 
-                {/* Tamil descriptive support */}
-                <p className="font-tamil text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl">
-                  சுயாதீனமான நிதி இதழியல், நடுநிலையான பங்குச் சந்தை ஆய்வு மற்றும் எளிய தமிழில்
-                  முதலீட்டுக் கல்வி — நடுத்தர குடும்பங்கள் மற்றும் சிறு முதலீட்டாளர்களுக்காக.
+                {/* Tamil descriptive support (Crisp & Concise) */}
+                <p className="font-tamil text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl">
+                  பங்குச் சந்தை, மியூச்சுவல் ஃபண்ட், தங்கம் & தனிநபர் நிதி — சிக்கலான புள்ளிவிவரங்கள்
+                  இன்றி எளிய தமிழில் கற்று உங்கள் செல்வத்தைப் பெருக்குங்கள்.
                 </p>
 
                 {/* CTAs */}
-                <div className="pt-2 flex flex-wrap gap-3 sm:gap-4">
+                <div className="pt-1 flex flex-wrap items-center gap-3 sm:gap-4">
                   <Link
                     to="/archives"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#0B2A4A] text-white text-sm font-bold font-tamil hover:bg-[#0F9D58] transition-all shadow-md hover:shadow-lg cursor-pointer hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F9D58] text-white text-sm font-bold font-tamil hover:bg-[#0c8248] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
                   >
-                    <span>இலவசமாக கற்றுக்கொள்ளுங்கள்</span>
-                    <ArrowRight className="w-4 h-4 text-emerald-300" />
+                    <span>இலவசமாக கற்கத் தொடங்குங்கள்</span>
+                    <ArrowRight className="w-4 h-4 text-emerald-100" />
                   </Link>
 
                   <Link
                     to="/national-news"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl border border-gray-300 bg-white text-sm font-bold font-tamil text-[#0B2A4A] hover:bg-gray-50 transition-all shadow-xs hover:border-[#0B2A4A] cursor-pointer hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-gray-300 bg-white text-sm font-bold font-tamil text-[#0B2A4A] hover:bg-gray-50 transition-all shadow-2xs hover:border-[#0B2A4A] cursor-pointer hover:-translate-y-0.5"
                   >
-                    <Compass className="w-4 h-4 text-[#0F9D58]" />
-                    <span>சந்தை பார்வைகளைப் பார்க்கவும்</span>
+                    <TrendingUp className="w-4 h-4 text-[#0F9D58]" />
+                    <span>சந்தை நேரலை (Live Markets)</span>
                   </Link>
                 </div>
 
-                {/* Trust Indicators */}
-                <div className="pt-6 border-t border-[#E5E5DF] grid grid-cols-3 gap-4">
+                {/* Short & Sweet Trust Strip (No Clumsy Gray Boxes) */}
+                <div className="pt-4 border-t border-[#E5E5DF] flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-gray-600">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#0F9D58] shrink-0" />
-                    <div>
-                      <p className="text-xs font-bold text-[#0B2A4A] font-tamil leading-tight">
-                        Tamil Financial
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans">Education</p>
-                    </div>
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="font-tamil font-bold text-[#0B2A4A]">18+ லட்சம் வாசகர்கள்</span>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-[#0F9D58] shrink-0" />
-                    <div>
-                      <p className="text-xs font-bold text-[#0B2A4A] font-tamil leading-tight">
-                        Market Insights
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans">Unbiased Research</p>
-                    </div>
+                  <div className="text-gray-300 hidden sm:block">•</div>
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#0F9D58]" />
+                    <span className="font-tamil font-medium">நடுநிலையான நிதி ஆய்வு</span>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F9D58] shrink-0" />
-                    <div>
-                      <p className="text-xs font-bold text-[#0B2A4A] font-tamil leading-tight">
-                        Beginner Friendly
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans">Zero Jargon</p>
-                    </div>
+                  <div className="text-gray-300 hidden sm:block">•</div>
+                  <div className="flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span className="font-tamil font-medium">ஆனந்த் சீனிவாசன் வழிகாட்டல்</span>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: 3D Interactive Scene (Golden Rupee, Orbiting Coins, Rising Chart) */}
+              {/* Right Column: Creative Interactive Wealth Studio Card with Content Animations */}
               <div className="lg:col-span-5 flex justify-center">
-                <Hero3DCanvas />
+                <InteractiveWealthHeroCard />
               </div>
             </div>
           </div>
