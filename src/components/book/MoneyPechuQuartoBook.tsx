@@ -721,7 +721,7 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none mix-blend-soft-light transition-[background] duration-150"
         style={{
-          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,236,190,0.45), transparent 45%)`,
+          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,236,190,0.16), transparent 38%)`,
         }}
       />
       {/* Brass corners */}
