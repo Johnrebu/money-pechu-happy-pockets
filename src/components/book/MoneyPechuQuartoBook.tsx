@@ -13,7 +13,12 @@ import {
   Sparkles,
   ShieldCheck,
   TrendingUp,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
+import { playPageRustle } from "./paperSound";
+
+const MP_LOGO = "/site-assets/311a9e9da1ba3adb.png";
 import { cn } from "@/lib/utils";
 
 export interface MoneyPechuQuartoBookProps {
@@ -30,6 +35,11 @@ export function MoneyPechuQuartoBook({
 
   // Active spread sheet index (0 = Closed Front Cover, 1..6 = Spreads 1..6, 7 = Closed Back Cover)
   const [currentSheet, setCurrentSheet] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const mutedRef = useRef(false);
+  useEffect(() => {
+    mutedRef.current = muted;
+  }, [muted]);
 
   // Dragging state machine
   const [isDragging, setIsDragging] = useState(false);
@@ -113,6 +123,7 @@ export function MoneyPechuQuartoBook({
   const turnToSheet = useCallback(
     (targetSheet: number) => {
       const clamped = Math.max(0, Math.min(totalSheets, targetSheet));
+      if (!mutedRef.current) playPageRustle();
       setCurrentSheet(clamped);
       setAnnouncement(
         clamped === 0
@@ -376,6 +387,16 @@ export function MoneyPechuQuartoBook({
 
           <button
             type="button"
+            onClick={() => setMuted((m) => !m)}
+            className="p-2 rounded-lg border border-[#12304A]/20 bg-[#FFFEFA] text-[#12304A] hover:bg-white transition-colors cursor-pointer"
+            title={muted ? "ஒலி இயக்கு (Sound on)" : "ஒலி நிறுத்து (Mute)"}
+            aria-label={muted ? "Turn page sound on" : "Mute page sound"}
+          >
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setImmersiveMode(!immersiveMode)}
             className="p-2 rounded-lg border border-[#12304A]/20 bg-[#FFFEFA] text-[#12304A] hover:bg-white transition-colors cursor-pointer"
             title={immersiveMode ? "வெளியேறு (Exit)" : "முழுத்திரை (Immersive)"}
@@ -421,7 +442,7 @@ export function MoneyPechuQuartoBook({
           {/* Gold Silk Ribbon Bookmark */}
           <div
             aria-hidden="true"
-            className="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-12 bg-[#B78B36] rounded-t-xs shadow-md z-40 [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)] pointer-events-none"
+            className="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-12 bg-[#B78B36] rounded-t-xs shadow-md z-40 book-ribbon [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)] pointer-events-none"
           />
 
           {/* BASE RESTING UNDERLAY - LEFT SIDE */}
@@ -536,7 +557,7 @@ export function MoneyPechuQuartoBook({
                   }}
                   className={cn(
                     "absolute inset-0 w-full h-full rounded-r-2xl overflow-hidden border-y border-r border-[#12304A]/15 bg-[#FFFEFA] shadow-xs select-text",
-                    sheetIdx === 0 && "rounded-r-2xl bg-gradient-to-br from-[#12304A] via-[#163B5C] to-[#0A1E2F] text-white border-[#B78B36]/40"
+                    sheetIdx === 0 && "rounded-r-2xl book-leather text-white border-[#B78B36]/40"
                   )}
                 >
                   {sheetIdx === 0 ? (
@@ -583,7 +604,7 @@ export function MoneyPechuQuartoBook({
                   className={cn(
                     "absolute inset-0 w-full h-full rounded-l-2xl overflow-hidden border-y border-l border-[#12304A]/15 bg-[#FFFEFA] shadow-xs select-text",
                     sheetIdx === totalSheets - 1 &&
-                      "bg-gradient-to-bl from-[#12304A] via-[#163B5C] to-[#0A1E2F] text-white border-[#B78B36]/40"
+                      "book-leather text-white border-[#B78B36]/40"
                   )}
                 >
                   {sheetIdx === totalSheets - 1 ? (
@@ -683,12 +704,38 @@ export function MoneyPechuQuartoBook({
  * FRONT COVER BOARD COMPONENT
  * ========================================================================= */
 function CoverFront({ onOpen }: { onOpen: () => void }) {
+  const [glare, setGlare] = useState({ x: 50, y: 30 });
   return (
-    <div className="relative w-full h-full p-8 sm:p-10 flex flex-col justify-between text-center preserve-3d">
+    <div
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        setGlare({
+          x: ((e.clientX - r.left) / r.width) * 100,
+          y: ((e.clientY - r.top) / r.height) * 100,
+        });
+      }}
+      className="relative w-full h-full p-8 sm:p-10 flex flex-col justify-between text-center preserve-3d"
+    >
+      {/* Cursor-following foil glare */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none mix-blend-soft-light transition-[background] duration-150"
+        style={{
+          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,236,190,0.45), transparent 45%)`,
+        }}
+      />
+      {/* Brass corners */}
+      {["top-2 left-2", "top-2 right-2 rotate-90", "bottom-2 right-2 rotate-180", "bottom-2 left-2 -rotate-90"].map((pos) => (
+        <span key={pos} aria-hidden="true" className={`absolute ${pos} w-7 h-7 border-t-2 border-l-2 border-[#C9A04E] rounded-tl-md opacity-80 pointer-events-none`} />
+      ))}
+      {/* Wax seal */}
+      <div aria-hidden="true" className="absolute bottom-20 right-6 z-10 w-14 h-14 rounded-full book-wax-seal flex items-center justify-center rotate-[-12deg]">
+        <span className="font-display italic text-[11px] text-[#FBE3D0]/90 leading-none">A.S.</span>
+      </div>
       {/* Gold Ribbon bookmark */}
       <div
         aria-hidden="true"
-        className="absolute top-0 right-8 w-5 h-24 bg-[#B78B36] shadow-md z-10 [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]"
+        className="absolute top-0 right-8 w-5 h-24 bg-[#B78B36] shadow-md z-10 book-ribbon [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]"
       />
 
       {/* Gold Foil Border Frame */}
@@ -701,8 +748,13 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
           Quarto Financial Edition · 2026
         </span>
         <div className="my-2.5 flex justify-center">
-          <div className="w-12 h-12 rounded-full border border-[#B78B36]/60 bg-white/5 flex items-center justify-center">
-            <span className="font-serif text-xl font-black text-[#B78B36]">MP</span>
+          <div className="book-foil-plate px-4 py-2.5 rounded-md">
+            <img
+              src={MP_LOGO}
+              alt="Money Pechu"
+              className="h-9 sm:h-10 w-auto object-contain drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
+              draggable={false}
+            />
           </div>
         </div>
         <p className="text-[11px] font-tamil text-slate-300">மணி பேச்சு பிரத்யேக நிதி நாளிதழ்</p>
@@ -732,6 +784,9 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
           <span>வாசிக்கத் தொடங்குங்கள் (Open)</span>
           <ArrowRight className="w-3.5 h-3.5 text-emerald-200" />
         </button>
+        <p className="font-hand text-sm text-[#E9D3A1]/90 -rotate-2">
+          அன்புடன், ஆனந்த் சீனிவாசன்
+        </p>
         <p className="text-[10px] text-slate-400 font-sans">
           Edited by Anand Srinivasan & Editorial Desk
         </p>
