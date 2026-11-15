@@ -181,7 +181,7 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
           {/* Author Card: Anand Srinivasan & Editorial Desk */}
           <div className="mt-12 border border-border bg-card p-6 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <img
-              src="/site-assets/605db0d606138676.jpg"
+              src="/__l5e/assets-v1/9d128e17-034c-4ffa-a85a-11f6b7f2f709/anand-srinivasan.jpg"
               alt="Anand Srinivasan & Money Pechu Editorial"
               className="h-20 w-20 rounded-full object-cover border-2 border-primary shrink-0 shadow-sm"
             />
