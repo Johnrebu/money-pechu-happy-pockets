@@ -40,7 +40,7 @@ export function FloatingCoin({
     >
       {/* Outer Coin Edge Rim with milled ridges */}
       <div
-        className="absolute inset-0 rounded-full border border-amber-300/80 p-[2px]"
+        className="absolute inset-0 rounded-full border border-amber-300/80 p-0.5"
         style={{
           background:
             "linear-gradient(135deg, #FDE68A 0%, #D97706 25%, #FEF3C7 50%, #B45309 75%, #F59E0B 100%)",
@@ -55,11 +55,11 @@ export function FloatingCoin({
           }}
         >
           {/* Circular Relief Beads */}
-          <div className="absolute inset-[3px] rounded-full border border-dashed border-amber-200/50 pointer-events-none" />
+          <div className="absolute inset-0.75 rounded-full border border-dashed border-amber-200/50 pointer-events-none" />
 
           {/* Shimmer Sheen Layer */}
           <div
-            className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/30 to-transparent pointer-events-none opacity-70 animate-gold-sheen"
+            className="absolute inset-0 bg-linear-to-tr from-transparent via-white/30 to-transparent pointer-events-none opacity-70 animate-gold-sheen"
             style={{ backgroundSize: "200% 200%" }}
           />
 

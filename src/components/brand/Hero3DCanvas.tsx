@@ -393,20 +393,20 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
   return (
     <div
       ref={containerRef}
-      className={`relative w-full aspect-square max-w-[500px] mx-auto flex items-center justify-center select-none ${className ?? ""}`}
+      className={`relative w-full aspect-square max-w-125 mx-auto flex items-center justify-center select-none ${className ?? ""}`}
     >
       {/* Animated Subtle Gradient Mesh Background (Light Blue, Mint Green, Warm Gold) */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none rounded-full overflow-hidden opacity-75 blur-3xl"
       >
-        <div className="absolute top-10 left-10 w-64 h-64 rounded-full bg-gradient-to-tr from-[#E0F2FE] via-[#BAE6FD] to-transparent animate-pulse" />
+        <div className="absolute top-10 left-10 w-64 h-64 rounded-full bg-linear-to-tr from-[#E0F2FE] via-[#BAE6FD] to-transparent animate-pulse" />
         <div
-          className="absolute bottom-10 right-10 w-72 h-72 rounded-full bg-gradient-to-bl from-[#DCFCE7] via-[#BBF7D0] to-transparent animate-float-slow"
+          className="absolute bottom-10 right-10 w-72 h-72 rounded-full bg-linear-to-bl from-[#DCFCE7] via-[#BBF7D0] to-transparent animate-float-slow"
           style={{ animationDuration: "8s" }}
         />
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] opacity-60"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-linear-to-r from-[#FEF3C7] to-[#FDE68A] opacity-60"
         />
       </div>
 

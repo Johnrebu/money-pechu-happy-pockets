@@ -263,7 +263,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
       </div>
 
       {/* Main 3D Canvas / Interaction Area */}
-      <div className="grid lg:grid-cols-12 min-h-[460px]">
+      <div className="grid lg:grid-cols-12 min-h-115">
         {/* Interactive 3D Stage */}
         <div
           ref={containerRef}
@@ -271,7 +271,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative lg:col-span-7 flex flex-col items-center justify-center p-8 bg-gradient-to-b from-slate-50/50 via-white to-slate-100/50 select-none cursor-grab active:cursor-grabbing touch-none overflow-hidden"
+          className="relative lg:col-span-7 flex flex-col items-center justify-center p-8 bg-linear-to-b from-slate-50/50 via-white to-slate-100/50 select-none cursor-grab active:cursor-grabbing touch-none overflow-hidden"
           style={{ minHeight: "420px" }}
         >
           {/* Subtle Ambient Studio Light Background Grid */}
@@ -348,7 +348,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                       ★ MONEY PECHU ★
                     </p>
                     <div className="my-2 flex flex-col items-center justify-center">
-                      <div className="w-14 h-14 rounded-full border border-amber-900/40 bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 flex items-center justify-center shadow-inner">
+                      <div className="w-14 h-14 rounded-full border border-amber-900/40 bg-linear-to-br from-amber-200 via-amber-400 to-amber-600 flex items-center justify-center shadow-inner">
                         <span className="text-2xl font-black font-serif text-amber-950 drop-shadow-sm">
                           MP
                         </span>
@@ -438,7 +438,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 {/* 3D Book Spine (Left side) */}
                 <div
                   className={cn(
-                    "absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r text-white flex flex-col items-center justify-between py-4 shadow-md",
+                    "absolute top-0 bottom-0 left-0 w-8 bg-linear-to-r text-white flex flex-col items-center justify-between py-4 shadow-md",
                     selectedBook.coverColor
                   )}
                   style={{
@@ -458,7 +458,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 {/* Book Back Cover */}
                 <div
                   className={cn(
-                    "absolute inset-0 rounded-r-md bg-gradient-to-br text-white p-4 flex flex-col justify-between shadow-2xl backface-hidden",
+                    "absolute inset-0 rounded-r-md bg-linear-to-br text-white p-4 flex flex-col justify-between shadow-2xl backface-hidden",
                     selectedBook.coverColor
                   )}
                   style={{
@@ -509,7 +509,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 {/* Book Front Cover (Opens on peek) */}
                 <div
                   className={cn(
-                    "absolute inset-0 rounded-r-md bg-gradient-to-br text-white p-5 flex flex-col justify-between shadow-2xl preserve-3d transition-transform duration-700",
+                    "absolute inset-0 rounded-r-md bg-linear-to-br text-white p-5 flex flex-col justify-between shadow-2xl preserve-3d transition-transform duration-700",
                     selectedBook.coverColor
                   )}
                   style={{
@@ -520,7 +520,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                   }}
                 >
                   {/* Subtle Spine Crease Highlight */}
-                  <div className="absolute top-0 bottom-0 left-2 w-[1px] bg-white/20" />
+                  <div className="absolute top-0 bottom-0 left-2 w-px bg-white/20" />
 
                   <div>
                     <div className="flex items-center justify-between">
@@ -621,7 +621,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               </div>
 
               {/* Gold Investment Highlights */}
-              <div className="rounded-xl bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent p-4 border border-amber-200/80">
+              <div className="rounded-xl bg-linear-to-br from-amber-500/10 via-amber-500/5 to-transparent p-4 border border-amber-200/80">
                 <div className="flex items-start gap-3">
                   <div className="p-2 rounded-lg bg-amber-500/20 text-amber-800 shrink-0">
                     <Coins className="h-4 w-4" />

@@ -49,7 +49,7 @@ export function HeroBullBear3D() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[540px] mx-auto select-none"
+      className="relative w-full max-w-135 mx-auto select-none"
     >
       {/* Background Soft Aura Glow (NO BLACK! Pure Green & Red Light Diffusion) */}
       <div
@@ -113,7 +113,7 @@ export function HeroBullBear3D() {
         </div>
 
         {/* 3D SCENE: Low-Poly Geometric Emerald Bull & Ruby Bear */}
-        <div className="relative h-64 sm:h-72 w-full flex items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#F9F9F9] via-white to-[#F9F9F9] border border-gray-100">
+        <div className="relative h-64 sm:h-72 w-full flex items-center justify-center overflow-hidden rounded-2xl bg-linear-to-b from-[#F9F9F9] via-white to-[#F9F9F9] border border-gray-100">
           {/* Subtle Background Candlestick Chart */}
           <svg
             className="absolute inset-0 w-full h-full opacity-35 pointer-events-none"
@@ -234,7 +234,7 @@ export function HeroBullBear3D() {
             {/* VS Divider in Sovereign Gold */}
             <div className="flex flex-col items-center justify-center shrink-0">
               <span className="text-xs font-black font-display text-gray-400">VS</span>
-              <div className="w-px h-12 bg-gradient-to-b from-transparent via-gray-300 to-transparent my-1" />
+              <div className="w-px h-12 bg-linear-to-b from-transparent via-gray-300 to-transparent my-1" />
               <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
             </div>
 

@@ -152,7 +152,7 @@ export function MarketInsightsSection() {
           </div>
 
           {/* Asset Allocation Rule Card */}
-          <div className="rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-amber-50/60 via-white to-amber-50/20 p-6 shadow-xs">
+          <div className="rounded-2xl border border-[#D4AF37]/40 bg-linear-to-br from-amber-50/60 via-white to-amber-50/20 p-6 shadow-xs">
             <div className="flex items-center gap-2 text-amber-800 font-bold text-xs mb-2">
               <Sparkles className="w-4 h-4 text-[#D4AF37]" />
               <span>ஆனந்த் சீனிவாசன் போர்ட்ஃபோலியோ விதி</span>

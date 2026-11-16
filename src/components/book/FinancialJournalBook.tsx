@@ -294,7 +294,7 @@ export function FinancialJournalBook({
            * ===================================================================== */
           <div className="w-full max-w-xl my-auto py-8 text-center animate-in fade-in zoom-in-95 duration-500">
             {/* 3D Closed Hardbound Journal Card */}
-            <div className="relative mx-auto w-full max-w-[420px] aspect-[1/1.38] rounded-r-2xl rounded-l-xs bg-gradient-to-br from-[#12304A] via-[#163B5C] to-[#0A1E2F] text-white p-8 sm:p-10 shadow-2xl flex flex-col justify-between border-y border-r border-[#B78B36]/40 preserve-3d">
+            <div className="relative mx-auto w-full max-w-105 aspect-[1/1.38] rounded-r-2xl rounded-l-xs bg-linear-to-br from-[#12304A] via-[#163B5C] to-[#0A1E2F] text-white p-8 sm:p-10 shadow-2xl flex flex-col justify-between border-y border-r border-[#B78B36]/40 preserve-3d">
               {/* Gold Bookmark Ribbon hanging down */}
               <div
                 aria-hidden="true"
@@ -304,7 +304,7 @@ export function FinancialJournalBook({
               {/* Book Spine Edge with layered realistic stitch indentation */}
               <div
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-black/40 via-black/10 to-transparent border-r border-white/10"
+                className="absolute top-0 bottom-0 left-0 w-8 bg-linear-to-r from-black/40 via-black/10 to-transparent border-r border-white/10"
               />
 
               {/* Gold Foil Border Frame */}
@@ -326,7 +326,7 @@ export function FinancialJournalBook({
 
               {/* Cover Main Title */}
               <div className="relative z-10 text-center space-y-3">
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold font-tamil leading-tight text-white drop-shadow-sm">
+                <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil leading-tight text-white drop-shadow-sm">
                   பணம் பற்றிய தெளிவு.
                   <span className="block text-[#10B981] text-2xl sm:text-3xl mt-1">
                     பக்கம் பக்கமாக.
@@ -405,7 +405,7 @@ export function FinancialJournalBook({
               />
 
               {/* ================= SPREAD CONTENT PAGES ================= */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[580px] divide-y lg:divide-y-0 lg:divide-x divide-[#12304A]/10 relative z-10 select-text">
+              <div className="grid grid-cols-1 lg:grid-cols-2 min-h-145 divide-y lg:divide-y-0 lg:divide-x divide-[#12304A]/10 relative z-10 select-text">
                 {/* ---------------- LEFT PAGE ---------------- */}
                 <div className="p-6 sm:p-10 lg:p-12 flex flex-col justify-between book-paper relative overflow-hidden">
                   {currentSpread === 1 && <Spread1Left onOpenArticle={onOpenArticle} />}
@@ -506,7 +506,7 @@ export function FinancialJournalBook({
                   className="absolute bottom-0 right-0 w-12 h-12 z-30 cursor-pointer group"
                   title="அடுத்த பக்கம் திருப்ப கிளிக் செய்யவும் (Turn to Next Page)"
                 >
-                  <div className="absolute bottom-0 right-0 w-8 h-8 bg-gradient-to-tl from-[#E5E2D8] via-[#FFFEFA] to-transparent rounded-tl-lg shadow-sm border-t border-l border-[#12304A]/10 transition-transform group-hover:scale-125" />
+                  <div className="absolute bottom-0 right-0 w-8 h-8 bg-linear-to-tl from-[#E5E2D8] via-[#FFFEFA] to-transparent rounded-tl-lg shadow-sm border-t border-l border-[#12304A]/10 transition-transform group-hover:scale-125" />
                 </div>
               )}
 
@@ -517,7 +517,7 @@ export function FinancialJournalBook({
                   className="absolute bottom-0 left-0 w-12 h-12 z-30 cursor-pointer group"
                   title="முந்தைய பக்கம் திருப்ப கிளிக் செய்யவும் (Turn to Previous Page)"
                 >
-                  <div className="absolute bottom-0 left-0 w-8 h-8 bg-gradient-to-tr from-[#E5E2D8] via-[#FFFEFA] to-transparent rounded-tr-lg shadow-sm border-t border-r border-[#12304A]/10 transition-transform group-hover:scale-125" />
+                  <div className="absolute bottom-0 left-0 w-8 h-8 bg-linear-to-tr from-[#E5E2D8] via-[#FFFEFA] to-transparent rounded-tr-lg shadow-sm border-t border-r border-[#12304A]/10 transition-transform group-hover:scale-125" />
                 </div>
               )}
             </div>
@@ -590,7 +590,7 @@ function Spread1Left({ onOpenArticle }: { onOpenArticle?: ((id: string) => void)
         <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-[#13865C] border border-emerald-200">
           தலைப்புச் செய்தி · Lead Story
         </span>
-        <h2 className="font-display text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
+        <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
           பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு
         </h2>
         <p className="text-[11px] text-[#12304A]/60 font-sans">
@@ -674,7 +674,7 @@ function Spread1Right({ onOpenArticle }: { onOpenArticle?: ((id: string) => void
       </div>
 
       {/* Compact Market Snapshot Box */}
-      <div className="mt-4 p-3.5 rounded-xl border border-[#B78B36]/30 bg-gradient-to-br from-amber-50/40 via-white to-transparent">
+      <div className="mt-4 p-3.5 rounded-xl border border-[#B78B36]/30 bg-linear-to-br from-amber-50/40 via-white to-transparent">
         <div className="flex items-center justify-between text-[11px] font-bold mb-2">
           <span className="text-[#12304A] font-tamil">சந்தை நிலவரம் (Market Snapshot)</span>
           <span className="text-[10px] text-gray-400 font-mono">*முந்தைய வர்த்தக முடிவு</span>
@@ -719,7 +719,7 @@ function Spread2Left() {
         <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-[#13865C] border border-emerald-200">
           Core Financial Foundation
         </span>
-        <h2 className="font-display text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
+        <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
           அவசரகால நிதி (Emergency Fund) — குடும்பத்திற்கான முதல் கவசம்
         </h2>
       </div>
@@ -898,7 +898,7 @@ function Spread3Left({
       </div>
 
       <div>
-        <h2 className="font-display text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
+        <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
           மியூச்சுவல் ஃபண்ட் SIP கூட்டு வட்டி கால்குலேட்டர்
         </h2>
         <p className="text-[11px] text-gray-500 font-tamil mt-1">
@@ -1006,11 +1006,11 @@ function Spread3Right({
       </div>
 
       {/* Big Maturity Result */}
-      <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-50/60 via-white to-transparent border border-emerald-200">
+      <div className="p-4 rounded-xl bg-linear-to-br from-emerald-50/60 via-white to-transparent border border-emerald-200">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C] font-tamil block">
           மதிப்பிடப்பட்ட முதிர்வுத் தொகை
         </span>
-        <h3 className="font-display text-2xl sm:text-3xl font-black text-[#12304A] mt-1 font-sans">
+        <h3 className="text-2xl sm:text-3xl font-black text-[#12304A] mt-1 font-mono">
           {formatINR(sipFutureValue)}
         </h3>
 
@@ -1088,7 +1088,7 @@ function Spread4Left() {
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#13865C] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
             தலைமை ஆசிரியர்
           </span>
-          <h3 className="font-display text-lg font-bold font-tamil text-[#12304A] mt-1">
+          <h3 className="text-lg font-bold font-tamil text-[#12304A] mt-1">
             ஆனந்த் சீனிவாசன்
           </h3>
           <p className="text-[11px] text-gray-500 font-sans">
@@ -1120,7 +1120,7 @@ function Spread4Right() {
         <span className="text-[10px] text-[#12304A]/50">Asset Allocation</span>
       </div>
 
-      <h3 className="font-display text-base sm:text-lg font-bold font-tamil text-[#12304A] leading-snug">
+      <h3 className="text-base sm:text-lg font-bold font-tamil text-[#12304A] leading-snug">
         "2026-ல் சொத்து ஒதுக்கீடு: 100 கழித்தல் வயது விதியை எவ்வாறு பயன்படுத்துவது?"
       </h3>
 
@@ -1158,7 +1158,7 @@ function Spread5Left() {
         <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
           Featured Video
         </span>
-        <h3 className="font-display text-base sm:text-lg font-bold font-tamil text-[#12304A] leading-snug">
+        <h3 className="text-base sm:text-lg font-bold font-tamil text-[#12304A] leading-snug">
           2026-ல் தங்கம் வாங்கலாமா? விலை குறையுமா அல்லது கூடுமா?
         </h3>
       </div>
@@ -1285,7 +1285,7 @@ function Spread6Left() {
       </div>
 
       <div>
-        <h3 className="font-display text-lg font-bold font-tamil text-[#12304A]">
+        <h3 className="text-lg font-bold font-tamil text-[#12304A]">
           ஆனந்த் சீனிவாசன் அதிகாரப்பூர்வ நூல்கள்
         </h3>
         <p className="text-xs text-gray-600 font-tamil mt-1">
@@ -1331,7 +1331,7 @@ function Spread6Right() {
         <span className="text-[10px] text-[#13865C] font-bold">Stay Connected</span>
       </div>
 
-      <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-50/50 via-white to-transparent border border-emerald-200 space-y-2">
+      <div className="p-4 rounded-xl bg-linear-to-br from-emerald-50/50 via-white to-transparent border border-emerald-200 space-y-2">
         <h4 className="font-bold text-xs text-[#12304A] font-tamil">
           வாராந்திர நிதி மடல்கள் (Weekly Dispatch):
         </h4>

@@ -143,7 +143,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
         {/* Scroll Progress Bar Directly Under Navbar */}
         <div className="h-[2.5px] w-full bg-transparent overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#0F9D58] via-[#34D399] to-[#D4AF37] transition-[width] duration-150 ease-out"
+            className="h-full bg-linear-to-r from-[#0F9D58] via-[#34D399] to-[#D4AF37] transition-[width] duration-150 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>

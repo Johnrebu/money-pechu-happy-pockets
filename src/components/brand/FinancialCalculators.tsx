@@ -313,13 +313,13 @@ export function FinancialCalculators() {
                 <div className="mt-4 space-y-4">
                   <div className="border-b border-border pb-3">
                     <span className="text-xs text-muted-foreground block font-tamil">நீங்கள் செலுத்தும் மொத்தத் தொகை</span>
-                    <span className="font-display text-2xl font-bold font-mono text-foreground">
+                    <span className="text-2xl font-bold font-mono text-foreground">
                       {formatRupee(totalInvestedSip)}
                     </span>
                   </div>
                   <div className="border-b border-border pb-3">
                     <span className="text-xs text-muted-foreground block font-tamil">கூட்டு வட்டி லாபம் (Estimated Returns)</span>
-                    <span className="font-display text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
+                    <span className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
                       +{formatRupee(wealthGainSip)}
                     </span>
                   </div>
@@ -327,7 +327,7 @@ export function FinancialCalculators() {
                     <span className="text-xs font-bold text-primary block font-tamil">
                       {sipYears} ஆண்டுகள் முடிவில் மொத்த மதிப்பு (Total Corpus):
                     </span>
-                    <span className="font-display text-3xl font-extrabold text-primary font-mono block mt-1">
+                    <span className="text-3xl font-extrabold text-primary font-mono block mt-1">
                       {formatRupee(futureValueSip)}
                     </span>
                   </div>
@@ -338,13 +338,13 @@ export function FinancialCalculators() {
                 <div className="mt-4 space-y-4">
                   <div className="border-b border-border pb-3">
                     <span className="text-xs text-muted-foreground block font-tamil">சேமிக்கப்படும் தோராய தங்கம்</span>
-                    <span className="font-display text-2xl font-bold font-mono text-amber-600">
+                    <span className="text-2xl font-bold font-mono text-amber-600">
                       ~{Math.round(estimatedGramsAccumulated)} கிராம் ({((estimatedGramsAccumulated / 8).toFixed(1))} சவரன்)
                     </span>
                   </div>
                   <div className="border-b border-border pb-3">
                     <span className="text-xs text-muted-foreground block font-tamil">மொத்த முதலீடு (Total Gold Invested)</span>
-                    <span className="font-display text-xl font-bold font-mono text-foreground">
+                    <span className="text-xl font-bold font-mono text-foreground">
                       {formatRupee(totalGoldInvested)}
                     </span>
                   </div>
@@ -352,7 +352,7 @@ export function FinancialCalculators() {
                     <span className="text-xs font-bold text-amber-700 dark:text-amber-400 block font-tamil">
                       {goldYears} ஆண்டுகள் கழித்து மதிப்பிடப்பட்ட தங்க மதிப்பு:
                     </span>
-                    <span className="font-display text-3xl font-extrabold text-amber-600 font-mono block mt-1">
+                    <span className="text-3xl font-extrabold text-amber-600 font-mono block mt-1">
                       {formatRupee(futureGoldPortfolioValue)}
                     </span>
                   </div>
@@ -365,15 +365,15 @@ export function FinancialCalculators() {
                     <span className="text-xs text-muted-foreground block font-tamil">
                       ஓய்வு பெறும் வயதில் தேவைப்படும் மாதாந்திர செலவு (Monthly Expense at {retirementAge}):
                     </span>
-                    <span className="font-display text-xl font-bold font-mono text-rose-600">
+                    <span className="text-xl font-bold font-mono text-rose-600">
                       {formatRupee(futureMonthlyExpenseAtRetirement)}/மாதம்
                     </span>
                   </div>
-                  <div className="bg-gradient-to-br from-emerald-600 via-[#39B54A] to-[#047857] text-white p-5 rounded-2xl shadow-md border border-emerald-500">
+                  <div className="bg-linear-to-br from-emerald-600 via-[#39B54A] to-[#047857] text-white p-5 rounded-2xl shadow-md border border-emerald-500">
                     <span className="text-xs font-bold text-emerald-100 block font-tamil">
                       தேவைப்படும் குறைந்தபட்ச ஓய்வூதிய நிதி (Target Corpus):
                     </span>
-                    <span className="font-display text-3xl font-extrabold text-white font-mono block mt-1">
+                    <span className="text-3xl font-extrabold text-white font-mono block mt-1">
                       {formatRupee(targetCorpus)}
                     </span>
                     <p className="text-[10px] text-emerald-100 mt-1 font-tamil">

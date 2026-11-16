@@ -13,7 +13,7 @@ export function NewsletterLightSection() {
   };
 
   return (
-    <section className="bg-gradient-to-b from-[#FAFAF7] via-emerald-50/30 to-[#FAFAF7] border-y border-[#E5E5DF] py-16 sm:py-20">
+    <section className="bg-linear-to-b from-[#FAFAF7] via-emerald-50/30 to-[#FAFAF7] border-y border-[#E5E5DF] py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 mb-4">
           <Mail className="w-3.5 h-3.5 text-emerald-700" />

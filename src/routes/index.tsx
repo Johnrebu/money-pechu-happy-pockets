@@ -317,7 +317,7 @@ export function IndexPage() {
                     <span className="text-gray-500 font-sans">{leadStory.date}</span>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold font-tamil text-[#1E293B] leading-snug group-hover:text-[#39B54A] transition-colors">
+                  <h3 className="text-2xl sm:text-3xl font-bold font-tamil text-[#1E293B] leading-snug group-hover:text-[#39B54A] transition-colors">
                     {leadStory.title}
                   </h3>
 

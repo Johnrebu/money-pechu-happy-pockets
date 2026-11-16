@@ -421,7 +421,7 @@ export function MoneyPechuQuartoBook({
         {/* 3D BOOK STAGE WITH PERSPECTIVE */}
         <div
           ref={bookStageRef}
-          className="relative w-full max-w-4xl aspect-[1.38/1] min-h-[520px] sm:min-h-[580px] select-none [perspective:2400px]"
+          className="relative w-full max-w-4xl aspect-[1.38/1] min-h-130 sm:min-h-145 select-none perspective-[2400px]"
           style={{
             transform: `translateX(${cameraTranslateX}px)`,
             transition: isDragging ? "none" : "transform 680ms cubic-bezier(0.22, 1, 0.36, 1)",
@@ -545,7 +545,7 @@ export function MoneyPechuQuartoBook({
                 {/* Mid-Turn Specular Sheen (Overhead Studio Lighting) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-30 transition-opacity bg-gradient-to-tr from-transparent via-white/25 to-transparent rounded-r-xl"
+                  className="pointer-events-none absolute inset-0 z-30 transition-opacity bg-linear-to-tr from-transparent via-white/25 to-transparent rounded-r-xl"
                   style={{ opacity: sheenOpacity }}
                 />
 
@@ -729,7 +729,7 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
         <span key={pos} aria-hidden="true" className={`absolute ${pos} w-7 h-7 border-t-2 border-l-2 border-[#C9A04E] rounded-tl-md opacity-80 pointer-events-none`} />
       ))}
       {/* Wax seal */}
-      <div aria-hidden="true" className="absolute top-[44%] right-5 z-10 w-12 h-12 rounded-full book-wax-seal flex items-center justify-center rotate-[-12deg]">
+      <div aria-hidden="true" className="absolute top-[44%] right-5 z-10 w-12 h-12 rounded-full book-wax-seal flex items-center justify-center -rotate-12">
         <span className="font-display italic text-[11px] text-[#FBE3D0]/90 leading-none">A.S.</span>
       </div>
       {/* Gold Ribbon bookmark */}
@@ -762,7 +762,7 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
 
       {/* Cover Title */}
       <div className="relative z-10 space-y-2">
-        <h2 className="font-display text-2xl sm:text-3xl font-extrabold font-tamil leading-tight text-white drop-shadow-sm">
+        <h2 className="text-2xl sm:text-3xl font-extrabold font-tamil leading-tight text-white drop-shadow-sm">
           பணம் பற்றிய தெளிவு.
           <span className="block text-[#10B981] text-xl sm:text-2xl mt-1">பக்கம் பக்கமாக.</span>
         </h2>
@@ -807,7 +807,7 @@ function CoverBack({ onRestart }: { onRestart: () => void }) {
         <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#B78B36] font-sans">
           Statutory Disclosure
         </span>
-        <h3 className="font-display text-lg font-bold font-tamil text-white mt-2">
+        <h3 className="text-lg font-bold font-tamil text-white mt-2">
           நம்பிக்கை · வளர்ச்சி · செல்வம்
         </h3>
       </div>
@@ -855,7 +855,7 @@ function Spread1Left({ onOpenArticle }: { onOpenArticle?: ((id: string) => void)
         <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-[#13865C] border border-emerald-200">
           தலைப்புச் செய்தி · Lead Story
         </span>
-        <h2 className="font-display text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
+        <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
           பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு
         </h2>
         <p className="text-[11px] text-[#12304A]/60 font-sans">
@@ -902,21 +902,21 @@ function Spread1Right({ onOpenArticle }: { onOpenArticle?: ((id: string) => void
       </div>
 
       <div className="space-y-2.5">
-        <div className="p-2.5 rounded-lg bg-black/[0.02] border border-[#12304A]/8">
+        <div className="p-2.5 rounded-lg bg-black/2 border border-[#12304A]/8">
           <span className="text-[10px] font-bold text-[#13865C] font-sans">01 · GLOBAL MARKETS</span>
           <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
             கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு
           </h4>
         </div>
 
-        <div className="p-2.5 rounded-lg bg-black/[0.02] border border-[#12304A]/8">
+        <div className="p-2.5 rounded-lg bg-black/2 border border-[#12304A]/8">
           <span className="text-[10px] font-bold text-[#B78B36] font-sans">02 · CORPORATE</span>
           <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
             டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் முக்கிய சந்திப்பு
           </h4>
         </div>
 
-        <div className="p-2.5 rounded-lg bg-black/[0.02] border border-[#12304A]/8">
+        <div className="p-2.5 rounded-lg bg-black/2 border border-[#12304A]/8">
           <span className="text-[10px] font-bold text-blue-700 font-sans">03 · RBI POLICY</span>
           <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
             ஆர்பிஐ ரெப்போ வட்டி விகிதம்: வீட்டுக் கடன் வாங்கியவர்களுக்கு எப்போது நிம்மதி?
@@ -924,7 +924,7 @@ function Spread1Right({ onOpenArticle }: { onOpenArticle?: ((id: string) => void
         </div>
       </div>
 
-      <div className="p-3 rounded-xl border border-[#B78B36]/30 bg-gradient-to-br from-amber-50/40 via-white to-transparent">
+      <div className="p-3 rounded-xl border border-[#B78B36]/30 bg-linear-to-br from-amber-50/40 via-white to-transparent">
         <div className="flex items-center justify-between text-[11px] font-bold mb-1.5">
           <span className="text-[#12304A] font-tamil">சந்தை நிலவரம் (Market Snapshot)</span>
           <span className="text-[10px] text-gray-400 font-mono">*Delayed</span>
@@ -961,7 +961,7 @@ function Spread2Left() {
         <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-[#13865C] border border-emerald-200">
           Core Financial Foundation
         </span>
-        <h2 className="font-display text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
+        <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
           அவசரகால நிதி — குடும்பத்தின் முதல் கவசம்
         </h2>
       </div>
@@ -1136,7 +1136,7 @@ function Spread3Left({
       </div>
 
       <div>
-        <h2 className="font-display text-xl font-bold font-tamil text-[#12304A] leading-snug">
+        <h2 className="text-xl font-bold font-tamil text-[#12304A] leading-snug">
           SIP கூட்டு வட்டி கால்குலேட்டர்
         </h2>
         <p className="text-[10px] text-gray-500 font-tamil mt-0.5">
@@ -1243,11 +1243,11 @@ function Spread3Right({
       </div>
 
       {/* Result Box */}
-      <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-50/60 via-white to-transparent border border-emerald-200">
+      <div className="p-4 rounded-xl bg-linear-to-br from-emerald-50/60 via-white to-transparent border border-emerald-200">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C] font-tamil block">
           மதிப்பிடப்பட்ட முதிர்வுத் தொகை
         </span>
-        <h3 className="font-display text-2xl font-black text-[#12304A] mt-1 font-sans">
+        <h3 className="text-2xl font-black text-[#12304A] mt-1 font-mono">
           {formatINR(sipFutureValue)}
         </h3>
 
@@ -1312,7 +1312,7 @@ function Spread4Left() {
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#13865C] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
             தலைமை ஆசிரியர்
           </span>
-          <h3 className="font-display text-base font-bold font-tamil text-[#12304A] mt-0.5">
+          <h3 className="text-base font-bold font-tamil text-[#12304A] mt-0.5">
             ஆனந்த் சீனிவாசன்
           </h3>
           <p className="text-[10px] text-gray-500 font-sans">Economist · 30+ Yrs Market Veteran</p>
@@ -1337,7 +1337,7 @@ function Spread4Right() {
         <span className="text-[10px] text-[#12304A]/50 font-mono">Asset Allocation</span>
       </div>
 
-      <h3 className="font-display text-base font-bold font-tamil text-[#12304A] leading-snug">
+      <h3 className="text-base font-bold font-tamil text-[#12304A] leading-snug">
         "100 கழித்தல் வயது விதியை எவ்வாறு சரியாகப் பயன்படுத்துவது?"
       </h3>
 
@@ -1367,7 +1367,7 @@ function Spread5Left() {
         <span className="text-[10px] text-rose-600 font-bold">YouTube Masterclass</span>
       </div>
 
-      <h3 className="font-display text-sm sm:text-base font-bold font-tamil text-[#12304A] leading-snug">
+      <h3 className="text-sm sm:text-base font-bold font-tamil text-[#12304A] leading-snug">
         2026-ல் தங்கம் வாங்கலாமா? விலை குறையுமா அல்லது கூடுமா?
       </h3>
 
@@ -1467,7 +1467,7 @@ function Spread6Left() {
       </div>
 
       <div>
-        <h3 className="font-display text-base font-bold font-tamil text-[#12304A]">
+        <h3 className="text-base font-bold font-tamil text-[#12304A]">
           ஆனந்த் சீனிவாசன் அதிகாரப்பூர்வ நூல்கள்
         </h3>
         <p className="text-xs text-gray-600 font-tamil mt-0.5">
@@ -1513,7 +1513,7 @@ function Spread6Right() {
         <span className="text-[10px] text-[#13865C] font-bold">Stay Connected</span>
       </div>
 
-      <div className="p-3.5 rounded-xl bg-gradient-to-br from-emerald-50/50 via-white to-transparent border border-emerald-200 space-y-1.5">
+      <div className="p-3.5 rounded-xl bg-linear-to-br from-emerald-50/50 via-white to-transparent border border-emerald-200 space-y-1.5">
         <h4 className="font-bold text-xs text-[#12304A] font-tamil">
           வாராந்திர நிதி மடல்கள் (Weekly Dispatch):
         </h4>

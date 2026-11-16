@@ -85,7 +85,7 @@ export function InteractiveWealthHeroCard() {
         transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
         transition: "transform 0.18s ease-out",
       }}
-      className="relative w-full max-w-[480px] mx-auto rounded-3xl bg-white border border-[#E5E5DF] p-5 sm:p-6 shadow-xl hover:shadow-2xl transition-shadow select-none"
+      className="relative w-full max-w-120 mx-auto rounded-3xl bg-white border border-[#E5E5DF] p-5 sm:p-6 shadow-xl hover:shadow-2xl transition-shadow select-none"
     >
       {/* Glare Dynamic Reflection */}
       <div
@@ -195,7 +195,7 @@ export function InteractiveWealthHeroCard() {
           </div>
 
           {/* Animated Growth Chart SVG */}
-          <div className="relative h-28 w-full bg-gradient-to-b from-emerald-50/50 to-transparent rounded-2xl p-2 overflow-hidden border border-emerald-100/70">
+          <div className="relative h-28 w-full bg-linear-to-b from-emerald-50/50 to-transparent rounded-2xl p-2 overflow-hidden border border-emerald-100/70">
             {/* Background Grid Lines */}
             <div className="absolute inset-0 grid grid-rows-3 opacity-20 pointer-events-none">
               <div className="border-b border-emerald-300" />
@@ -319,7 +319,7 @@ export function InteractiveWealthHeroCard() {
           </div>
 
           {/* Dynamic Candlestick & Trend Wave SVG */}
-          <div className="relative h-28 w-full bg-gradient-to-b from-blue-50/50 to-transparent rounded-2xl p-2 overflow-hidden border border-blue-100">
+          <div className="relative h-28 w-full bg-linear-to-b from-blue-50/50 to-transparent rounded-2xl p-2 overflow-hidden border border-blue-100">
             <svg
               className="w-full h-full overflow-visible"
               viewBox="0 0 300 80"
@@ -399,7 +399,7 @@ export function InteractiveWealthHeroCard() {
           </div>
 
           {/* 3D Realistic Gold Coin Visual Card */}
-          <div className="relative h-28 w-full bg-gradient-to-r from-amber-500/10 via-amber-400/20 to-yellow-500/10 rounded-2xl p-3 flex items-center justify-between border border-amber-200/80 overflow-hidden">
+          <div className="relative h-28 w-full bg-linear-to-r from-amber-500/10 via-amber-400/20 to-yellow-500/10 rounded-2xl p-3 flex items-center justify-between border border-amber-200/80 overflow-hidden">
             <div className="relative z-10 space-y-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded font-sans">
                 Gold Sovereign
@@ -414,8 +414,8 @@ export function InteractiveWealthHeroCard() {
 
             {/* Rotating 3D Golden Sovereign Coin */}
             <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-600 shadow-lg border-2 border-yellow-200 flex items-center justify-center animate-spin-slow">
-                <div className="w-12 h-12 rounded-full border border-yellow-100/60 flex items-center justify-center bg-gradient-to-tr from-amber-500 to-yellow-300">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-yellow-300 via-amber-400 to-amber-600 shadow-lg border-2 border-yellow-200 flex items-center justify-center animate-spin-slow">
+                <div className="w-12 h-12 rounded-full border border-yellow-100/60 flex items-center justify-center bg-linear-to-tr from-amber-500 to-yellow-300">
                   <span className="text-amber-950 font-black text-xl font-serif">₹</span>
                 </div>
               </div>

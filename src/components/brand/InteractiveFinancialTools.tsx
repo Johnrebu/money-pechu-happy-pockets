@@ -213,7 +213,7 @@ export function InteractiveFinancialTools() {
             </div>
 
             {/* Live Chart & Results Summary */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 p-6 sm:p-8 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-linear-to-br from-slate-50 via-white to-emerald-50/40 p-6 sm:p-8 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                   மதிப்பிடப்பட்ட முதிர்வுத் தொகை (Total Maturity Value)
@@ -323,7 +323,7 @@ export function InteractiveFinancialTools() {
             </div>
 
             {/* EMI Result Summary */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-slate-50 via-white to-rose-50/40 p-6 sm:p-8 rounded-2xl border border-rose-100 shadow-sm flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-linear-to-br from-slate-50 via-white to-rose-50/40 p-6 sm:p-8 rounded-2xl border border-rose-100 shadow-sm flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-rose-700">
                   மாதாந்திர EMI தவணை (Monthly Payment)
@@ -433,7 +433,7 @@ export function InteractiveFinancialTools() {
             </div>
 
             {/* Results */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-slate-50 via-white to-amber-50/40 p-6 sm:p-8 rounded-2xl border border-amber-200 shadow-sm flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-linear-to-br from-slate-50 via-white to-amber-50/40 p-6 sm:p-8 rounded-2xl border border-amber-200 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
                   <span>{ciMultiplier}x Wealth Multiplier</span>
@@ -543,7 +543,7 @@ export function InteractiveFinancialTools() {
             </div>
 
             {/* Results */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 p-6 sm:p-8 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-linear-to-br from-slate-50 via-white to-emerald-50/40 p-6 sm:p-8 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 block">
                   தேவையான மாதாந்திர சேமிப்பு (Required Monthly Savings)

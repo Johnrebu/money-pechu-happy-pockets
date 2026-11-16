@@ -132,7 +132,7 @@ export function FeaturedGuidesHorizontal() {
           {guides.map((guide) => (
             <div
               key={guide.id}
-              className="min-w-[300px] sm:min-w-[340px] max-w-[340px] shrink-0 snap-start"
+              className="min-w-75 sm:min-w-85 max-w-85 shrink-0 snap-start"
             >
               <TiltCard3D
                 maxTilt={6}
