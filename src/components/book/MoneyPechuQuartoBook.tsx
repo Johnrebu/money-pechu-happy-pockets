@@ -448,7 +448,7 @@ export function MoneyPechuQuartoBook({
           {/* BASE RESTING UNDERLAY - LEFT SIDE */}
           <div
             className={cn(
-              "absolute top-0 bottom-0 left-0 w-1/2 rounded-l-2xl bg-[#FFFEFA] border-y border-l border-[#12304A]/10 shadow-xl overflow-hidden book-stack-left",
+              "absolute top-0 bottom-0 left-0 w-1/2 rounded-l-2xl bg-[#F7EEDC] border-y border-l border-[#12304A]/6 shadow-md overflow-hidden book-stack-left",
               currentSheet === 0 && "opacity-0 pointer-events-none"
             )}
           />
@@ -456,7 +456,7 @@ export function MoneyPechuQuartoBook({
           {/* BASE RESTING UNDERLAY - RIGHT SIDE */}
           <div
             className={cn(
-              "absolute top-0 bottom-0 left-1/2 w-1/2 rounded-r-2xl bg-[#FFFEFA] border-y border-r border-[#12304A]/10 shadow-xl overflow-hidden book-stack-right",
+              "absolute top-0 bottom-0 left-1/2 w-1/2 rounded-r-2xl bg-[#F7EEDC] border-y border-r border-[#12304A]/6 shadow-md overflow-hidden book-stack-right",
               currentSheet >= totalSheets && "opacity-0 pointer-events-none"
             )}
           />
@@ -556,7 +556,7 @@ export function MoneyPechuQuartoBook({
                     WebkitBackfaceVisibility: "hidden",
                   }}
                   className={cn(
-                    "absolute inset-0 w-full h-full rounded-r-2xl overflow-hidden border-y border-r border-[#12304A]/15 bg-[#FFFEFA] shadow-xs select-text",
+                    "absolute inset-0 w-full h-full rounded-r-2xl overflow-hidden border-y border-r border-[#12304A]/6 bg-[#F7EEDC] shadow-none select-text",
                     sheetIdx === 0 && "rounded-r-2xl book-leather text-white border-[#B78B36]/40"
                   )}
                 >
@@ -602,7 +602,7 @@ export function MoneyPechuQuartoBook({
                     transform: "rotateY(180deg)",
                   }}
                   className={cn(
-                    "absolute inset-0 w-full h-full rounded-l-2xl overflow-hidden border-y border-l border-[#12304A]/15 bg-[#FFFEFA] shadow-xs select-text",
+                    "absolute inset-0 w-full h-full rounded-l-2xl overflow-hidden border-y border-l border-[#12304A]/6 bg-[#F7EEDC] shadow-none select-text",
                     sheetIdx === totalSheets - 1 &&
                       "book-leather text-white border-[#B78B36]/40"
                   )}
@@ -1489,14 +1489,23 @@ function Spread6Left() {
         </div>
       </div>
 
-      <div className="pt-1">
+      <div className="pt-1 flex flex-wrap gap-2">
         <Link
           to="/books"
           data-no-flip="true"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#12304A] text-white text-xs font-bold font-tamil hover:bg-[#13865C] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#12304A] text-white text-xs font-bold font-tamil hover:bg-[#13865C] transition-colors"
         >
-          <span>அனைத்து புத்தகங்களையும் பார்க்க</span>
+          <span>அனைத்து நூல்கள்</span>
           <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+        <Link
+          to="/books"
+          hash="book-quiz"
+          data-no-flip="true"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 text-[#13865C] border border-emerald-300 text-xs font-bold font-tamil hover:bg-emerald-200 transition-colors"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>AI வினாடி வினா</span>
         </Link>
       </div>
     </div>

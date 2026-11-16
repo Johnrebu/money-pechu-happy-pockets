@@ -387,7 +387,7 @@ export function FinancialJournalBook({
             {/* Book Spine and Exterior Depth Frame */}
             <div
               className={cn(
-                "relative mx-auto w-full rounded-2xl bg-[#FFFEFA] border border-[#12304A]/10 shadow-2xl transition-all",
+                "relative mx-auto w-full rounded-2xl bg-[#F7EEDC] border border-[#12304A]/6 shadow-lg transition-all",
                 "book-stack-left book-stack-right"
               )}
               style={{ minHeight: "580px" }}
@@ -506,7 +506,7 @@ export function FinancialJournalBook({
                   className="absolute bottom-0 right-0 w-12 h-12 z-30 cursor-pointer group"
                   title="அடுத்த பக்கம் திருப்ப கிளிக் செய்யவும் (Turn to Next Page)"
                 >
-                  <div className="absolute bottom-0 right-0 w-8 h-8 bg-linear-to-tl from-[#E5E2D8] via-[#FFFEFA] to-transparent rounded-tl-lg shadow-sm border-t border-l border-[#12304A]/10 transition-transform group-hover:scale-125" />
+                  <div className="absolute bottom-0 right-0 w-8 h-8 bg-linear-to-tl from-[#E4D8C3] via-[#F7EEDC] to-transparent rounded-tl-lg shadow-2xs border-t border-l border-[#12304A]/6 transition-transform group-hover:scale-125" />
                 </div>
               )}
 
@@ -517,7 +517,7 @@ export function FinancialJournalBook({
                   className="absolute bottom-0 left-0 w-12 h-12 z-30 cursor-pointer group"
                   title="முந்தைய பக்கம் திருப்ப கிளிக் செய்யவும் (Turn to Previous Page)"
                 >
-                  <div className="absolute bottom-0 left-0 w-8 h-8 bg-linear-to-tr from-[#E5E2D8] via-[#FFFEFA] to-transparent rounded-tr-lg shadow-sm border-t border-r border-[#12304A]/10 transition-transform group-hover:scale-125" />
+                  <div className="absolute bottom-0 left-0 w-8 h-8 bg-linear-to-tr from-[#E4D8C3] via-[#F7EEDC] to-transparent rounded-tr-lg shadow-2xs border-t border-r border-[#12304A]/6 transition-transform group-hover:scale-125" />
                 </div>
               )}
             </div>
@@ -1307,14 +1307,23 @@ function Spread6Left() {
         </div>
       </div>
 
-      <div className="pt-2">
+      <div className="pt-2 flex flex-wrap gap-2">
         <Link
           to="/books"
           data-no-flip="true"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#12304A] text-white text-xs font-bold font-tamil hover:bg-[#13865C] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#12304A] text-white text-xs font-bold font-tamil hover:bg-[#13865C] transition-colors"
         >
-          <span>அனைத்து புத்தகங்களையும் பார்க்க (View Books)</span>
+          <span>அனைத்து நூல்கள் (View Books)</span>
           <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+        <Link
+          to="/books"
+          hash="book-quiz"
+          data-no-flip="true"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-100 text-[#13865C] border border-emerald-300 text-xs font-bold font-tamil hover:bg-emerald-200 transition-colors"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>AI இலக்கு வினாடி வினா (Book Quiz)</span>
         </Link>
       </div>
     </div>

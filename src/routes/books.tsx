@@ -6,6 +6,7 @@ import { booksData, type Book } from "@/data/books";
 import { useCart } from "@/context/CartContext";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
 import { Viewer360 } from "@/components/brand/Viewer360";
+import { BookGoalQuiz } from "@/components/brand/BookGoalQuiz";
 import {
   BookOpen,
   ShoppingBag,
@@ -82,13 +83,20 @@ function BooksPage() {
                 பங்குச் சந்தை முதலீடு, மியூச்சுвал ஃபண்ட், பண மேலாண்மை மற்றும் குழந்தைகளுக்கான நிதி அறிவை எளிய தமிழில் கற்றுக் தரும் சிறந்த நூல்கள்.
               </p>
               <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href="#book-quiz"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13865C] text-white text-xs font-bold hover:bg-[#0F6F4C] transition-all shadow-md hover:-translate-y-0.5 cursor-pointer font-tamil"
+                >
+                  <Sparkles className="w-4 h-4 text-emerald-200" />
+                  <span>AI இலக்கு வினாடி வினா (Find My Book with AI)</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => setShow360Modal(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#39B54A] text-white text-xs font-bold hover:bg-[#2e943c] transition-all shadow-md hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-800 text-xs font-bold hover:bg-gray-50 transition-all shadow-xs hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <Box className="w-4 h-4 text-emerald-400" />
-                  <span>3D 360° புத்தக மாதிரி & காசு ஆய்வு (360° Interactive Viewer)</span>
+                  <Box className="w-4 h-4 text-emerald-600" />
+                  <span>3D 360° புத்தக மாதிரி (360° Interactive Viewer)</span>
                 </button>
               </div>
             </div>
@@ -132,6 +140,13 @@ function BooksPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ================= Interactive AI Book Recommendation Quiz ================= */}
+        <section className="bg-white py-10 md:py-14 border-b border-[#E5E7EB]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <BookGoalQuiz />
           </div>
         </section>
 
