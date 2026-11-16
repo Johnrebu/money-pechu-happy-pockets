@@ -139,11 +139,10 @@ export function MarketInsightsSection() {
                     <span className="text-[10px] text-gray-500">RSI: {s.rsi}</span>
                   </div>
                   <span
-                    className={`font-mono font-bold px-2 py-0.5 rounded text-xs ${
-                      s.up
-                        ? "text-emerald-700 bg-emerald-100/70"
-                        : "text-rose-700 bg-rose-100/70"
-                    }`}
+                    className={`font-mono font-bold px-2 py-0.5 rounded text-xs ${s.up
+                      ? "text-emerald-700 bg-emerald-100/70"
+                      : "text-rose-700 bg-rose-100/70"
+                      }`}
                   >
                     {s.change}
                   </span>

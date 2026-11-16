@@ -75,9 +75,8 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
             <button
               type="button"
               onClick={() => setLiked(!liked)}
-              className={`p-2 border border-border rounded transition-colors ${
-                liked ? "text-rose-600 border-rose-200 bg-rose-50 dark:bg-rose-950/30" : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`p-2 border border-border rounded transition-colors ${liked ? "text-rose-600 border-rose-200 bg-rose-50 dark:bg-rose-950/30" : "text-muted-foreground hover:text-foreground"
+                }`}
               title="Like Article"
             >
               <Heart className={`h-4 w-4 ${liked ? "fill-rose-600" : ""}`} />
@@ -140,9 +139,8 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
 
           {/* Article Full Editorial Content */}
           <div
-            className={`font-tamil text-foreground/90 leading-[1.85] space-y-5 ${
-              fontSize === "sm" ? "text-sm" : fontSize === "lg" ? "text-lg" : "text-base"
-            }`}
+            className={`font-tamil text-foreground/90 leading-[1.85] space-y-5 ${fontSize === "sm" ? "text-sm" : fontSize === "lg" ? "text-lg" : "text-base"
+              }`}
           >
             <p>
               நடப்பு நிதியாண்டில் இந்திய சந்தைகள் மற்றும் சர்வதேச வர்த்தகத்தில் ஏற்பட்டுள்ள மாற்றங்கள் பெரும்
