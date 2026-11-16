@@ -1076,7 +1076,10 @@ function Spread4Left() {
       <div className="flex items-center gap-4">
         <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#13865C] shrink-0 bg-gray-100 shadow-sm">
           <img
-            src="/__l5e/assets-v1/9d128e17-034c-4ffa-a85a-11f6b7f2f709/anand-srinivasan.jpg"
+            src="/anand-srinivasan.jpg"
+            onError={(e) => {
+              e.currentTarget.src = "/site-assets/605db0d606138676.jpg";
+            }}
             alt="Anand Srinivasan"
             className="w-full h-full object-cover"
           />
