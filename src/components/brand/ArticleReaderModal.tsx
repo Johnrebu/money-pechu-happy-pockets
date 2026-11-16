@@ -183,10 +183,10 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
             <img
               src="/anand-srinivasan.jpg"
               onError={(e) => {
-                /* no fallback */
+                e.currentTarget.src = "/site-assets/anand-srinivasan.jpg";
               }}
               alt="Anand Srinivasan & Money Pechu Editorial"
-              className="h-20 w-20 rounded-full object-cover border-2 border-primary shrink-0 shadow-sm"
+              className="h-20 w-20 rounded-full object-cover object-top border-2 border-primary shrink-0 shadow-sm"
             />
             <div className="text-center sm:text-left flex-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-primary">

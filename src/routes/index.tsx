@@ -327,9 +327,14 @@ export function IndexPage() {
 
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
-                        AS
-                      </div>
+                      <img
+                        src="/anand-srinivasan.jpg"
+                        onError={(e) => {
+                          e.currentTarget.src = "/site-assets/anand-srinivasan.jpg";
+                        }}
+                        alt="ஆனந்த் சீனிவாசன்"
+                        className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#39B54A] shadow-sm"
+                      />
                       <div>
                         <p className="text-xs font-bold text-[#1E293B]">ஆனந்த் சீனிவாசன்</p>
                         <p className="text-[10px] text-gray-400 font-sans">Lead Market Analyst</p>

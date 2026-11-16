@@ -95,7 +95,7 @@ export function AboutMissionSection() {
                 <img
                   src="/anand-srinivasan.jpg"
                   onError={(e) => {
-                    /* no fallback */
+                    e.currentTarget.src = "/site-assets/anand-srinivasan.jpg";
                   }}
                   alt="Anand Srinivasan"
                   className="w-full h-full object-cover object-top"
