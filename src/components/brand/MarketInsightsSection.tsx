@@ -54,7 +54,7 @@ export function MarketInsightsSection() {
                     <img
                       src="/anand-srinivasan.jpg"
                       onError={(e) => {
-                        e.currentTarget.src = "/site-assets/605db0d606138676.jpg";
+                        /* no fallback */
                       }}
                       alt="Anand Srinivasan"
                       className="w-full h-full object-cover"

@@ -183,7 +183,7 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
             <img
               src="/anand-srinivasan.jpg"
               onError={(e) => {
-                e.currentTarget.src = "/site-assets/605db0d606138676.jpg";
+                /* no fallback */
               }}
               alt="Anand Srinivasan & Money Pechu Editorial"
               className="h-20 w-20 rounded-full object-cover border-2 border-primary shrink-0 shadow-sm"
