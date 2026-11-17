@@ -29,6 +29,7 @@ import { NewsletterLightSection } from "@/components/brand/NewsletterLightSectio
 import { ModernLightFooter } from "@/components/brand/ModernLightFooter";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
 import { Viewer360 } from "@/components/brand/Viewer360";
+import { Scroll3DShowcase } from "@/components/brand/Scroll3DShowcase";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
 import { FinancialJournalBook } from "@/components/book/FinancialJournalBook";
 import { MoneyPechuQuartoBook } from "@/components/book/MoneyPechuQuartoBook";
@@ -462,7 +463,10 @@ export function IndexPage() {
         {/* 10. Horizontal Scrolling Curated Learning Series */}
         <FeaturedGuidesHorizontal />
 
-        {/* 11. 360° Interactive Asset & Book Viewer Section */}
+        {/* 11. Cinematic Scroll-Scrubbed 3D Motion Showcase (Turntable, Exploded Layers & Specs) */}
+        <Scroll3DShowcase />
+
+        {/* 12. 360° Interactive Asset & Book Viewer Section */}
         <section className="bg-white border-y border-[#E5E5DF] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-8">
