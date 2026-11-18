@@ -28,15 +28,25 @@ export function ModernLightFooter() {
             </p>
 
             {/* Social handles */}
-            <div className="pt-2 flex items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <a
                 href="https://www.youtube.com/@MoneyPechu"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white border border-gray-300 flex items-center justify-center text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition-colors shadow-2xs"
-                title="YouTube Channel"
+                title="Money Pechu YouTube (Tamil)"
               >
                 <Youtube className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.youtube.com/@MoneyPechuMalayalam"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1.5 rounded-full bg-white border border-rose-200 flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 hover:border-rose-300 transition-colors shadow-2xs"
+                title="Money Pechu Malayalam YouTube Channel"
+              >
+                <Youtube className="w-3.5 h-3.5 text-rose-600" />
+                <span className="text-[11px] font-sans">മലയാളം</span>
               </a>
               <a
                 href="https://www.moneypechu.com"

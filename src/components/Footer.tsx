@@ -18,11 +18,21 @@ export function Footer() {
             தமிழில் சுயாதீனமான நிதி இதழியல் மற்றும் நிதி விழிப்புணர்வு. Independent Tamil financial journalism.
           </p>
           <p className="mt-6 font-display text-2xl font-bold text-[#1E293B]">Trust. <span className="text-[#39B54A]">Growth.</span> Wealth.</p>
-          <div className="mt-6 flex gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
             {[[Youtube, "https://www.youtube.com/@MoneyPechu"], [Twitter, "https://twitter.com/PechuMoney"], [Facebook, "https://facebook.com"], [Instagram, "https://instagram.com"], [Linkedin, "https://linkedin.com"]].map(([Icon, href], i) => {
               const I = Icon as typeof Youtube;
               return <a key={i} href={href as string} target="_blank" rel="noopener noreferrer" className="border border-gray-300 p-2 rounded-lg bg-white text-gray-700 hover:border-[#39B54A] hover:text-[#39B54A] transition-colors"><I className="h-4 w-4" /></a>;
             })}
+            <a
+              href="https://www.youtube.com/@MoneyPechuMalayalam"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50/80 text-[11px] font-bold text-rose-700 hover:bg-rose-100 transition-colors"
+              title="Money Pechu Malayalam YouTube"
+            >
+              <Youtube className="h-3.5 w-3.5 text-rose-600" />
+              <span>മലയാളം</span>
+            </a>
           </div>
         </div>
         {cols.map((c) => (

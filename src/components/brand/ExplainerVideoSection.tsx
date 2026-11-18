@@ -148,6 +148,100 @@ export function ExplainerVideoSection() {
             </TiltCard3D>
           ))}
         </div>
+
+        {/* Regional Language Channels Network Bar */}
+        <div className="mt-12 p-5 sm:p-6 rounded-2xl bg-white border border-[#E5E5DF] shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-100">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold border border-rose-200">
+                <Youtube className="w-3.5 h-3.5 text-rose-600" />
+                <span>Multi-Language Media Network • பல மொழி அலைவரிசைகள்</span>
+              </div>
+              <h3 className="text-base sm:text-lg font-bold font-tamil text-[#1E293B] mt-1">
+                தமிழ் மட்டுமல்லாமல் மலையாளம், தெலுங்கு & கன்னட மொழிகளிலும் ஆனந்த் சீனிவாசன் வழிகாட்டல்
+              </h3>
+            </div>
+            <a
+              href="/youtube-channels"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#13865C] hover:text-[#0F6F4C] transition-colors font-tamil shrink-0"
+            >
+              <span>அனைத்து 7 சேனல்களையும் பார்க்க (View All Channels)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-4">
+            <a
+              href="https://www.youtube.com/@MoneyPechu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">தமிழ்</span>
+                <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
+              </div>
+              <p className="text-xs font-bold text-[#1E293B] mt-2 font-tamil">Money Pechu Tamil</p>
+              <span className="text-[11px] text-gray-500 font-mono mt-0.5">1.45M+ subs</span>
+            </a>
+
+            <a
+              href="https://www.youtube.com/@MoneyPechuMalayalam"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-rose-200/90 bg-rose-50/30 hover:bg-rose-50 hover:border-rose-300 transition-all flex flex-col justify-between group shadow-2xs"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 font-mono">മലയാളം</span>
+                <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
+              </div>
+              <p className="text-xs font-bold text-[#1E293B] mt-2">Money Pechu Malayalam</p>
+              <span className="text-[11px] text-emerald-700 font-mono mt-0.5 font-bold">@MoneyPechuMalayalam</span>
+            </a>
+
+            <a
+              href="https://www.youtube.com/@MoneyMaatalu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">తెలుగు</span>
+                <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
+              </div>
+              <p className="text-xs font-bold text-[#1E293B] mt-2">Money Maatalu</p>
+              <span className="text-[11px] text-gray-500 font-mono mt-0.5">95K+ subs</span>
+            </a>
+
+            <a
+              href="https://www.youtube.com/@MoneyMaatu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">ಕನ್ನಡ</span>
+                <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
+              </div>
+              <p className="text-xs font-bold text-[#1E293B] mt-2">Money Maatu</p>
+              <span className="text-[11px] text-gray-500 font-mono mt-0.5">65K+ subs</span>
+            </a>
+
+            <a
+              href="https://www.youtube.com/@AnandTalksnow"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 font-mono">Global Macro</span>
+                <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
+              </div>
+              <p className="text-xs font-bold text-[#1E293B] mt-2">Anand Talks</p>
+              <span className="text-[11px] text-gray-500 font-mono mt-0.5">520K+ subs</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

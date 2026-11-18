@@ -134,6 +134,25 @@ const channels: Channel[] = [
     },
   },
   {
+    id: "moneypechumalayalam",
+    name: "Money Pechu Malayalam",
+    handle: "@MoneyPechuMalayalam",
+    subscribers: "85K+",
+    videosCount: "240+ Videos",
+    language: "മലയാളം (Malayalam)",
+    description:
+      "കേരളത്തിലെയും വിദേശത്തെയും മലയാളി നിക്ഷേപകർക്കായി ഓഹരി വിപണി, സ്വർണ്ണ നിക്ഷേപം, വ്യക്തിഗത ധനകാര്യ തന്ത്രങ്ങൾ എന്നിവ ലളിതമായി വിശദീകരിക്കുന്ന ആധികാരിക യൂട്യൂബ് ചാനൽ.",
+    banner: "/site-assets/a1285255ad005eab.jpg",
+    channelUrl: "https://www.youtube.com/@MoneyPechuMalayalam",
+    featuredVideo: {
+      title: "ഓഹരി വിപണിയിലെ അടിസ്ഥാന പാഠങ്ങൾ | Gold vs Equity Investment Strategy in Malayalam",
+      views: "42K views",
+      duration: "13:45",
+      published: "5 days ago",
+      thumbnail: "/site-assets/dad2b653c52d6531.webp",
+    },
+  },
+  {
     id: "moneypmaatu",
     name: "Money Maatu (Kannada)",
     handle: "@MoneyMaatu",
@@ -143,7 +162,7 @@ const channels: Channel[] = [
     description:
       "Kannada business and stock market channel empowering investors across Karnataka with transparent financial knowledge.",
     banner: "/site-assets/eba0350fa79e5f93.jpg",
-    channelUrl: "https://www.youtube.com/@MoneyMaatalu",
+    channelUrl: "https://www.youtube.com/@MoneyMaatu",
     featuredVideo: {
       title: "Kannada Stock Market Analysis | Long Term Wealth Creation Principles",
       views: "28K views",
@@ -191,7 +210,8 @@ function YouTubeChannelsPage() {
   const filteredChannels = channels.filter((c) => {
     if (activeTab === "tamil") return c.language.includes("Tamil") && c.id !== "anandtalks";
     if (activeTab === "english") return c.id === "anandtalks";
-    if (activeTab === "regional") return c.id === "moneypmaatalu" || c.id === "moneypmaatu";
+    if (activeTab === "regional")
+      return c.id === "moneypechumalayalam" || c.id === "moneypmaatalu" || c.id === "moneypmaatu";
     return true;
   });
 
@@ -222,14 +242,14 @@ function YouTubeChannelsPage() {
                   <div className="flex items-center gap-1.5 text-[#39B54A] text-xs font-bold uppercase">
                     <Users className="h-4 w-4" /> மொத்த சந்தாதாரர்கள்
                   </div>
-                  <p className="mt-1 font-display text-3xl font-extrabold text-[#1E293B]">2.5M+</p>
-                  <p className="text-[11px] text-gray-500">Across 6 Channels</p>
+                  <p className="mt-1 font-display text-3xl font-extrabold text-[#1E293B]">2.6M+</p>
+                  <p className="text-[11px] text-gray-500">Across 7 Channels</p>
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5 text-[#E31C24] text-xs font-bold uppercase">
                     <Video className="h-4 w-4" /> பதிவேற்றங்கள்
                   </div>
-                  <p className="mt-1 font-display text-3xl font-extrabold text-[#1E293B]">6,000+</p>
+                  <p className="mt-1 font-display text-3xl font-extrabold text-[#1E293B]">6,200+</p>
                   <p className="text-[11px] text-gray-500">Daily Video Updates</p>
                 </div>
               </div>
@@ -241,7 +261,7 @@ function YouTubeChannelsPage() {
                 { id: "all", label: "அனைத்து அலைவரிசைகளும் (All Channels)" },
                 { id: "tamil", label: "தமிழ் சேனல்கள் (Tamil)" },
                 { id: "english", label: "Anand Talks (Global & English)" },
-                { id: "regional", label: "பிராந்திய மொழிகள் (Telugu & Kannada)" },
+                { id: "regional", label: "பிராந்திய மொழிகள் (Malayalam, Telugu & Kannada)" },
               ].map((tab) => (
                 <button
                   key={tab.id}
