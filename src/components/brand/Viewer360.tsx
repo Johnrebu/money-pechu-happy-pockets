@@ -13,10 +13,13 @@ import {
   ChevronRight,
   Eye,
   Check,
+  Film,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type ViewerMode = "coin" | "book";
+export type ViewerMode = "coin" | "book" | "video";
 
 interface Viewer360Props {
   initialMode?: ViewerMode | undefined;
@@ -72,6 +75,13 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
   const [mode, setMode] = useState<ViewerMode>(initialMode);
   const [selectedBookIndex, setSelectedBookIndex] = useState(0);
   const [isBookOpen, setIsBookOpen] = useState(false);
+
+  // 3D Video Turntable State
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const [videoTime, setVideoTime] = useState(0);
+  const [videoDuration, setVideoDuration] = useState(10);
 
   // 3D Rotation State (Euler angles in degrees)
   const [rotY, setRotY] = useState(25);
@@ -205,7 +215,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               handleReset();
             }}
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all",
+              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
               mode === "book"
                 ? "bg-[#39B54A] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
@@ -214,51 +224,104 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
             <span>புத்தகங்கள் 3D மாதிரி</span>
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode("video");
+              handleReset();
+            }}
+            className={cn(
+              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+              mode === "video"
+                ? "bg-[#13865C] text-white shadow-xs font-bold"
+                : "text-slate-600 hover:text-slate-900"
+            )}
+          >
+            <Film className="h-3.5 w-3.5 text-amber-300" />
+            <span>3D சினிமாட்டிக் வீடியோ (10s Commercial)</span>
+          </button>
         </div>
 
         {/* 3D Action Controls */}
         <div className="flex items-center gap-1.5 text-slate-600">
-          <button
-            type="button"
-            onClick={() => setAutoRotate(!autoRotate)}
-            title={autoRotate ? "Pause Auto-Rotate" : "Start Auto-Rotate"}
-            className={cn(
-              "flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors",
-              autoRotate
-                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                : "border-slate-200 bg-white hover:bg-slate-50"
-            )}
-          >
-            {autoRotate ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span className="hidden sm:inline">{autoRotate ? "சுழல்கிறது" : "இயக்கு"}</span>
-          </button>
+          {mode === "video" ? (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (!videoRef.current) return;
+                  if (isVideoPlaying) {
+                    videoRef.current.pause();
+                    setIsVideoPlaying(false);
+                  } else {
+                    videoRef.current.play().catch(() => {});
+                    setIsVideoPlaying(true);
+                  }
+                }}
+                className="flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-700 cursor-pointer"
+              >
+                {isVideoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                <span>{isVideoPlaying ? "இயங்குகிறது" : "இயக்கு"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!videoRef.current) return;
+                  videoRef.current.currentTime = 0;
+                  videoRef.current.play().catch(() => {});
+                  setIsVideoPlaying(true);
+                }}
+                title="Replay Video"
+                className="rounded-md border border-slate-200 bg-white p-1.5 hover:bg-slate-50 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setAutoRotate(!autoRotate)}
+                title={autoRotate ? "Pause Auto-Rotate" : "Start Auto-Rotate"}
+                className={cn(
+                  "flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer",
+                  autoRotate
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-slate-200 bg-white hover:bg-slate-50"
+                )}
+              >
+                {autoRotate ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                <span className="hidden sm:inline">{autoRotate ? "சுழல்கிறது" : "இயக்கு"}</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => handleZoom(0.15)}
-            title="Zoom In"
-            className="rounded-md border border-slate-200 bg-white p-1.5 hover:bg-slate-50"
-          >
-            <ZoomIn className="h-3.5 w-3.5" />
-          </button>
+              <button
+                type="button"
+                onClick={() => handleZoom(0.15)}
+                title="Zoom In"
+                className="rounded-md border border-slate-200 bg-white p-1.5 hover:bg-slate-50 cursor-pointer"
+              >
+                <ZoomIn className="h-3.5 w-3.5" />
+              </button>
 
-          <button
-            type="button"
-            onClick={() => handleZoom(-0.15)}
-            title="Zoom Out"
-            className="rounded-md border border-slate-200 bg-white p-1.5 hover:bg-slate-50"
-          >
-            <ZoomOut className="h-3.5 w-3.5" />
-          </button>
+              <button
+                type="button"
+                onClick={() => handleZoom(-0.15)}
+                title="Zoom Out"
+                className="rounded-md border border-slate-200 bg-white p-1.5 hover:bg-slate-50 cursor-pointer"
+              >
+                <ZoomOut className="h-3.5 w-3.5" />
+              </button>
 
-          <button
-            type="button"
-            onClick={handleReset}
-            title="Reset Angle & Zoom"
-            className="rounded-md border border-slate-200 bg-white p-1.5 hover:bg-slate-50"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                title="Reset Angle & Zoom"
+                className="rounded-md border border-slate-200 bg-white p-1.5 hover:bg-slate-50 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -287,13 +350,22 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
 
           {/* Interactive Cue Badge */}
           <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/5 backdrop-blur-xs text-[11px] font-medium text-slate-600 border border-slate-200/60">
-            <Eye className="h-3 w-3 text-emerald-600" />
-            <span>சுழற்ற இழுக்கவும் • Drag to Rotate 360°</span>
+            {mode === "video" ? (
+              <>
+                <Film className="h-3 w-3 text-amber-600" />
+                <span>3D சினிமாட்டிக் வீடியோ • 10s Turntable Commercial</span>
+              </>
+            ) : (
+              <>
+                <Eye className="h-3 w-3 text-emerald-600" />
+                <span>சுழற்ற இழுக்கவும் • Drag to Rotate 360°</span>
+              </>
+            )}
           </div>
 
           {/* Angle Indicator Pill */}
           <div className="absolute top-4 right-4 z-10 px-2 py-0.5 rounded-md bg-white/80 border border-slate-200 text-[10px] font-mono text-slate-500">
-            Y: {Math.round(normY)}° · {zoom}x
+            {mode === "video" ? "1080p HD • 16:9" : `Y: ${Math.round(normY)}° · ${zoom}x`}
           </div>
 
           {/* 3D Scene Root */}
@@ -301,7 +373,73 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
             className="perspective-1200 w-full flex items-center justify-center py-6"
             style={{ transform: `scale(${zoom})`, transition: "transform 200ms ease-out" }}
           >
-            {mode === "coin" ? (
+            {mode === "video" ? (
+              /* ================= 10S 3D TURNTABLE VIDEO ================= */
+              <div className="relative w-full max-w-lg aspect-video rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-300/80 bg-slate-950 flex flex-col justify-end group">
+                <video
+                  ref={videoRef}
+                  src="/videos/turntable.mp4"
+                  playsInline
+                  muted={isVideoMuted}
+                  loop
+                  autoPlay
+                  preload="auto"
+                  onTimeUpdate={() => {
+                    if (videoRef.current) {
+                      setVideoTime(videoRef.current.currentTime);
+                      if (videoRef.current.duration) setVideoDuration(videoRef.current.duration);
+                    }
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+
+                {/* Top Badge */}
+                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/85 backdrop-blur-md text-[10px] font-mono text-amber-200 border border-amber-300/40">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>4K 3D TURNTABLE • MONEY PECHU</span>
+                </div>
+
+                {/* Video Controls Bar */}
+                <div className="relative z-20 p-3 bg-linear-to-t from-slate-950/95 via-slate-900/80 to-transparent flex items-center justify-between text-white text-xs">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!videoRef.current) return;
+                        if (isVideoPlaying) {
+                          videoRef.current.pause();
+                          setIsVideoPlaying(false);
+                        } else {
+                          videoRef.current.play().catch(() => {});
+                          setIsVideoPlaying(true);
+                        }
+                      }}
+                      className="px-2.5 py-1 rounded-md bg-[#13865C] hover:bg-[#0F6F4C] text-white font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      {isVideoPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 fill-current" />}
+                      <span>{isVideoPlaying ? "Pause" : "Play"}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!videoRef.current) return;
+                        videoRef.current.muted = !isVideoMuted;
+                        setIsVideoMuted(!isVideoMuted);
+                      }}
+                      className="p-1 rounded-md bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                      title={isVideoMuted ? "Unmute" : "Mute"}
+                    >
+                      {isVideoMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                    </button>
+                  </div>
+
+                  <span className="text-[10px] font-mono text-amber-300">
+                    {Math.floor(videoTime)}s / {Math.floor(videoDuration)}s
+                  </span>
+                </div>
+              </div>
+            ) : mode === "coin" ? (
               /* ================= 3D GOLD SOVEREIGN MODEL ================= */
               <div
                 className="relative preserve-3d transition-transform duration-75"
@@ -579,9 +717,64 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
           )}
         </div>
 
-        {/* Informative Side Panel (Gold Certifications or Book Details) */}
+        {/* Informative Side Panel (Gold Certifications, Book Details, or 3D Video Turntable) */}
         <div className="lg:col-span-5 p-6 lg:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-100 bg-white">
-          {mode === "coin" ? (
+          {mode === "video" ? (
+            /* 3D Video Turntable Info Panel */
+            <div className="space-y-5">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold border border-emerald-200">
+                  <Sparkles className="w-3 h-3 text-emerald-600" />
+                  <span>Cinematic 3D Turntable • 10 வினாடி காட்சி</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#1E293B] mt-2">
+                  Money Pechu — ஆனந்த் சீனிவாசன் அதிகாரப்பூர்வ பதிப்பு
+                </h3>
+                <p className="text-xs text-slate-600 font-tamil mt-1">
+                  லக்ஸுரி ஹார்ட்கவர் நூல் மற்றும் 24K சுத்த தங்கக் காசுகள் 360° சுழற்சி கோணத்தில் நேரடி சினிமாட்டிக் தயாரிப்பாக காட்சிப்படுத்தப்பட்டுள்ளது.
+                </p>
+              </div>
+
+              {/* Spec Grid */}
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">வடிவம் (Format)</span>
+                  <span className="text-sm font-black text-[#1E293B]">Hardcover Edition</span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">தங்கக் காசு (Bullion)</span>
+                  <span className="text-sm font-black text-amber-600">24K 999.9 Purity</span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">சுழற்சி (Motion)</span>
+                  <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1 mt-0.5">
+                    <RotateCcw className="h-3.5 w-3.5 text-emerald-600" /> 360° Turntable
+                  </span>
+                </div>
+                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">தரம் (Resolution)</span>
+                  <span className="text-xs font-bold text-[#1E293B] mt-0.5 block">Ultra 4K Studio</span>
+                </div>
+              </div>
+
+              {/* Feature highlight */}
+              <div className="rounded-xl bg-linear-to-br from-emerald-500/10 via-emerald-500/5 to-transparent p-4 border border-emerald-200/80">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-800 shrink-0">
+                    <BookOpen className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h5 className="text-xs font-bold text-emerald-950 font-tamil">
+                      அனைத்து அசல் நூல்களும் கிடைக்கும்
+                    </h5>
+                    <p className="text-[11px] text-emerald-900/90 font-tamil mt-1 leading-relaxed">
+                      பங்குச் சந்தை, தனிநபர் நிதி மேலாண்மை, மியூச்சுவல் ஃபண்ட் மற்றும் தங்க முதலீடு குறித்த அனைத்து அதிகாரப்பூர்வ பதிப்புகளும் ஒரே இடத்தில்.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : mode === "coin" ? (
             /* Coin Details & Gold Investment Metrics */
             <div className="space-y-5">
               <div>
@@ -695,7 +888,15 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>100% Verified Authentic</span>
             </div>
-            {mode === "book" ? (
+            {mode === "video" ? (
+              <a
+                href="/books"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#13865C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F6F4C] transition-colors shadow-xs"
+              >
+                <span>நூல்களை ஆர்டர் செய்க</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </a>
+            ) : mode === "book" ? (
               <a
                 href="/books"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#39B54A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2e943c] transition-colors"

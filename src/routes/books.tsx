@@ -20,6 +20,7 @@ import {
   Eye,
   Box,
   X,
+  Film,
 } from "lucide-react";
 
 export const Route = createFileRoute("/books")({
@@ -40,6 +41,7 @@ function BooksPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [sortBy, setSortBy] = useState<string>("featured");
   const [show360Modal, setShow360Modal] = useState<boolean>(false);
+  const [viewerInitialMode, setViewerInitialMode] = useState<"coin" | "book" | "video">("book");
   const { addToCart } = useCart();
 
   const categories = [
@@ -92,7 +94,21 @@ function BooksPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setShow360Modal(true)}
+                  onClick={() => {
+                    setViewerInitialMode("video");
+                    setShow360Modal(true);
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-300/80 bg-linear-to-r from-amber-50 to-emerald-50 text-emerald-900 text-xs font-bold hover:shadow-md transition-all shadow-xs hover:-translate-y-0.5 cursor-pointer font-tamil"
+                >
+                  <Film className="w-4 h-4 text-amber-600 animate-pulse" />
+                  <span>3D சினிமாட்டிக் வீடியோ (10s Commercial)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewerInitialMode("book");
+                    setShow360Modal(true);
+                  }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-800 text-xs font-bold hover:bg-gray-50 transition-all shadow-xs hover:-translate-y-0.5 cursor-pointer"
                 >
                   <Box className="w-4 h-4 text-emerald-600" />
@@ -360,7 +376,7 @@ function BooksPage() {
             >
               <X className="w-5 h-5" />
             </button>
-            <Viewer360 initialMode="book" />
+            <Viewer360 initialMode={viewerInitialMode} />
           </div>
         </div>
       )}

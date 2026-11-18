@@ -1,18 +1,40 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Sparkles, TrendingUp, ShieldCheck, BookOpen, Award, ArrowRight, Rotate3d, Layers, Cpu, CheckCircle2 } from "lucide-react";
+import {
+  Sparkles,
+  Rotate3d,
+  Layers,
+  Film,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+  RotateCcw,
+  ArrowRight,
+  Eye,
+  CheckCircle2,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Scroll3DShowcaseProps {
-  /** Optional URL to a custom AI-generated 3D turntable video (e.g. from Higgsfield / Luma / Runway) */
+  /** Optional URL to a custom AI-generated 3D turntable video (e.g. from ElevenLabs / Luma / Runway) */
   videoUrl?: string;
   className?: string;
 }
 
-export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps) {
+export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className }: Scroll3DShowcaseProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0); // 0 to 1
   const [activeStage, setActiveStage] = useState<1 | 2 | 3 | 4>(1);
+
+  // Active view: "video" (10s AI turntable) vs "exploded" (native 3D CSS layers)
+  const [viewMode, setViewMode] = useState<"video" | "exploded">(videoUrl ? "video" : "exploded");
+
+  // Video playback states
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(10);
 
   // Magnetic Button Effect State
   const [btnPos, setBtnPos] = useState({ x: 0, y: 0 });
@@ -24,7 +46,7 @@ export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps)
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
-      
+
       // Calculate progress through container
       const totalDist = rect.height - windowHeight;
       if (totalDist <= 0) return;
@@ -39,16 +61,53 @@ export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps)
       else if (progress < 0.8) setActiveStage(3);
       else setActiveStage(4);
 
-      // If video exists, scrub video time
-      if (videoRef.current && videoRef.current.duration) {
-        videoRef.current.currentTime = progress * videoRef.current.duration;
+      // If video exists and user is NOT manually playing in loop mode, scrub video time with scroll!
+      if (videoRef.current && !isPlaying) {
+        const vidDur = videoRef.current.duration || 10;
+        videoRef.current.currentTime = progress * vidDur;
+        setCurrentTime(progress * vidDur);
       }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isPlaying]);
+
+  // Video time update listener
+  const handleTimeUpdate = () => {
+    if (videoRef.current) {
+      setCurrentTime(videoRef.current.currentTime);
+      if (videoRef.current.duration) {
+        setDuration(videoRef.current.duration);
+      }
+    }
+  };
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current.play().catch(() => {});
+      setIsPlaying(true);
+    }
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newTime = parseFloat(e.target.value);
+    if (videoRef.current) {
+      videoRef.current.currentTime = newTime;
+      setCurrentTime(newTime);
+    }
+  };
 
   // Magnetic button hover logic
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -66,18 +125,21 @@ export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps)
   };
 
   // 3D transformations calculated from scrollProgress
-  // Section 2: 360° Turntable rotation
   const turntableRotation = scrollProgress * 360;
-  // Section 3: Exploded movement separation (0px to 45px)
   const explosionDistance = Math.max(0, (scrollProgress - 0.45) * 120);
-  // Book open angle in Stage 3
   const bookOpenAngle = Math.min(Math.max((scrollProgress - 0.5) * 200, 0), 85);
+
+  const formatTime = (secs: number) => {
+    const s = Math.floor(secs);
+    const ms = Math.floor((secs - s) * 10);
+    return `00:${s.toString().padStart(2, "0")}.${ms}`;
+  };
 
   return (
     <div
       ref={containerRef}
       className={cn("relative w-full bg-[#FAF8F5] border-y border-[#E5E0D8]", className)}
-      style={{ height: "320vh" }} // Sticky scroll runway
+      style={{ height: "300vh" }} // Sticky scroll runway
     >
       {/* Sticky Viewport Container */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden select-none">
@@ -88,22 +150,54 @@ export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps)
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 40%, rgba(212, 175, 55, 0.12) 0%, rgba(19, 134, 92, 0.05) 50%, transparent 80%)",
+              "radial-gradient(ellipse at 50% 40%, rgba(212, 175, 55, 0.14) 0%, rgba(19, 134, 92, 0.06) 50%, transparent 80%)",
           }}
         />
 
         {/* Top Floating Stage Indicator Bar */}
-        <div className="relative z-20 pt-6 px-4 max-w-7xl mx-auto w-full flex items-center justify-between">
+        <div className="relative z-20 pt-6 px-4 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-emerald-200/80 shadow-xs text-xs font-bold text-[#13865C]">
             <Rotate3d className="w-3.5 h-3.5 animate-spin-slow" />
-            <span className="font-tamil">3D ஸ்க்ரோல் சினிமாட்டிக் ஆய்வு • 360° Interactive</span>
+            <span className="font-tamil">3D சினிமாட்டிக் ஆய்வு • 360° Motion Showcase</span>
             <span className="font-mono text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
               {Math.round(scrollProgress * 100)}%
             </span>
           </div>
 
+          {/* Mode Switcher Pill (Video vs Exploded Anatomy) */}
+          {videoUrl && (
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/90 border border-gray-200 shadow-xs text-xs font-medium">
+              <button
+                type="button"
+                onClick={() => setViewMode("video")}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-tamil",
+                  viewMode === "video"
+                    ? "bg-[#13865C] text-white shadow-xs font-bold"
+                    : "text-gray-600 hover:text-gray-900"
+                )}
+              >
+                <Film className="w-3.5 h-3.5 text-amber-300" />
+                <span>3D வீடியோ (10s Turntable)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("exploded")}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-tamil",
+                  viewMode === "exploded"
+                    ? "bg-[#13865C] text-white shadow-xs font-bold"
+                    : "text-gray-600 hover:text-gray-900"
+                )}
+              >
+                <Layers className="w-3.5 h-3.5 text-emerald-200" />
+                <span>3D அடுக்குகள் & பக்கங்கள்</span>
+              </button>
+            </div>
+          )}
+
           {/* Stage Step Dots */}
-          <div className="hidden sm:flex items-center gap-4 text-xs font-mono text-[#12304A]/60 bg-white/80 backdrop-blur-xs px-4 py-1.5 rounded-full border border-gray-200">
+          <div className="hidden md:flex items-center gap-3 text-xs font-mono text-[#12304A]/70 bg-white/80 backdrop-blur-xs px-4 py-1.5 rounded-full border border-gray-200">
             <span className={cn(activeStage === 1 && "font-bold text-[#13865C]")}>1. Hero</span>
             <span>•</span>
             <span className={cn(activeStage === 2 && "font-bold text-[#13865C]")}>2. 360° Turntable</span>
@@ -115,27 +209,100 @@ export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps)
         </div>
 
         {/* =========================================================================
-         * CENTER 3D STAGE (TURNTABLE / EXPLODED / VIDEO LAYER)
+         * CENTER 3D STAGE (TURNTABLE VIDEO / EXPLODED 3D BOOK & COIN)
          * ========================================================================= */}
-        <div className="relative z-10 flex-1 flex items-center justify-center max-w-6xl mx-auto w-full px-4">
+        <div className="relative z-10 flex-1 flex items-center justify-center max-w-6xl mx-auto w-full px-4 my-auto">
           
-          {videoUrl ? (
-            /* LAYER 1 (VIDEO BACKED OPTION): Scrubbed Video Layer */
-            <div className="relative w-full max-w-lg aspect-square rounded-3xl overflow-hidden shadow-2xl border border-amber-300/40 bg-white">
+          {viewMode === "video" && videoUrl ? (
+            /* LAYER 1: 10-SEC 3D AI TURNTABLE VIDEO (Scroll-Scrubbed + Interactive Play) */
+            <div className="relative w-full max-w-3xl aspect-video rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-300/70 bg-slate-950 flex flex-col justify-end group">
+              
+              {/* Ground Pedestal Ring Light Under the Video Frame */}
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-16 rounded-full bg-linear-to-b from-amber-400/40 via-emerald-400/20 to-transparent blur-xl pointer-events-none"
+              />
+
+              {/* HTML5 Native Video Tag */}
               <video
                 ref={videoRef}
                 src={videoUrl}
                 playsInline
-                muted
+                muted={isMuted}
+                loop
                 preload="auto"
-                className="w-full h-full object-cover"
+                onTimeUpdate={handleTimeUpdate}
+                className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-xs p-3 rounded-xl border border-gray-200 text-center text-xs font-tamil">
-                ஸ்க்ரோல் செய்யும்போது 3D வீடியோ சுழல்கிறது (Scroll-scrubbed)
+
+              {/* Top Video Header Overlay */}
+              <div className="absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-amber-300/40 text-[11px] font-mono text-amber-200">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>4K 3D TURNTABLE • MONEY PECHU</span>
+                </div>
+                <div className="px-2.5 py-0.5 rounded-full bg-slate-900/70 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white/90">
+                  {isPlaying ? "LOOPING PLAY" : "SCROLL SCRUBBED"}
+                </div>
               </div>
+
+              {/* Bottom Interactive Video Controller Bar */}
+              <div className="relative z-20 p-4 bg-linear-to-t from-slate-950/95 via-slate-900/80 to-transparent flex flex-col gap-2 transition-opacity duration-200">
+                
+                {/* Timeline Scrubber */}
+                <div className="flex items-center gap-3">
+                  <input
+                    type="range"
+                    min="0"
+                    max={duration || 10}
+                    step="0.05"
+                    value={currentTime}
+                    onChange={handleSeek}
+                    className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-[#39B54A]"
+                    title="Scrub 3D turntable time"
+                  />
+                  <span className="text-[11px] font-mono text-amber-300 shrink-0">
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
+                </div>
+
+                {/* Control Actions Row */}
+                <div className="flex items-center justify-between text-white text-xs pt-1">
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={togglePlay}
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#13865C] hover:bg-[#0F6F4C] text-white font-bold transition-all shadow-sm cursor-pointer"
+                    >
+                      {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                      <span>{isPlaying ? "நிறுத்து (Pause)" : "இயக்கு (Play 10s)"}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer"
+                      title={isMuted ? "Unmute" : "Mute"}
+                    >
+                      {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    </button>
+
+                    <span className="hidden sm:inline text-[11px] text-gray-300 font-tamil">
+                      {isPlaying ? "தொடர்ந்து சுழல்கிறது" : "மவுஸ் / டச் மூலம் ஸ்க்ரோல் செய்யும்போது சுழலும்"}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-[11px] text-amber-300/90 font-mono">
+                    <Sparkles className="w-3 h-3 text-amber-400" />
+                    <span>24K Gold Coin & Hardcover</span>
+                  </div>
+                </div>
+
+              </div>
+
             </div>
           ) : (
-            /* LAYER 1 (NATIVE CSS 3D + HARDWARE ACCELERATED TURNTABLE): Instant, 0-latency, 60fps */
+            /* LAYER 2: NATIVE CSS 3D + HARDWARE ACCELERATED TURNTABLE & EXPLODED ANATOMY */
             <div
               className="relative w-full max-w-md aspect-[1/1.1] flex items-center justify-center preserve-3d"
               style={{
@@ -253,7 +420,7 @@ export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps)
           <div
             className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 transition-all duration-500 ease-out"
             style={{
-              opacity: Math.min(Math.max((scrollProgress - 0.25) * 2, 0), 1),
+              opacity: Math.min(Math.max((scrollProgress - 0.2) * 2.5, 0), 1),
               transform: `translateY(${Math.max(30 - scrollProgress * 35, 0)}px)`,
             }}
           >
@@ -297,7 +464,7 @@ export function Scroll3DShowcase({ videoUrl, className }: Scroll3DShowcaseProps)
                 ஸ்க்ரோல் செய்து 360° கோணத்தில் முழுமையாக ஆராயுங்கள்
               </h4>
               <p className="text-xs text-gray-500 font-tamil">
-                கீழே ஸ்க்ரோல் செய்யும்போது புத்தகமும் தங்க காசும் விரிவாக சுழலும்.
+                கீழே ஸ்க்ரோல் செய்யும்போது 3D வீடியோவும் புத்தக அடுக்குகளும் முழுமையாக சுழலும்.
               </p>
             </div>
 

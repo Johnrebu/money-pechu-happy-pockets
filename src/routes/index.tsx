@@ -464,7 +464,7 @@ export function IndexPage() {
         <FeaturedGuidesHorizontal />
 
         {/* 11. Cinematic Scroll-Scrubbed 3D Motion Showcase (Turntable, Exploded Layers & Specs) */}
-        <Scroll3DShowcase />
+        <Scroll3DShowcase videoUrl="/videos/turntable.mp4" />
 
         {/* 12. 360° Interactive Asset & Book Viewer Section */}
         <section className="bg-white border-y border-[#E5E5DF] py-16 sm:py-20">
