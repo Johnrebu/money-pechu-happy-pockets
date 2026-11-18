@@ -142,7 +142,7 @@ const channels: Channel[] = [
     language: "മലയാളം (Malayalam)",
     description:
       "കേരളത്തിലെയും വിദേശത്തെയും മലയാളി നിക്ഷേപകർക്കായി ഓഹരി വിപണി, സ്വർണ്ണ നിക്ഷേപം, വ്യക്തിഗത ധനകാര്യ തന്ത്രങ്ങൾ എന്നിവ ലളിതമായി വിശദീകരിക്കുന്ന ആധികാരിക യൂട്യൂബ് ചാനൽ.",
-    banner: "/site-assets/a1285255ad005eab.jpg",
+    banner: "/site-assets/anand-srinivasan-avatar.jpg",
     channelUrl: "https://www.youtube.com/@MoneyPechuMalayalam",
     featuredVideo: {
       title: "ഓഹരി വിപണിയിലെ അടിസ്ഥാന പാഠങ്ങൾ | Gold vs Equity Investment Strategy in Malayalam",
