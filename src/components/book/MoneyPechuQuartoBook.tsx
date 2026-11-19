@@ -13,6 +13,10 @@ import {
   Sparkles,
   ShieldCheck,
   TrendingUp,
+  TrendingDown,
+  Lock,
+  Mail,
+  ExternalLink,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -445,6 +449,74 @@ export function MoneyPechuQuartoBook({
             className="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-12 bg-[#B78B36] rounded-t-xs shadow-md z-40 book-ribbon [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)] pointer-events-none"
           />
 
+          {/* Physical Cardboard Divider Tabs (Quick-Navigation Bookmarks) */}
+          <div
+            aria-label="Language & Chapter Divider Tabs"
+            className="absolute -right-7 sm:-right-8 top-10 sm:top-14 z-40 flex flex-col gap-2.5 sm:gap-3.5 pointer-events-auto"
+            data-no-flip="true"
+          >
+            {[
+              {
+                id: "tamil",
+                label: "Tamil",
+                native: "தமிழ்",
+                sheet: 1,
+                color: "bg-[#13865C] hover:bg-[#0F6F4C] border-[#0D5B3E]",
+                title: "Chapter 1: தமிழ் செய்திகள் & நாளிதழ் (Tamil)",
+              },
+              {
+                id: "english",
+                label: "English",
+                native: "ENG",
+                sheet: 2,
+                color: "bg-[#1E3A8A] hover:bg-[#172554] border-[#1E40AF]",
+                title: "Chapter 2: Masterclass & English Insights",
+              },
+              {
+                id: "telugu",
+                label: "Telugu",
+                native: "తెలుగు",
+                sheet: 4,
+                color: "bg-[#D97706] hover:bg-[#B45309] border-[#92400E]",
+                title: "Chapter 4: Money Maatalu & Telugu Books",
+              },
+              {
+                id: "malayalam",
+                label: "Malayalam",
+                native: "മലയാളം",
+                sheet: 5,
+                color: "bg-[#047857] hover:bg-[#065F46] border-[#064E3B]",
+                title: "Chapter 5: Money Pechu Malayalam & Videos",
+              },
+            ].map((tab) => {
+              const isActive = currentSheet === tab.sheet;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => turnToSheet(tab.sheet)}
+                  title={tab.title}
+                  data-no-flip="true"
+                  className={cn(
+                    "cardboard-tab group relative flex flex-col items-center justify-center rounded-r-md px-1.5 sm:px-2 py-2 sm:py-2.5 text-white shadow-md transition-all duration-200 cursor-pointer border-t border-r border-b",
+                    tab.color,
+                    isActive
+                      ? "translate-x-1.5 sm:translate-x-2 shadow-lg ring-2 ring-white/70 font-black scale-105"
+                      : "hover:translate-x-1 opacity-90 hover:opacity-100"
+                  )}
+                  style={{
+                    writingMode: "vertical-rl",
+                    textOrientation: "mixed",
+                  }}
+                >
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider font-sans drop-shadow-xs">
+                    {tab.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* BASE RESTING UNDERLAY - LEFT SIDE */}
           <div
             className={cn(
@@ -807,6 +879,61 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
         </p>
       </div>
 
+      {/* Live Market "Index Card" Leather Pocket sticking out on front cover */}
+      <div
+        className="group/pocket absolute bottom-3 sm:bottom-4 left-3 sm:left-5 z-30 w-36 sm:w-44 text-left pointer-events-auto"
+        data-no-flip="true"
+        title="Live Market Desk Index Slip · இழுத்துப் பார்க்கவும்"
+      >
+        {/* Realistic paper receipt / index card sticking out of the pocket */}
+        <div className="receipt-slip relative -rotate-2 rounded-t-md p-2 sm:p-2.5 text-[#1C1917] transition-all duration-300 group-hover/pocket:-translate-y-5 sm:group-hover/pocket:-translate-y-7 group-hover/pocket:rotate-0 shadow-lg">
+          <div className="flex items-center justify-between border-b border-dashed border-[#A8A29E]/50 pb-1 mb-1">
+            <span className="text-[8px] sm:text-[9px] font-mono font-bold tracking-wider text-[#13865C] uppercase flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping inline-block" />
+              LIVE TICKER
+            </span>
+            <span className="text-[7px] sm:text-[8px] font-mono text-[#78716C]">NSE/BSE</span>
+          </div>
+          <div className="space-y-0.5 font-mono text-[8px] sm:text-[9px]">
+            <div className="flex justify-between items-center">
+              <span className="text-stone-600 font-semibold">NIFTY 50</span>
+              <span className="font-bold text-emerald-700 flex items-center gap-0.5">
+                24,180 <TrendingUp className="w-2.5 h-2.5 text-emerald-600" />
+              </span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-stone-600 font-semibold">SENSEX</span>
+              <span className="font-bold text-emerald-700 flex items-center gap-0.5">
+                79,486 <TrendingUp className="w-2.5 h-2.5 text-emerald-600" />
+              </span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-stone-600 font-semibold">24K GOLD</span>
+              <span className="font-bold text-amber-700 flex items-center gap-0.5">
+                ₹78,450 <TrendingUp className="w-2.5 h-2.5 text-amber-600" />
+              </span>
+            </div>
+            <div className="flex justify-between items-center border-t border-dotted border-stone-300 pt-0.5">
+              <span className="text-stone-500 font-semibold">USD/INR</span>
+              <span className="font-bold text-rose-600 flex items-center gap-0.5">
+                ₹84.42 <TrendingDown className="w-2.5 h-2.5 text-rose-600" />
+              </span>
+            </div>
+          </div>
+          <div className="mt-1 text-[7px] text-center text-stone-400 font-mono tracking-tighter">
+            - - - - MARKET DESK - - - -
+          </div>
+        </div>
+
+        {/* Stitched Leather Pocket Sleeve holding the card */}
+        <div className="relative -mt-2.5 rounded-t-lg bg-[#27140B] border-t-2 border-x-2 border-[#C9A04E]/50 px-2.5 py-1 shadow-[0_-3px_8px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center justify-between text-[7px] sm:text-[8px] text-[#E8D4B0] font-sans font-bold uppercase tracking-wider">
+            <span>Market Pocket</span>
+            <span className="text-[#C9A04E]">▲ PULL</span>
+          </div>
+        </div>
+      </div>
+
       {/* Cover Footer & Action */}
       <div className="relative z-10 pt-2 border-t border-white/10 space-y-2">
         <button
@@ -873,53 +1000,77 @@ function CoverBack({ onRestart }: { onRestart: () => void }) {
 }
 
 /* =========================================================================
- * SPREAD 1: TODAY'S EDITION (Chapter 1)
+ * SPREAD 1: TODAY'S EDITION (Chapter 1) - NEWSPAPER SCRAPBOOK
  * ========================================================================= */
 function Spread1Left({ onOpenArticle }: { onOpenArticle?: ((id: string) => void) | undefined }) {
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-[#12304A]/10 pb-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C] font-sans">
-          Chapter 01 · நாளிதழ் பார்வை
-        </span>
-        <span className="text-[10px] text-[#B78B36] font-serif font-bold">Issue #24</span>
-      </div>
+    <div className="relative space-y-3">
+      {/* Scotch tape strip across the top */}
+      <div
+        aria-hidden="true"
+        className="scotch-tape absolute -top-4 left-1/2 -translate-x-1/2 w-24 h-4 z-20 -rotate-1 rounded-xs"
+      />
 
-      <div className="space-y-1.5">
-        <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-[#13865C] border border-emerald-200">
-          தலைப்புச் செய்தி · Lead Story
-        </span>
-        <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#12304A] leading-snug">
-          பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு
-        </h2>
-        <p className="text-[11px] text-[#12304A]/60 font-sans">
-          FMCG sector advertising expenditure rebounds amid festive consumer demand.
-        </p>
-      </div>
+      {/* Vintage Newspaper Clipping Container */}
+      <div className="newspaper-clipping relative p-4 rounded-sm shadow-md">
+        {/* Newspaper Masthead */}
+        <div className="border-b-2 border-stone-800 pb-1.5 mb-2.5 text-center">
+          <div className="flex items-center justify-between text-[8px] font-serif uppercase tracking-widest text-stone-600 border-b border-stone-300 pb-0.5 mb-1">
+            <span>Vol. XXIV · No. 312</span>
+            <span>Chennai Edition · Daily</span>
+            <span>Price: Free Knowledge</span>
+          </div>
+          <h1 className="font-serif font-black text-sm sm:text-base tracking-wider uppercase text-stone-900 leading-none">
+            The Financial Chronicle
+          </h1>
+          <p className="text-[9px] font-serif italic text-stone-600 mt-0.5">
+            மணி பேச்சு சிறப்பு நாளிதழ் பார்வை
+          </p>
+        </div>
 
-      <div className="text-xs sm:text-sm text-[#12304A]/85 font-tamil leading-relaxed space-y-2">
-        <p>
-          <span className="drop-cap-tamil">செ</span>ப்டம்பர் மாதத்துடன் முடிவடைந்த நடப்பு காலாண்டில்,
-          இந்தியாவின் முன்னணி நுகர்பொருள் (FMCG) தயாரிப்பு நிறுவனங்கள் தங்களது விளம்பரச் செலவினங்களை
-          குறிப்பிடத்தக்க அளவில் அதிகரித்துள்ளன.
-        </p>
-        <p className="hidden sm:block">
-          "நிறுவனங்கள் மீண்டும் தங்களது பிராண்டுகளின் தெரிவுநிலையை வலுப்படுத்தத் தொடங்கியிருப்பது
-          உள்நாட்டு பொருளாதாரத்தில் நுகர்வு சுழற்சி வேகம் பிடிப்பதற்கான தெளிவான அறிகுறி," என ஆனந்த்
-          சீனிவாசன் குறிப்பிடுகிறார்.
-        </p>
-      </div>
+        {/* Lead Story */}
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5">
+            <span className="text-[9px] font-sans font-black tracking-wider uppercase bg-stone-900 text-stone-100 px-1.5 py-0.5">
+              LEAD STORY · தலைப்புச் செய்தி
+            </span>
+            <span className="text-[9px] font-mono text-stone-500">2 Mins Read</span>
+          </div>
 
-      <div className="pt-1">
-        <button
-          type="button"
-          data-no-flip="true"
-          onClick={() => onOpenArticle?.("1")}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#13865C] hover:underline font-tamil cursor-pointer"
-        >
-          <span>முழு கட்டுரையை வாசிக்க (Read Article)</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+          <h2 className="text-base sm:text-lg font-bold font-tamil text-stone-950 leading-snug">
+            பொருளாதார சூழல் மேம்பாட்டினால் FMCG துறையில் விளம்பர செலவுகள் அதிகரிப்பு
+          </h2>
+          <p className="text-[10px] text-stone-600 font-sans italic border-b border-stone-300 pb-1.5">
+            FMCG sector advertising expenditure rebounds amid festive consumer demand.
+          </p>
+        </div>
+
+        {/* Body columns with drop cap */}
+        <div className="text-xs text-stone-800 font-tamil leading-relaxed space-y-2 mt-2">
+          <p>
+            <span className="drop-cap-tamil">செ</span>ப்டம்பர் மாதத்துடன் முடிவடைந்த நடப்பு காலாண்டில்,
+            இந்தியாவின் முன்னணி நுகர்பொருள் (FMCG) தயாரிப்பு நிறுவனங்கள் தங்களது விளம்பரச் செலவினங்களை
+            குறிப்பிடத்தக்க அளவில் அதிகரித்துள்ளன.
+          </p>
+          <p className="hidden sm:block text-[11px] text-stone-700 border-l-2 border-stone-400 pl-2 italic">
+            "நிறுவனங்கள் மீண்டும் தங்களது பிராண்டுகளின் தெரிவுநிலையை வலுப்படுத்தத் தொடங்கியிருப்பது
+            உள்நாட்டு நுகர்வு சுழற்சி வேகம் பிடிப்பதற்கான தெளிவான அறிகுறி," என ஆனந்த்
+            சீனிவாசன் குறிப்பிடுகிறார்.
+          </p>
+        </div>
+
+        <div className="pt-2 mt-2 border-t border-dashed border-stone-300 flex items-center justify-between">
+          <button
+            type="button"
+            data-no-flip="true"
+            onClick={() => onOpenArticle?.("1")}
+            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#13865C] hover:underline font-tamil cursor-pointer"
+          >
+            <span>முழு கட்டுரையை வாசிக்க (Read Article)</span>
+            <ArrowRight className="w-3 h-3" />
+          </button>
+          <span className="text-[8px] font-mono text-stone-400">✂ CUT &amp; KEEP</span>
+        </div>
       </div>
     </div>
   );
@@ -927,50 +1078,70 @@ function Spread1Left({ onOpenArticle }: { onOpenArticle?: ((id: string) => void)
 
 function Spread1Right({ onOpenArticle }: { onOpenArticle?: ((id: string) => void) | undefined }) {
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-[#12304A]/10 pb-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#12304A]/70 font-sans">
-          Market Pulse & Headlines
-        </span>
-        <span className="text-[10px] text-[#12304A]/50 font-mono">Delayed Data</span>
-      </div>
+    <div className="relative space-y-3">
+      {/* Scotch tape holding clipping top right */}
+      <div
+        aria-hidden="true"
+        className="scotch-tape absolute -top-3.5 right-6 w-16 h-3.5 z-20 rotate-2 rounded-xs"
+      />
 
-      <div className="space-y-2.5">
-        <div className="p-2.5 rounded-lg bg-black/2 border border-[#12304A]/8">
-          <span className="text-[10px] font-bold text-[#13865C] font-sans">01 · GLOBAL MARKETS</span>
-          <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
+      {/* Newspaper Scrapbook Clippings for Domestic & International News */}
+      <div className="newspaper-clipping relative p-3.5 rounded-sm shadow-md space-y-2.5">
+        <div className="flex items-center justify-between border-b-2 border-stone-800 pb-1">
+          <span className="text-[10px] font-serif font-black uppercase tracking-wider text-stone-900">
+            Domestic &amp; World Dispatches
+          </span>
+          <span className="text-[9px] font-mono text-stone-500">Edition #24</span>
+        </div>
+
+        {/* Clipped News Item 1 */}
+        <div className="p-2 bg-stone-100/80 border-l-2 border-[#13865C] space-y-0.5">
+          <div className="flex items-center justify-between text-[9px] font-mono text-stone-600">
+            <span className="font-bold text-[#13865C]">[NEW YORK · WALL ST]</span>
+            <span>Global</span>
+          </div>
+          <h4 className="font-tamil font-bold text-xs text-stone-900 leading-snug">
             கச்சா எண்ணெய் விலைச் சரிவினால் அமெரிக்க டவ் 1,100 புள்ளிகள் உயர்வு
           </h4>
         </div>
 
-        <div className="p-2.5 rounded-lg bg-black/2 border border-[#12304A]/8">
-          <span className="text-[10px] font-bold text-[#B78B36] font-sans">02 · CORPORATE</span>
-          <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
+        {/* Clipped News Item 2 */}
+        <div className="p-2 bg-stone-100/80 border-l-2 border-[#B78B36] space-y-0.5">
+          <div className="flex items-center justify-between text-[9px] font-mono text-stone-600">
+            <span className="font-bold text-[#B78B36]">[MUMBAI · CORPORATE]</span>
+            <span>Business</span>
+          </div>
+          <h4 className="font-tamil font-bold text-xs text-stone-900 leading-snug">
             டாடா குழுமம்: என். சந்திரசேகரனும் மெஹ்லி மிஸ்திரியும் முக்கிய சந்திப்பு
           </h4>
         </div>
 
-        <div className="p-2.5 rounded-lg bg-black/2 border border-[#12304A]/8">
-          <span className="text-[10px] font-bold text-blue-700 font-sans">03 · RBI POLICY</span>
-          <h4 className="font-tamil font-bold text-xs text-[#12304A] mt-0.5 leading-snug">
+        {/* Clipped News Item 3 */}
+        <div className="p-2 bg-stone-100/80 border-l-2 border-blue-700 space-y-0.5">
+          <div className="flex items-center justify-between text-[9px] font-mono text-stone-600">
+            <span className="font-bold text-blue-800">[NEW DELHI · RBI]</span>
+            <span>Policy</span>
+          </div>
+          <h4 className="font-tamil font-bold text-xs text-stone-900 leading-snug">
             ஆர்பிஐ ரெப்போ வட்டி விகிதம்: வீட்டுக் கடன் வாங்கியவர்களுக்கு எப்போது நிம்மதி?
           </h4>
         </div>
-      </div>
 
-      <div className="p-3 rounded-xl border border-[#B78B36]/30 bg-linear-to-br from-amber-50/40 via-white to-transparent">
-        <div className="flex items-center justify-between text-[11px] font-bold mb-1.5">
-          <span className="text-[#12304A] font-tamil">சந்தை நிலவரம் (Market Snapshot)</span>
-          <span className="text-[10px] text-gray-400 font-mono">*Delayed</span>
-        </div>
-        <div className="grid grid-cols-2 gap-1.5 text-xs font-mono">
-          <div className="flex justify-between p-1.5 rounded bg-white/80 border border-gray-100">
-            <span className="text-gray-600">NIFTY:</span>
-            <span className="font-bold text-emerald-700">24,480 (+0.58%)</span>
+        {/* Market Snippet Taped at bottom */}
+        <div className="relative mt-2 p-2 rounded bg-amber-50/70 border border-amber-200/80 font-mono text-[10px] text-stone-800">
+          <div className="flex items-center justify-between text-[9px] font-bold text-stone-700 mb-1">
+            <span className="font-tamil">சந்தை நிலவரம் (Ticker Scrap)</span>
+            <span className="text-[8px] text-stone-400">*NSE/BSE</span>
           </div>
-          <div className="flex justify-between p-1.5 rounded bg-white/80 border border-gray-100">
-            <span className="text-gray-600">தங்கம் 8g:</span>
-            <span className="font-bold text-amber-700">₹62,480 (+0.68%)</span>
+          <div className="grid grid-cols-2 gap-1.5 text-xs">
+            <div className="flex justify-between bg-white/90 px-1.5 py-0.5 rounded border border-stone-200">
+              <span className="text-stone-500">NIFTY</span>
+              <span className="font-bold text-emerald-700">24,480 ▲</span>
+            </div>
+            <div className="flex justify-between bg-white/90 px-1.5 py-0.5 rounded border border-stone-200">
+              <span className="text-stone-500">GOLD 8g</span>
+              <span className="font-bold text-amber-700">₹62,480 ▲</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1432,57 +1603,89 @@ function Spread5Left() {
 
 function Spread5Right() {
   return (
-    <div className="space-y-3">
+    <div className="relative space-y-3.5">
       <div className="flex items-center justify-between border-b border-[#12304A]/10 pb-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#12304A]/70 font-sans">
-          More Video Lessons
+          ⚡ 60-Sec Financial Shorts
         </span>
-        <span className="text-[10px] text-gray-500 font-sans">Money Pechu</span>
+        <span className="text-[10px] text-[#13865C] font-mono font-bold">@MoneyPechu</span>
       </div>
 
-      <a
-        href="https://www.youtube.com/@MoneyPechu"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-no-flip="true"
-        className="flex gap-2.5 p-2 rounded-xl border border-gray-200 hover:border-[#13865C] transition-colors group cursor-pointer"
-      >
-        <div className="w-20 aspect-video rounded-lg overflow-hidden bg-slate-900 shrink-0 relative">
-          <img
-            src="/site-assets/1f9e2b10df111776.jpg"
-            alt="Thumbnail"
-            className="w-full h-full object-cover object-top"
-          />
-        </div>
-        <div>
-          <h4 className="font-bold text-xs font-tamil text-[#12304A] group-hover:text-[#13865C] leading-snug line-clamp-2">
-            வீட்டுக் கடன் வாங்குபவர்கள் செய்யும் 5 தவறுகள்!
-          </h4>
-          <p className="text-[10px] text-gray-500 mt-0.5 font-sans">312K views</p>
-        </div>
-      </a>
+      <p className="text-[11px] text-[#12304A]/75 font-tamil leading-relaxed">
+        விரைவான 1 நிமிட நிதி ஆலோசனைகள் மற்றும் விளக்கங்கள்:
+      </p>
 
-      <a
-        href="https://www.youtube.com/@MoneyPechu"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-no-flip="true"
-        className="flex gap-2.5 p-2 rounded-xl border border-gray-200 hover:border-[#13865C] transition-colors group cursor-pointer"
-      >
-        <div className="w-20 aspect-video rounded-lg overflow-hidden bg-slate-900 shrink-0 relative">
-          <img
-            src="/site-assets/6f130b9ee27b089d.jpg"
-            alt="Thumbnail"
-            className="w-full h-full object-cover object-top"
-          />
-        </div>
-        <div>
-          <h4 className="font-bold text-xs font-tamil text-[#12304A] group-hover:text-[#13865C] leading-snug line-clamp-2">
-            மாதம் ₹5,000 முதலீட்டில் ₹1 கோடி சாத்தியமா?
+      {/* Tactile Sticky Note 1: Classic Canary Yellow Post-It */}
+      <div className="relative pt-2">
+        {/* Translucent scotch tape across top */}
+        <div
+          aria-hidden="true"
+          className="scotch-tape absolute -top-1 left-1/2 -translate-x-1/2 w-20 h-4 z-20 -rotate-1 rounded-xs"
+        />
+
+        <a
+          href="https://www.youtube.com/@MoneyPechu/shorts"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-no-flip="true"
+          className="block -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-200 bg-[#FEF08A] text-[#713F12] p-3 rounded-xs shadow-md hover:shadow-xl border border-yellow-300/80 group cursor-pointer"
+        >
+          <div className="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider font-bold text-amber-900/70 border-b border-amber-400/50 pb-1 mb-1.5">
+            <span className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+              SHORT #1 · 60s
+            </span>
+            <ExternalLink className="w-3 h-3 text-amber-800" />
+          </div>
+          <h4 className="font-bold text-xs sm:text-sm font-tamil text-stone-900 group-hover:text-amber-950 leading-snug">
+            📌 வீட்டுக் கடன் வாங்குபவர்கள் செய்யும் 5 தவறுகள்!
           </h4>
-          <p className="text-[10px] text-gray-500 mt-0.5 font-sans">480K views</p>
-        </div>
-      </a>
+          <div className="mt-2 flex items-center justify-between text-[10px] font-sans text-stone-700">
+            <span className="bg-white/70 px-1.5 py-0.5 rounded font-mono font-bold text-[9px]">
+              ▶ 312K Views
+            </span>
+            <span className="font-tamil font-bold text-red-700 group-hover:underline">
+              Shorts காண &rarr;
+            </span>
+          </div>
+        </a>
+      </div>
+
+      {/* Tactile Sticky Note 2: Pastel Mint Post-It */}
+      <div className="relative pt-2">
+        {/* Translucent scotch tape across top */}
+        <div
+          aria-hidden="true"
+          className="scotch-tape absolute -top-1 left-1/2 -translate-x-1/2 w-20 h-4 z-20 rotate-1 rounded-xs"
+        />
+
+        <a
+          href="https://www.youtube.com/@MoneyPechu/shorts"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-no-flip="true"
+          className="block rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-200 bg-[#D1FAE5] text-[#064E3B] p-3 rounded-xs shadow-md hover:shadow-xl border border-emerald-300/80 group cursor-pointer"
+        >
+          <div className="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider font-bold text-emerald-900/70 border-b border-emerald-400/50 pb-1 mb-1.5">
+            <span className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+              SHORT #2 · 45s
+            </span>
+            <ExternalLink className="w-3 h-3 text-emerald-800" />
+          </div>
+          <h4 className="font-bold text-xs sm:text-sm font-tamil text-stone-900 group-hover:text-emerald-950 leading-snug">
+            💡 மாதம் ₹5,000 முதலீட்டில் ₹1 கோடி சாத்தியமா?
+          </h4>
+          <div className="mt-2 flex items-center justify-between text-[10px] font-sans text-stone-700">
+            <span className="bg-white/70 px-1.5 py-0.5 rounded font-mono font-bold text-[9px]">
+              ▶ 480K Views
+            </span>
+            <span className="font-tamil font-bold text-emerald-800 group-hover:underline">
+              Shorts காண &rarr;
+            </span>
+          </div>
+        </a>
+      </div>
     </div>
   );
 }
@@ -1548,35 +1751,72 @@ function Spread6Left() {
 
 function Spread6Right() {
   return (
-    <div className="space-y-3.5">
+    <div className="relative space-y-3.5">
       <div className="flex items-center justify-between border-b border-[#12304A]/10 pb-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#12304A]/70 font-sans">
-          Newsletter & Links
+          Premium Editorial Gate
         </span>
-        <span className="text-[10px] text-[#13865C] font-bold">Stay Connected</span>
+        <span className="text-[10px] text-[#B78B36] font-serif font-bold">VIP Members</span>
       </div>
 
-      <div className="p-3.5 rounded-xl bg-linear-to-br from-emerald-50/50 via-white to-transparent border border-emerald-200 space-y-1.5">
-        <h4 className="font-bold text-xs text-[#12304A] font-tamil">
-          வாராந்திர நிதி மடல்கள் (Weekly Dispatch):
-        </h4>
-        <p className="text-[11px] text-gray-600 font-tamil leading-relaxed">
-          பங்குச் சந்தை சுருக்கம் மற்றும் புதிய கட்டுரைகளை மின்னஞ்சலில் இலவசமாகப் பெறுங்கள்.
-        </p>
-        <Link
-          to="/pricing"
-          data-no-flip="true"
-          className="inline-block text-xs font-bold text-[#13865C] hover:underline font-tamil mt-1"
-        >
-          <span>சந்தாதாரராக இணைய (Join Readers) &rarr;</span>
-        </Link>
+      {/* Realistic Vintage Paper Sealed Envelope */}
+      <div
+        className="vintage-envelope relative p-4 rounded-md overflow-hidden text-center shadow-lg group hover:shadow-2xl transition-all duration-300 border border-[#CEBCA2]"
+        data-no-flip="true"
+      >
+        {/* Envelope Top Triangular Flap with Fold Crease */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-0 right-0 h-10 bg-[#DFCBB0] [clip-path:polygon(0_0,100%_0,50%_100%)] shadow-md pointer-events-none"
+        />
+
+        {/* Realistic Red Circular Wax Seal in the Center */}
+        <div className="relative z-10 flex justify-center -mt-1 mb-2">
+          <div
+            aria-hidden="true"
+            className="w-10 h-10 rounded-full book-wax-seal flex items-center justify-center -rotate-6 shadow-xl border border-red-950/50 group-hover:scale-110 transition-transform cursor-pointer"
+            title="Red Wax Seal · A.S. முத்திரை"
+          >
+            <span className="font-serif italic font-black text-[10px] text-[#FBE3D0] drop-shadow-sm">
+              A.S.
+            </span>
+          </div>
+        </div>
+
+        {/* Envelope Content */}
+        <div className="relative z-10 space-y-1.5 pt-1">
+          <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold tracking-widest text-[#854D0E] uppercase bg-amber-100/80 px-2 py-0.5 rounded border border-amber-300/60">
+            <Lock className="w-2.5 h-2.5" />
+            CONFIDENTIAL · முத்திரையிடப்பட்ட மடல்
+          </span>
+
+          <h4 className="font-bold text-xs sm:text-sm text-[#1C1917] font-tamil leading-snug">
+            ஆனந்த் சீனிவாசனின் பிரத்யேக போர்ட்ஃபோலியோ &amp; மாதாந்திர சந்தை பார்வைகள்
+          </h4>
+
+          <p className="text-[10px] text-stone-600 font-tamil leading-relaxed">
+            பங்குச் சந்தை சுருக்கம், விஐபி வாராந்திர மடல்கள் மற்றும் பிரத்யேக பகுப்பாய்வுகள்.
+          </p>
+
+          <div className="pt-2">
+            <Link
+              to="/pricing"
+              data-no-flip="true"
+              className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-linear-to-r from-[#13865C] to-[#0F6F4C] text-white text-xs font-bold font-tamil hover:shadow-md hover:scale-[1.02] active:scale-95 transition-all shadow-xs cursor-pointer border-t border-emerald-300/60"
+            >
+              <Mail className="w-3.5 h-3.5 text-emerald-200" />
+              <span>முத்திரையைத் திறந்து பார்க்க (Unlock Premium) ✦</span>
+            </Link>
+          </div>
+        </div>
       </div>
 
-      <div className="pt-2 border-t border-gray-100 grid grid-cols-2 gap-1.5 text-xs font-tamil text-gray-700">
-        <Link to="/national-news" className="hover:text-[#13865C]">
+      {/* Auxiliary Dispatches */}
+      <div className="pt-1 border-t border-gray-100 flex items-center justify-between text-[11px] font-tamil text-stone-600">
+        <Link to="/national-news" data-no-flip="true" className="hover:text-[#13865C]">
           • உள்நாட்டு செய்திகள்
         </Link>
-        <Link to="/international-news" className="hover:text-[#13865C]">
+        <Link to="/international-news" data-no-flip="true" className="hover:text-[#13865C]">
           • சர்வதேச வணிகம்
         </Link>
       </div>

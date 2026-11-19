@@ -536,5 +536,37 @@ body {
   color: #B78B36;
 }
 
+/* Tactile Skeuomorphic Physical Journal Accents */
+.scotch-tape {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 0 2px rgba(255, 255, 255, 0.85);
+  border-left: 1px dashed rgba(0, 0, 0, 0.15);
+  border-right: 1px dashed rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(1.5px);
+}
+
+.receipt-slip {
+  background: #FAF8F2;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #E4DDD0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.newspaper-clipping {
+  background-color: #F5EFE6;
+  border: 1px solid #D8CEBD;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.08), -1px 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.vintage-envelope {
+  background: #E8D9C0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14), inset 0 0 20px rgba(120, 80, 40, 0.08);
+  border: 1px solid #CEBCA2;
+}
+
+.cardboard-tab {
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
 
 
