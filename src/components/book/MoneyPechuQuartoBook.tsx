@@ -644,56 +644,86 @@ export function MoneyPechuQuartoBook({
           })}
         </div>
 
-        {/* Bottom Turn Controls */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 w-full max-w-4xl">
+        {/* Sticky Frosted-Glass Bottom Navigation Bar */}
+        <div className="sticky bottom-4 z-40 mt-6 mx-auto w-full max-w-4xl p-2.5 sm:px-5 rounded-2xl bg-white/85 backdrop-blur-md border border-[#12304A]/15 shadow-xl flex flex-wrap items-center justify-between gap-2.5">
+          {/* Previous Board Button */}
           <button
             type="button"
             onClick={() => turnToSheet(currentSheet - 1)}
             disabled={currentSheet <= 0 || isDragging}
             className={cn(
-              "inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#12304A]/20 bg-[#FFFEFA] text-xs font-bold font-tamil transition-all shadow-2xs",
+              "group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#12304A]/15 bg-white text-xs font-bold font-tamil transition-all shadow-2xs",
               currentSheet <= 0 || isDragging
-                ? "opacity-35 cursor-not-allowed"
-                : "hover:bg-white hover:border-[#12304A] cursor-pointer"
+                ? "opacity-30 cursor-not-allowed"
+                : "hover:bg-[#13865C] hover:text-white hover:border-[#13865C] cursor-pointer"
             )}
+            title="Previous Board"
           >
-            <ChevronLeft className="w-4 h-4 text-[#13865C]" />
-            <span>முந்தைய பக்கம் (Previous Board)</span>
+            <ChevronLeft className="w-4 h-4 text-[#13865C] group-hover:text-white transition-colors" />
+            <span className="hidden sm:inline">&lt; Previous Board</span>
+            <span className="sm:hidden">&lt; முந்தைய</span>
           </button>
 
-          {/* Current Sheet Tracker */}
-          <div className="flex items-center gap-2 text-xs font-bold font-tamil text-[#12304A]">
-            <span>
+          {/* Center Navigation & Front Cover Quick-Jump Button */}
+          <div className="flex items-center gap-1.5 sm:gap-3 text-xs font-bold font-tamil text-[#12304A]">
+            <button
+              type="button"
+              onClick={() => turnToSheet(0)}
+              className={cn(
+                "px-2.5 py-1 rounded-lg transition-all cursor-pointer text-xs font-mono border",
+                currentSheet === 0
+                  ? "bg-[#12304A] text-white border-[#12304A] shadow-xs"
+                  : "bg-black/5 hover:bg-black/10 border-transparent text-[#12304A]"
+              )}
+              title="Return to Front Cover"
+            >
+              Front Cover (அட்டை)
+            </button>
+            <span className="text-[#12304A]/30">•</span>
+            <span className="font-mono text-[11px] text-[#13865C] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
               {currentSheet === 0
-                ? "முகப்பு அட்டை (Front Cover)"
+                ? "Front Cover"
                 : currentSheet >= totalSheets
-                ? "பின் அட்டை (Back Cover)"
-                : `அத்தியாயம் ${currentSheet} / ${totalSheets - 1}`}
+                ? "Back Cover"
+                : `Board ${currentSheet} of 6`}
             </span>
             {currentSheet > 0 && currentSheet < totalSheets && (
-              <>
-                <span className="text-[#12304A]/30">•</span>
-                <span className="text-[#13865C]">
-                  {chapters.find((c) => c.sheet === currentSheet)?.titleTa}
-                </span>
-              </>
+              <span className="hidden md:inline text-xs text-[#12304A]/70 font-tamil font-semibold">
+                ({chapters.find((c) => c.sheet === currentSheet)?.titleTa})
+              </span>
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => turnToSheet(currentSheet + 1)}
-            disabled={currentSheet >= totalSheets || isDragging}
-            className={cn(
-              "inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#12304A]/20 bg-[#FFFEFA] text-xs font-bold font-tamil transition-all shadow-2xs",
-              currentSheet >= totalSheets || isDragging
-                ? "opacity-35 cursor-not-allowed"
-                : "hover:bg-white hover:border-[#12304A] cursor-pointer"
+          {/* Right Section: Standard View & Next Board */}
+          <div className="flex items-center gap-2">
+            {onSwitchToStandard && (
+              <button
+                type="button"
+                onClick={onSwitchToStandard}
+                className="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[11px] font-bold font-tamil text-[#12304A] shadow-2xs transition-all cursor-pointer"
+                title="Switch to Standard Scrolling Website"
+              >
+                <span>வழக்கமான பார்வை (Standard View)</span>
+              </button>
             )}
-          >
-            <span>அடுத்த பக்கம் (Next Board)</span>
-            <ChevronRight className="w-4 h-4 text-[#13865C]" />
-          </button>
+
+            <button
+              type="button"
+              onClick={() => turnToSheet(currentSheet + 1)}
+              disabled={currentSheet >= totalSheets || isDragging}
+              className={cn(
+                "group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#12304A]/15 bg-white text-xs font-bold font-tamil transition-all shadow-2xs",
+                currentSheet >= totalSheets || isDragging
+                  ? "opacity-30 cursor-not-allowed"
+                  : "hover:bg-[#13865C] hover:text-white hover:border-[#13865C] cursor-pointer"
+              )}
+              title="Next Board"
+            >
+              <span className="hidden sm:inline">Next Board &gt;</span>
+              <span className="sm:hidden">அடுத்த &gt;</span>
+              <ChevronRight className="w-4 h-4 text-[#13865C] group-hover:text-white transition-colors" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -729,8 +759,13 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
         <span key={pos} aria-hidden="true" className={`absolute ${pos} w-7 h-7 border-t-2 border-l-2 border-[#C9A04E] rounded-tl-md opacity-80 pointer-events-none`} />
       ))}
       {/* Wax seal */}
-      <div aria-hidden="true" className="absolute top-[44%] right-5 z-10 w-12 h-12 rounded-full book-wax-seal flex items-center justify-center -rotate-12">
-        <span className="font-display italic text-[11px] text-[#FBE3D0]/90 leading-none">A.S.</span>
+      <div
+        aria-hidden="true"
+        className="absolute top-[44%] right-5 z-20 w-13 h-13 rounded-full book-wax-seal flex items-center justify-center -rotate-12 shadow-xl border border-red-950/40"
+      >
+        <span className="font-serif italic font-black text-xs text-[#FBE3D0] drop-shadow-sm tracking-wider">
+          A.S.
+        </span>
       </div>
       {/* Gold Ribbon bookmark */}
       <div
@@ -738,9 +773,9 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
         className="absolute top-0 right-8 w-5 h-24 bg-[#B78B36] shadow-md z-10 book-ribbon [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]"
       />
 
-      {/* Gold Foil Border Frame */}
-      <div className="absolute inset-4 rounded-r-xl border border-[#B78B36]/50 pointer-events-none" />
-      <div className="absolute inset-5 rounded-r-lg border border-[#B78B36]/20 pointer-events-none" />
+      {/* Classic Double-Border Framing */}
+      <div className="absolute inset-4 rounded-r-xl border border-[#B78B36]/60 pointer-events-none" />
+      <div className="absolute inset-5 rounded-r-lg border border-[#B78B36]/30 pointer-events-none" />
 
       {/* Cover Header */}
       <div className="relative z-10 pt-2">
@@ -778,17 +813,16 @@ function CoverFront({ onOpen }: { onOpen: () => void }) {
           type="button"
           onClick={onOpen}
           data-no-flip="true"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#13865C] text-white text-xs font-bold font-tamil hover:bg-[#0F6F4C] transition-all shadow-md cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-[#13865C] via-[#10B981] to-[#0F6F4C] text-white text-xs sm:text-sm font-extrabold font-tamil hover:shadow-lg hover:scale-105 active:scale-95 transition-all shadow-md cursor-pointer border-t border-emerald-300/60"
         >
           <BookOpen className="w-4 h-4 text-emerald-200" />
-          <span>வாசிக்கத் தொடங்குங்கள் (Open)</span>
-          <ArrowRight className="w-3.5 h-3.5 text-emerald-200" />
+          <span>வாசிக்கத் தொடங்குங்கள் (Open) -&gt;</span>
         </button>
         <p className="font-hand text-sm text-[#E9D3A1]/90 -rotate-2">
           அன்புடன், ஆனந்த் சீனிவாசன்
         </p>
         <p className="text-[10px] text-slate-400 font-sans">
-          Edited by Anand Srinivasan & Editorial Desk
+          Edited by Anand Srinivasan &amp; Editorial Desk
         </p>
       </div>
     </div>
