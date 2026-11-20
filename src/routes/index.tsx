@@ -37,6 +37,8 @@ import { HeroBullBear3D } from "@/components/brand/HeroBullBear3D";
 import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthHeroCard";
 import { SpotlightSearchModal } from "@/components/brand/SpotlightSearchModal";
 import { ReelipseOrbitHero } from "@/components/brand/ReelipseOrbitHero";
+import { FloatingHeroReelipse } from "@/components/brand/FloatingHeroReelipse";
+import { ContentCarouselSection } from "@/components/brand/ContentCarouselSection";
 import { FinancialAIToolsSuite } from "@/components/brand/FinancialAIToolsSuite";
 import { MarketInfoModal } from "@/components/brand/MarketInfoModal";
 import { VideoPreviewModal, type VideoData } from "@/components/brand/VideoPreviewModal";
@@ -166,16 +168,34 @@ export function IndexPage() {
       <LiveMarketBar onOpenMarketModal={() => setMarketModalOpen(true)} />
 
       <main>
-        {/* 3. Reelipse-Style 3D Spatial Orbit Hero + Spotlight Search Command Bar */}
-        <ReelipseOrbitHero
+        {/* 3. Reelipse-Style Floating Layered Hero Experience with Parallax & Search Command */}
+        <FloatingHeroReelipse
           onOpenSearch={() => setSearchOpen(true)}
-          onOpenBookView={() => setViewMode("book")}
-          onOpenArticleById={(id) => {
-            const found = articlesData.find((a) => a.id === id);
-            if (found) setSelectedArticle(found);
-          }}
           onOpenMarketModal={() => setMarketModalOpen(true)}
+          onOpenVideoModal={() => {
+            const firstVideo: VideoData = {
+              id: "v1",
+              titleTa: "2026-ல் தங்கம் வாங்கலாமா? விலை குறையுமா அல்லது கூடுமா? முழு உண்மை!",
+              titleEn: "Gold Price Forecast 2026: Buying Guide",
+              duration: "18:42",
+              views: "248K views",
+              channel: "Money Pechu Tamil",
+              thumbnail: "/site-assets/4a1614f8ea559a40.webp",
+              url: "https://www.youtube.com/@MoneyPechu",
+            };
+            setSelectedVideo(firstVideo);
+          }}
+          onExploreClick={() => {
+            const el = document.getElementById("trending-carousel");
+            el?.scrollIntoView({ behavior: "smooth" });
+          }}
+          onOpenBookView={() => setViewMode("book")}
         />
+
+        {/* 4. Reelipse-Style Horizontal Interactive Content Carousel */}
+        <div id="trending-carousel">
+          <ContentCarouselSection onSelectArticle={(a) => setSelectedArticle(a)} />
+        </div>
 
         {/* 4. Interactive Wealth Studio: SIP Compounding, 24K Gold & Stock Analysis */}
         <section className="py-12 sm:py-16 bg-[#F9F9F9] border-b border-[#E5E5DF]">
