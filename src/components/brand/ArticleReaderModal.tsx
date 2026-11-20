@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowLeft, Bookmark, Check, Copy, Heart, MessageSquare, Share2, Sparkles, Twitter } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { articlesData } from "@/data/articles";

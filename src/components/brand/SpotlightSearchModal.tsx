@@ -93,8 +93,8 @@ export function SpotlightSearchModal({
     ? booksData.filter(
         (b) =>
           b.title.toLowerCase().includes(q) ||
-          b.titleEn.toLowerCase().includes(q) ||
-          b.tagline.toLowerCase().includes(q)
+          (b.titleTa && b.titleTa.toLowerCase().includes(q)) ||
+          b.description.toLowerCase().includes(q)
       )
     : booksData.slice(0, 2);
 
@@ -295,7 +295,7 @@ export function SpotlightSearchModal({
                     className="flex items-center gap-3 p-3 rounded-2xl border border-[#E5EDE7] bg-[#F8FAF8] hover:border-[#16A34A] transition-colors cursor-pointer group"
                   >
                     <img
-                      src={b.coverImage}
+                      src={b.image}
                       alt={b.title}
                       className="w-10 h-14 object-cover rounded-lg shadow-xs shrink-0"
                     />
@@ -307,7 +307,7 @@ export function SpotlightSearchModal({
                         {b.title}
                       </h5>
                       <p className="text-[11px] font-mono font-bold text-[#16A34A] mt-0.5">
-                        {b.price}
+                        ₹{b.price}
                       </p>
                     </div>
                   </div>

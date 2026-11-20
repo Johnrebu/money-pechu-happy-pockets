@@ -385,6 +385,7 @@ export function FinancialAIToolsSuite() {
               {/* Definition Box */}
               {(() => {
                 const term = glossaryItems.find((t) => t.id === selectedTerm) || glossaryItems[0];
+                if (!term) return null;
                 return (
                   <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
                     <h4 className="text-sm font-bold font-tamil text-stone-900">
