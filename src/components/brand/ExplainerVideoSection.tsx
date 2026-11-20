@@ -2,7 +2,7 @@ import React from "react";
 import { PlayCircle, Youtube, Clock, Eye, ArrowRight, Sparkles } from "lucide-react";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
 
-interface VideoCard {
+export interface VideoCard {
   id: string;
   titleTa: string;
   titleEn: string;
@@ -11,6 +11,7 @@ interface VideoCard {
   channel: string;
   thumbnail: string;
   url: string;
+  embedId?: string;
 }
 
 const videos: VideoCard[] = [
@@ -46,21 +47,25 @@ const videos: VideoCard[] = [
   },
 ];
 
-export function ExplainerVideoSection() {
+interface ExplainerVideoSectionProps {
+  onSelectVideo?: (video: VideoCard) => void;
+}
+
+export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionProps = {}) {
   return (
-    <section className="bg-slate-50/60 border-y border-[#E5E5DF] py-16">
+    <section className="bg-[#F8FAF8] border-y border-[#E5EDE7] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold border border-rose-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0FDF4] text-[#15803D] text-xs font-bold border border-[#22C55E]/30">
               <Youtube className="w-3.5 h-3.5 text-rose-600" />
               <span>காணொளி விளக்கங்கள் • Video Masterclasses</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#26352D] mt-3">
               பார்த்து கற்றுக்கொள்ளுங்கள்: ஆனந்த் சீனிவாசன் வீடியோக்கள்
             </h2>
-            <p className="text-gray-600 font-tamil mt-2 text-base">
+            <p className="text-[#64748B] font-tamil mt-2 text-base">
               எளிய உதாரணங்கள் மற்றும் நிஜ வாழ்க்கைக் கதைகள் மூலம் சிக்கலான நிதி விஷயங்களை அறிந்து
               கொள்ளுங்கள்.
             </p>
@@ -70,7 +75,7 @@ export function ExplainerVideoSection() {
             href="https://www.youtube.com/@MoneyPechu"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors shadow-sm w-fit"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] text-white text-xs font-bold hover:bg-[#15803D] transition-colors shadow-sm w-fit"
           >
             <Youtube className="w-4 h-4" />
             <span>YouTube சேனலை சப்ஸ்கிரைப் செய்ய</span>
@@ -84,16 +89,25 @@ export function ExplainerVideoSection() {
               key={vid.id}
               maxTilt={7}
               scaleOnHover={1.02}
-              glowColor="rgba(225, 29, 72, 0.12)"
-              className="flex flex-col justify-between rounded-2xl bg-white border border-[#E5E5DF] p-4 shadow-sm hover:shadow-xl transition-all"
+              glowColor="rgba(22, 163, 74, 0.12)"
+              className="flex flex-col justify-between rounded-2xl bg-white border border-[#E5EDE7] p-4 shadow-sm hover:shadow-xl transition-all"
             >
               <div>
                 {/* Video Thumbnail with Play Button */}
-                <a
-                  href={vid.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative block aspect-video rounded-xl overflow-hidden bg-slate-100 mb-4"
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    if (onSelectVideo) onSelectVideo(vid);
+                    else window.open(vid.url, "_blank");
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      if (onSelectVideo) onSelectVideo(vid);
+                      else window.open(vid.url, "_blank");
+                    }
+                  }}
+                  className="group relative block aspect-video rounded-xl overflow-hidden bg-slate-100 mb-4 cursor-pointer focus:outline-hidden"
                 >
                   <img
                     src={vid.thumbnail}
@@ -104,19 +118,19 @@ export function ExplainerVideoSection() {
                     }}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-slate-800/10 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[#26352D]/15 group-hover:bg-[#26352D]/5 transition-colors flex items-center justify-center">
                     <div className="w-13 h-13 rounded-full bg-white/95 text-rose-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                       <PlayCircle className="w-7 h-7 fill-rose-600 text-white" />
                     </div>
                   </div>
                   {/* Duration Badge */}
-                  <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-slate-800/85 text-white font-mono text-[11px] font-bold">
+                  <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-slate-900/85 text-white font-mono text-[11px] font-bold">
                     {vid.duration}
                   </span>
-                </a>
+                </div>
 
                 {/* Video Meta */}
-                <div className="flex items-center justify-between text-[11px] text-gray-500 font-semibold mb-2">
+                <div className="flex items-center justify-between text-[11px] text-[#64748B] font-semibold mb-2">
                   <span className="text-rose-600 font-tamil font-bold">{vid.channel}</span>
                   <span className="flex items-center gap-1">
                     <Eye className="w-3.5 h-3.5 text-gray-400" />
@@ -125,24 +139,38 @@ export function ExplainerVideoSection() {
                 </div>
 
                 {/* Headline */}
-                <h3 className="text-base font-bold font-tamil text-[#1E293B] leading-snug line-clamp-2 hover:text-[#39B54A] transition-colors">
-                  <a href={vid.url} target="_blank" rel="noopener noreferrer">
-                    {vid.titleTa}
-                  </a>
+                <h3
+                  onClick={() => {
+                    if (onSelectVideo) onSelectVideo(vid);
+                    else window.open(vid.url, "_blank");
+                  }}
+                  className="text-base font-bold font-tamil text-[#26352D] leading-snug line-clamp-2 hover:text-[#16A34A] transition-colors cursor-pointer"
+                >
+                  {vid.titleTa}
                 </h3>
-                <p className="text-[11px] text-gray-400 font-sans mt-0.5">{vid.titleEn}</p>
+                <p className="text-[11px] text-[#64748B] font-sans mt-0.5">{vid.titleEn}</p>
               </div>
 
               {/* Watch Now Link */}
-              <div className="mt-5 pt-3 border-t border-gray-100">
+              <div className="mt-5 pt-3 border-t border-[#E5EDE7] flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onSelectVideo) onSelectVideo(vid);
+                    else window.open(vid.url, "_blank");
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16A34A] hover:text-[#15803D] transition-colors font-tamil cursor-pointer"
+                >
+                  <span>முன்னோட்டம் (Preview Video)</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
                 <a
                   href={vid.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 hover:text-rose-700 transition-colors font-tamil"
+                  className="text-[11px] font-mono text-[#64748B] hover:text-rose-600 transition-colors"
                 >
-                  <span>வீடியோவை பார்க்க (Watch on YouTube)</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  YouTube ↗
                 </a>
               </div>
             </TiltCard3D>

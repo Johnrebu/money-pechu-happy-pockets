@@ -14,6 +14,17 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
   const [fontSize, setFontSize] = useState<"sm" | "base" | "lg">("base");
   const [liked, setLiked] = useState(false);
 
+  // Keyboard Escape listener
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && article) {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [article, onClose]);
+
   if (!article) return null;
 
   const handleCopyLink = () => {
@@ -29,17 +40,25 @@ export function ArticleReaderModal({ article, onClose }: ArticleReaderModalProps
     .slice(0, 3);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-800/40 backdrop-blur-md flex justify-center p-0 sm:p-4 md:p-6 animate-in fade-in duration-200">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Article Preview"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#26352D]/40 backdrop-blur-sm flex justify-center p-0 sm:p-4 md:p-6 animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
-        className="relative w-full max-w-4xl bg-background border border-border shadow-2xl flex flex-col min-h-screen sm:min-h-0 sm:my-auto overflow-hidden"
+        className="relative w-full max-w-4xl bg-white border border-[#E5EDE7] rounded-none sm:rounded-3xl shadow-2xl flex flex-col min-h-screen sm:min-h-0 sm:my-auto overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Top Action Bar */}
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/95 backdrop-blur px-4 py-3">
+        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5EDE7] bg-white/95 backdrop-blur px-4 py-3">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#64748B] hover:text-[#26352D] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>செய்திகளுக்குத் திரும்புக (Back)</span>

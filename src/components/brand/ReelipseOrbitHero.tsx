@@ -18,12 +18,14 @@ interface ReelipseOrbitHeroProps {
   onOpenSearch: () => void;
   onOpenBookView: () => void;
   onOpenArticleById?: (id: string) => void;
+  onOpenMarketModal?: () => void;
 }
 
 export function ReelipseOrbitHero({
   onOpenSearch,
   onOpenBookView,
   onOpenArticleById,
+  onOpenMarketModal,
 }: ReelipseOrbitHeroProps) {
   const [activeOrbitCard, setActiveOrbitCard] = useState<number>(0);
 
@@ -33,8 +35,8 @@ export function ReelipseOrbitHero({
       titleTa: "3D குவார்ட்டோ நிதி நாளிதழ்",
       titleEn: "3D Quarto Journal Edition",
       tag: "Interactive 3D",
-      color: "border-[#B78B36]",
-      bg: "bg-linear-to-br from-[#3B1F14] to-[#1E110A] text-white",
+      color: "border-[#16A34A]",
+      bg: "bg-linear-to-br from-[#15803D] to-[#16A34A] text-white",
       badge: "⭐ 3D Flipbook",
       action: onOpenBookView,
       actionText: "புத்தகத்தை திறக்க (Open Book)",
@@ -46,13 +48,13 @@ export function ReelipseOrbitHero({
       titleTa: "நேரலை சந்தை நிலவரம்",
       titleEn: "Live Market Pulse",
       tag: "NSE / BSE / MCX",
-      color: "border-emerald-300",
-      bg: "bg-linear-to-br from-[#FAF8F2] via-white to-emerald-50/40 text-[#12304A]",
-      badge: "LIVE 24,180 ▲",
-      action: () => onOpenArticleById?.("1"),
-      actionText: "சந்தை பார்வை (Market Desk)",
+      color: "border-[#22C55E]",
+      bg: "bg-linear-to-br from-[#F8FAF8] via-white to-[#F0FDF4] text-[#26352D]",
+      badge: "LIVE 24,480 ▲",
+      action: onOpenMarketModal || (() => onOpenArticleById?.("1")),
+      actionText: "முழு சந்தை விபரம் (Market Info)",
       icon: TrendingUp,
-      desc: "NIFTY, SENSEX மற்றும் 24K தங்கம் ₹78,450.",
+      desc: "NIFTY, SENSEX மற்றும் 24K தங்கம் ₹62,480.",
     },
     {
       id: "sip",

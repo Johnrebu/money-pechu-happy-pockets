@@ -38,6 +38,8 @@ import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthH
 import { SpotlightSearchModal } from "@/components/brand/SpotlightSearchModal";
 import { ReelipseOrbitHero } from "@/components/brand/ReelipseOrbitHero";
 import { FinancialAIToolsSuite } from "@/components/brand/FinancialAIToolsSuite";
+import { MarketInfoModal } from "@/components/brand/MarketInfoModal";
+import { VideoPreviewModal, type VideoData } from "@/components/brand/VideoPreviewModal";
 import { articlesData, type Article } from "@/data/articles";
 import { booksData } from "@/data/books";
 import { cn } from "@/lib/utils";
@@ -68,6 +70,8 @@ export function IndexPage() {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [marketModalOpen, setMarketModalOpen] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState<VideoData | null>(null);
 
   // Global keyboard shortcut: Press "/" or "Cmd+K" / "Ctrl+K" to open Spotlight Search
   useEffect(() => {
@@ -159,7 +163,7 @@ export function IndexPage() {
       />
 
       {/* 2. Live Market Ticker with NIFTY, SENSEX, USD/INR, Gold, Bitcoin, and Top Movers */}
-      <LiveMarketBar />
+      <LiveMarketBar onOpenMarketModal={() => setMarketModalOpen(true)} />
 
       <main>
         {/* 3. Reelipse-Style 3D Spatial Orbit Hero + Spotlight Search Command Bar */}
@@ -170,6 +174,7 @@ export function IndexPage() {
             const found = articlesData.find((a) => a.id === id);
             if (found) setSelectedArticle(found);
           }}
+          onOpenMarketModal={() => setMarketModalOpen(true)}
         />
 
         {/* 4. Interactive Wealth Studio: SIP Compounding, 24K Gold & Stock Analysis */}
@@ -385,7 +390,7 @@ export function IndexPage() {
         <MarketInsightsSection />
 
         {/* 9. Video Explainer Masterclasses Section */}
-        <ExplainerVideoSection />
+        <ExplainerVideoSection onSelectVideo={(v) => setSelectedVideo(v)} />
 
         {/* 10. Horizontal Scrolling Curated Learning Series */}
         <FeaturedGuidesHorizontal />
@@ -429,6 +434,18 @@ export function IndexPage() {
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectArticle={(a) => setSelectedArticle(a)}
+      />
+
+      {/* Reelipse-Style Market Information Modal */}
+      <MarketInfoModal
+        isOpen={marketModalOpen}
+        onClose={() => setMarketModalOpen(false)}
+      />
+
+      {/* Reelipse-Style Video Preview Modal */}
+      <VideoPreviewModal
+        video={selectedVideo}
+        onClose={() => setSelectedVideo(null)}
       />
 
       {/* 14. Modern Light Footer */}
