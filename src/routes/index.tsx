@@ -66,7 +66,7 @@ export const Route = createFileRoute("/")({
 });
 
 export function IndexPage() {
-  const [viewMode, setViewMode] = useState<"book" | "standard">("book");
+  const [viewMode, setViewMode] = useState<"book" | "standard">("standard");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchOpen, setSearchOpen] = useState(false);

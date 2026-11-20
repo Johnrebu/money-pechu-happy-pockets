@@ -35,7 +35,6 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
     { href: "/archives", labelTa: "கற்றல்", labelEn: "Learning" },
     { href: "/books", labelTa: "நூல்கள் & கருவிகள்", labelEn: "Tools & Books" },
     { href: "/youtube-channels", labelTa: "வீடியோ", labelEn: "Videos" },
-    { href: "/reelipse", labelTa: "🎬 Reelipse", labelEn: "🎬 Reelipse" },
     { href: "/premium", labelTa: "பிரீமியம்", labelEn: "About & Premium" },
   ];
 
