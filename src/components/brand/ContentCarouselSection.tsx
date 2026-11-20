@@ -115,7 +115,7 @@ export function ContentCarouselSection({ onSelectArticle }: ContentCarouselSecti
             <div
               key={article.id}
               onClick={() => onSelectArticle(article)}
-              className="group shrink-0 w-[300px] sm:w-[350px] snap-start rounded-3xl border border-[#E5EDE7] bg-white p-5 shadow-sm hover:shadow-xl hover:border-[#16A34A]/50 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+              className="group shrink-0 w-75 sm:w-87.5 snap-start rounded-3xl border border-[#E5EDE7] bg-white p-5 shadow-sm hover:shadow-xl hover:border-[#16A34A]/50 transition-all duration-300 cursor-pointer flex flex-col justify-between"
             >
               <div>
                 {/* Image Banner with Zoom */}

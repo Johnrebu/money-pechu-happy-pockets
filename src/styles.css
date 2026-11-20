@@ -611,10 +611,18 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+  width: 0px;
+  height: 0px;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@supports (scrollbar-width: none) {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+@supports (-ms-overflow-style: none) {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+  }
 }
 
 
