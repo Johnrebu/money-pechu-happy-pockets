@@ -17,6 +17,7 @@ import { Route as NationalNewsRouteImport } from './routes/national-news'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ReelipseRouteImport } from './routes/reelipse'
 import { Route as YoutubeChannelsRouteImport } from './routes/youtube-channels'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReelipseRoute = ReelipseRouteImport.update({
+  id: '/reelipse',
+  path: '/reelipse',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const YoutubeChannelsRoute = YoutubeChannelsRouteImport.update({
   id: '/youtube-channels',
   path: '/youtube-channels',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reelipse': typeof ReelipseRoute
   '/youtube-channels': typeof YoutubeChannelsRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reelipse': typeof ReelipseRoute
   '/youtube-channels': typeof YoutubeChannelsRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reelipse': typeof ReelipseRoute
   '/youtube-channels': typeof YoutubeChannelsRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacy-policy'
+    | '/reelipse'
     | '/youtube-channels'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacy-policy'
+    | '/reelipse'
     | '/youtube-channels'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacy-policy'
+    | '/reelipse'
     | '/youtube-channels'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   PremiumRoute: typeof PremiumRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ReelipseRoute: typeof ReelipseRoute
   YoutubeChannelsRoute: typeof YoutubeChannelsRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reelipse': {
+      id: '/reelipse'
+      path: '/reelipse'
+      fullPath: '/reelipse'
+      preLoaderRoute: typeof ReelipseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/youtube-channels': {
       id: '/youtube-channels'
       path: '/youtube-channels'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   PremiumRoute: PremiumRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ReelipseRoute: ReelipseRoute,
   YoutubeChannelsRoute: YoutubeChannelsRoute,
 }
 export const routeTree = rootRouteImport
