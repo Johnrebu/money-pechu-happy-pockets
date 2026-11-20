@@ -79,6 +79,22 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
 
           {/* Right Action Utilities */}
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Reelipse-Style Spotlight Search Button */}
+            {onSearchClick && (
+              <button
+                type="button"
+                onClick={onSearchClick}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#EADBCE] bg-white text-xs font-semibold text-gray-700 hover:text-[#13865C] hover:border-[#13865C] hover:bg-emerald-50/50 transition-colors shadow-2xs cursor-pointer group"
+                title="Search / தேடல் (Press /)"
+              >
+                <Search className="w-3.5 h-3.5 text-stone-500 group-hover:text-[#13865C]" />
+                <span className="hidden md:inline font-tamil">தேடல்</span>
+                <kbd className="hidden md:inline-block px-1.5 py-0.5 rounded bg-stone-100 text-[10px] font-mono text-stone-500 border border-stone-200">
+                  /
+                </kbd>
+              </button>
+            )}
+
             {/* Language Toggle */}
             <button
               type="button"

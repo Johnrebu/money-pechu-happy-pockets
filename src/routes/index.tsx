@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -35,6 +35,9 @@ import { FinancialJournalBook } from "@/components/book/FinancialJournalBook";
 import { MoneyPechuQuartoBook } from "@/components/book/MoneyPechuQuartoBook";
 import { HeroBullBear3D } from "@/components/brand/HeroBullBear3D";
 import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthHeroCard";
+import { SpotlightSearchModal } from "@/components/brand/SpotlightSearchModal";
+import { ReelipseOrbitHero } from "@/components/brand/ReelipseOrbitHero";
+import { FinancialAIToolsSuite } from "@/components/brand/FinancialAIToolsSuite";
 import { articlesData, type Article } from "@/data/articles";
 import { booksData } from "@/data/books";
 import { cn } from "@/lib/utils";
@@ -64,6 +67,22 @@ export function IndexPage() {
   const [viewMode, setViewMode] = useState<"book" | "standard">("book");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Global keyboard shortcut: Press "/" or "Cmd+K" / "Ctrl+K" to open Spotlight Search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key === "k")) &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const [leadStory, ...otherArticles] = articlesData;
 
@@ -104,6 +123,13 @@ export function IndexPage() {
           article={selectedArticle}
           onClose={() => setSelectedArticle(null)}
         />
+
+        {/* Spotlight Command Palette Modal */}
+        <SpotlightSearchModal
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          onSelectArticle={(a) => setSelectedArticle(a)}
+        />
       </div>
     );
   }
@@ -118,7 +144,7 @@ export function IndexPage() {
             setViewMode("book");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#39B54A] text-white shadow-xl hover:shadow-2xl hover:bg-[#2e943c] border border-white/50 transition-all cursor-pointer group"
+          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#13865C] text-white shadow-xl hover:shadow-2xl hover:bg-[#0F6F4C] border border-white/50 transition-all cursor-pointer group"
           title="புத்தக வடிவம் (Read Financial Journal Book)"
         >
           <BookOpen className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
@@ -127,126 +153,24 @@ export function IndexPage() {
       </div>
 
       {/* 1. Sticky Glass Navbar with Ivory Light Blur & Scroll Progress Bar */}
-      <ModernNavbar onToggleJournal={() => setViewMode("book")} />
+      <ModernNavbar
+        onSearchClick={() => setSearchOpen(true)}
+        onToggleJournal={() => setViewMode("book")}
+      />
 
       {/* 2. Live Market Ticker with NIFTY, SENSEX, USD/INR, Gold, Bitcoin, and Top Movers */}
       <LiveMarketBar />
 
       <main>
-        {/* 3. Hero Section: Official Brand Guide Desktop Landing with 3D Low-Poly Bull & Bear */}
-        <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 border-b border-[#E5E5DF] bg-white">
-          {/* Subtle Ambient Radial Glow (Bull Green & Bear Red Aura Diffusion) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-50"
-            style={{
-              background:
-                "radial-gradient(ellipse at 50% 25%, rgba(57, 181, 74, 0.15) 0%, rgba(227, 28, 36, 0.08) 45%, transparent 75%)",
-            }}
-          />
-
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Column: Official Brand Headline, Subhead, CTAs & Trust Marks */}
-              <div className="lg:col-span-7 space-y-6 text-left">
-                {/* Brand Badge */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#39B54A] text-xs font-bold border border-emerald-200 shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" />
-                  <span className="font-tamil">நம்பிக்கை · வளர்ச்சி · செல்வம்</span>
-                  <span className="text-gray-300">•</span>
-                  <span className="font-sans text-[11px] font-semibold text-gray-700">
-                    Trust. Growth. Wealth.
-                  </span>
-                </div>
-
-                {/* Primary Headline Matching Official Brand Guide (Image 3) */}
-                <div className="space-y-1">
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E293B] tracking-tight leading-[1.12]">
-                    Simplify Finance <br className="hidden sm:inline" />
-                    in Tamil and English
-                  </h1>
-                  <p className="font-tamil text-xl sm:text-2xl font-bold text-[#39B54A] pt-1">
-                    பணத்தை புரிந்துகொள்ள எளிமையான வழி
-                  </p>
-                </div>
-
-                {/* Subheadlines Matching Brand Guide */}
-                <p className="font-sans text-base sm:text-lg font-medium text-gray-600 leading-relaxed max-w-xl">
-                  Unbiased financial journalism and independent analysis for retail investors and
-                  entrepreneurs.
-                </p>
-
-                <p className="font-tamil text-sm text-gray-500 leading-relaxed max-w-xl">
-                  சுயாதீனமான நிதி இதழியல் மற்றும் நடுநிலையான முதலீட்டுக் கல்வி — நடுத்தர குடும்பங்கள்
-                  மற்றும் சிறு முதலீட்டாளர்களுக்காக.
-                </p>
-
-                {/* CTAs (Bull Green #39B54A & Bear Red #E31C24 Accents) */}
-                <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-                  <Link
-                    to="/archives"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#39B54A] text-white text-sm font-bold font-sans hover:bg-[#2e943c] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
-                  >
-                    <span>Explore Latest News</span>
-                    <ArrowRight className="w-4 h-4 text-emerald-100" />
-                  </Link>
-
-                  <Link
-                    to="/youtube-channels"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border-2 border-gray-200 bg-white text-sm font-bold font-sans text-[#1E293B] hover:bg-gray-50 transition-all shadow-2xs hover:border-[#E31C24] cursor-pointer"
-                  >
-                    <PlayCircle className="w-4 h-4 text-[#E31C24]" />
-                    <span>Watch Market Update</span>
-                  </Link>
-                </div>
-
-                {/* Exact Trust Indicators from Image 3 (Trust, Growth, Wealth) */}
-                <div className="pt-6 border-t border-[#E5E5DF] grid grid-cols-3 gap-3 sm:gap-6">
-                  <div className="flex items-start gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
-                        Trust.
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
-                        Independent & Unbiased
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <TrendingUp className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
-                        Growth.
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
-                        Insights that compound
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
-                        Wealth.
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
-                        For every investor
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: 3D Geometric Low-Poly Bull & Bear Scene */}
-              <div className="lg:col-span-5 flex justify-center">
-                <HeroBullBear3D />
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* 3. Reelipse-Style 3D Spatial Orbit Hero + Spotlight Search Command Bar */}
+        <ReelipseOrbitHero
+          onOpenSearch={() => setSearchOpen(true)}
+          onOpenBookView={() => setViewMode("book")}
+          onOpenArticleById={(id) => {
+            const found = articlesData.find((a) => a.id === id);
+            if (found) setSelectedArticle(found);
+          }}
+        />
 
         {/* 4. Interactive Wealth Studio: SIP Compounding, 24K Gold & Stock Analysis */}
         <section className="py-12 sm:py-16 bg-[#F9F9F9] border-b border-[#E5E5DF]">
@@ -268,6 +192,9 @@ export function IndexPage() {
             <InteractiveWealthHeroCard />
           </div>
         </section>
+
+        {/* 5. Reelipse-Style Interactive Financial AI Decision Suite */}
+        <FinancialAIToolsSuite />
 
         {/* 4. Featured Story Section: Large editorial card with author, tag, reading time, CTA */}
         {leadStory && (
@@ -496,6 +423,13 @@ export function IndexPage() {
 
       {/* Reader Modal for Articles */}
       <ArticleReaderModal article={selectedArticle} onClose={() => setSelectedArticle(null)} />
+
+      {/* Reelipse-Style Spotlight Command Palette Modal */}
+      <SpotlightSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectArticle={(a) => setSelectedArticle(a)}
+      />
 
       {/* 14. Modern Light Footer */}
       <ModernLightFooter />
