@@ -36,9 +36,6 @@ import { MoneyPechuQuartoBook } from "@/components/book/MoneyPechuQuartoBook";
 import { HeroBullBear3D } from "@/components/brand/HeroBullBear3D";
 import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthHeroCard";
 import { SpotlightSearchModal } from "@/components/brand/SpotlightSearchModal";
-import { ReelipseOrbitHero } from "@/components/brand/ReelipseOrbitHero";
-import { FloatingHeroReelipse } from "@/components/brand/FloatingHeroReelipse";
-import { ContentCarouselSection } from "@/components/brand/ContentCarouselSection";
 import { FinancialAIToolsSuite } from "@/components/brand/FinancialAIToolsSuite";
 import { MarketInfoModal } from "@/components/brand/MarketInfoModal";
 import { VideoPreviewModal, type VideoData } from "@/components/brand/VideoPreviewModal";
@@ -68,7 +65,7 @@ export const Route = createFileRoute("/")({
 });
 
 export function IndexPage() {
-  const [viewMode, setViewMode] = useState<"book" | "standard">("standard");
+  const [viewMode, setViewMode] = useState<"book" | "standard">("book");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -136,6 +133,18 @@ export function IndexPage() {
           onClose={() => setSearchOpen(false)}
           onSelectArticle={(a) => setSelectedArticle(a)}
         />
+
+        {/* Market Info Modal */}
+        <MarketInfoModal
+          isOpen={marketModalOpen}
+          onClose={() => setMarketModalOpen(false)}
+        />
+
+        {/* Video Preview Modal */}
+        <VideoPreviewModal
+          video={selectedVideo}
+          onClose={() => setSelectedVideo(null)}
+        />
       </div>
     );
   }
@@ -168,34 +177,130 @@ export function IndexPage() {
       <LiveMarketBar onOpenMarketModal={() => setMarketModalOpen(true)} />
 
       <main>
-        {/* 3. Reelipse-Style Floating Layered Hero Experience with Parallax & Search Command */}
-        <FloatingHeroReelipse
-          onOpenSearch={() => setSearchOpen(true)}
-          onOpenMarketModal={() => setMarketModalOpen(true)}
-          onOpenVideoModal={() => {
-            const firstVideo: VideoData = {
-              id: "v1",
-              titleTa: "2026-ல் தங்கம் வாங்கலாமா? விலை குறையுமா அல்லது கூடுமா? முழு உண்மை!",
-              titleEn: "Gold Price Forecast 2026: Buying Guide",
-              duration: "18:42",
-              views: "248K views",
-              channel: "Money Pechu Tamil",
-              thumbnail: "/site-assets/4a1614f8ea559a40.webp",
-              url: "https://www.youtube.com/@MoneyPechu",
-            };
-            setSelectedVideo(firstVideo);
-          }}
-          onExploreClick={() => {
-            const el = document.getElementById("trending-carousel");
-            el?.scrollIntoView({ behavior: "smooth" });
-          }}
-          onOpenBookView={() => setViewMode("book")}
-        />
+        {/* 3. Hero Section: Official Brand Guide Desktop Landing with 3D Low-Poly Bull & Bear */}
+        <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 border-b border-[#E5E5DF] bg-white">
+          {/* Subtle Ambient Radial Glow (Bull Green & Bear Red Aura Diffusion) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-50"
+            style={{
+              background:
+                "radial-gradient(ellipse at 50% 25%, rgba(57, 181, 74, 0.15) 0%, rgba(227, 28, 36, 0.08) 45%, transparent 75%)",
+            }}
+          />
 
-        {/* 4. Reelipse-Style Horizontal Interactive Content Carousel */}
-        <div id="trending-carousel">
-          <ContentCarouselSection onSelectArticle={(a) => setSelectedArticle(a)} />
-        </div>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Official Brand Headline, Subhead, CTAs & Trust Marks */}
+              <div className="lg:col-span-7 space-y-6 text-left">
+                {/* Brand Badge */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#39B54A] text-xs font-bold border border-emerald-200 shadow-2xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" />
+                  <span className="font-tamil">நம்பிக்கை · வளர்ச்சி · செல்வம்</span>
+                  <span className="text-gray-300">•</span>
+                  <span className="font-sans text-[11px] font-semibold text-gray-700">
+                    Trust. Growth. Wealth.
+                  </span>
+                </div>
+
+                {/* Primary Headline Matching Official Brand Guide */}
+                <div className="space-y-1">
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E293B] tracking-tight leading-[1.12]">
+                    Simplify Finance <br className="hidden sm:inline" />
+                    in Tamil and English
+                  </h1>
+                  <p className="font-tamil text-xl sm:text-2xl font-bold text-[#39B54A] pt-1">
+                    பணத்தை புரிந்துகொள்ள எளிமையான வழி
+                  </p>
+                </div>
+
+                {/* Subheadlines Matching Brand Guide */}
+                <p className="font-sans text-base sm:text-lg font-medium text-gray-600 leading-relaxed max-w-xl">
+                  Unbiased financial journalism and independent analysis for retail investors and entrepreneurs.
+                </p>
+
+                <p className="font-tamil text-sm text-gray-500 leading-relaxed max-w-xl">
+                  சுயாதீனமான நிதி இதழியல் மற்றும் நடுநிலையான முதலீட்டுக் கல்வி — நடுத்தர குடும்பங்கள் மற்றும் சிறு முதலீட்டாளர்களுக்காக.
+                </p>
+
+                {/* CTAs: Book View Toggle + Latest News + Calculators */}
+                <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setViewMode("book");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#13865C] text-white text-sm font-bold font-tamil hover:bg-[#0F6F4C] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    <BookOpen className="w-4 h-4 text-emerald-100" />
+                    <span>நிதி நாளிதழைப் படிக்க (Read Journal)</span>
+                  </button>
+
+                  <Link
+                    to="/archives"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#39B54A] text-white text-sm font-bold font-sans hover:bg-[#2e943c] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    <span>Explore Latest News</span>
+                    <ArrowRight className="w-4 h-4 text-emerald-100" />
+                  </Link>
+
+                  <a
+                    href="#financial-tools"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-gray-200 bg-white text-sm font-bold font-tamil text-[#1E293B] hover:bg-gray-50 transition-all shadow-2xs hover:border-[#39B54A] cursor-pointer"
+                  >
+                    <span>முதலீட்டுக் கருவிகள் (SIP & Tools)</span>
+                    <ChevronRight className="w-4 h-4 text-gray-400" />
+                  </a>
+                </div>
+
+                {/* Trust Metrics Pill Strip */}
+                <div className="pt-4 border-t border-gray-200/60 grid grid-cols-3 gap-4">
+                  <div className="flex items-start gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
+                        Trust.
+                      </p>
+                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
+                        Verified editorial
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <TrendingUp className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
+                        Growth.
+                      </p>
+                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
+                        Insights that compound
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
+                        Wealth.
+                      </p>
+                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
+                        For every investor
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: 3D Geometric Low-Poly Bull & Bear Scene */}
+              <div className="lg:col-span-5 flex justify-center">
+                <HeroBullBear3D />
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* 4. Interactive Wealth Studio: SIP Compounding, 24K Gold & Stock Analysis */}
         <section className="py-12 sm:py-16 bg-[#F9F9F9] border-b border-[#E5E5DF]">
