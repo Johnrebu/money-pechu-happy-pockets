@@ -181,7 +181,7 @@ export function FinancialAIToolsSuite() {
               </div>
 
               {/* Recommendation Output Card */}
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-50/60 via-[#FAF8F3] to-amber-50/40 border border-emerald-200 space-y-3">
+              <div className="p-5 rounded-2xl bg-linear-to-br from-emerald-50/60 via-[#FAF8F3] to-amber-50/40 border border-emerald-200 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold font-tamil text-[#13865C] flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#13865C]" />
