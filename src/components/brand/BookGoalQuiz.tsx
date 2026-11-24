@@ -123,38 +123,39 @@ export function BookGoalQuiz({ className }: { className?: string }) {
       console.warn("Client fallback for recommendation:", err);
       // Deterministic client fallback grounded strictly in book descriptions
       const isTamil = selectedLang === "tamil" || selectedLang === "either";
-      let fallbackBook = booksData[0];
-      let ta = booksData[0].description;
+      const defaultBook: Book = booksData[0] as Book;
+      let fallbackBook: Book = defaultBook;
+      let ta = defaultBook.description;
       let en = "Recommended based on your goal and our official catalog.";
 
       if (selectedGoal === "stocks") {
-        fallbackBook = isTamil ? booksData[0] : booksData[1];
+        fallbackBook = (isTamil ? booksData[0] : booksData[1]) ?? defaultBook;
         ta = isTamil
           ? "பங்குச் சந்தையில் முதலீடு செய்து நீண்டகாலத்தில் மிகப்பெரிய செல்வத்தை ஈட்டுவதற்கான அடிப்படை மற்றும் நடைமுறை உத்திகளை இந்த நூல் எளிய தமிழில் விளக்குகிறது."
           : "The definitive English guide to value investing, market cycles, and identifying multibagger stocks with disciplined allocation.";
         en = fallbackBook.description;
       } else if (selectedGoal === "mutual_funds") {
-        fallbackBook = isTamil ? booksData[8] : booksData[9];
+        fallbackBook = (isTamil ? booksData[8] : booksData[9]) ?? defaultBook;
         ta = isTamil
           ? "மியூச்சுவல் ஃபண்ட் என்றால் என்ன, SIP முதலீடு செய்வது எப்படி மற்றும் அபாயங்களை எவ்வாறு குறைப்பது என்பதற்கான விரிவான நூல்."
           : "The complete investor handbook covering debt funds, equity funds, index investing, and tax-efficient portfolio building.";
         en = fallbackBook.description;
       } else if (selectedGoal === "savings_debt") {
-        fallbackBook = isTamil ? booksData[2] : booksData[3];
+        fallbackBook = (isTamil ? booksData[2] : booksData[3]) ?? defaultBook;
         ta = isTamil
           ? "சேமிப்பு, கடன் மேலாண்மை மற்றும் பணத்தைப் பெருக்கும் முதலீட்டுக் கலை குறித்த எளிய தமிழ் விளக்கம்."
           : "Transform your mindset on money, compounding interest, inflation hedging, and sustainable wealth generation.";
         en = fallbackBook.description;
       } else if (selectedGoal === "kids") {
-        fallbackBook = booksData[6];
+        fallbackBook = booksData[6] ?? defaultBook;
         ta = "குழந்தைகளுக்கு சிறுவயதிலேயே சேமிப்பு, பணத்தின் மதிப்பு மற்றும் நிதிப் பொறுப்புணர்வை வளர்க்கும் வண்ணமயமான வழிகாட்டி.";
         en = fallbackBook.description;
       } else if (selectedGoal === "financial_independence") {
-        fallbackBook = booksData[5];
+        fallbackBook = booksData[5] ?? defaultBook;
         ta = "நிதி சுதந்திரம், செயலற்ற வருமான வழிகள் மற்றும் தினசரி வேலைச் சுழற்சியிலிருந்து விடுதலை பெறுவதற்கான உத்திகள்.";
         en = fallbackBook.description;
       } else if (selectedGoal === "leadership_biography") {
-        fallbackBook = isTamil ? booksData[11] : booksData[4];
+        fallbackBook = (isTamil ? booksData[11] : booksData[4]) ?? defaultBook;
         ta = isTamil
           ? "இந்திய பொருளாதார சீர்திருத்தங்களின் சிற்பி டாக்டர். மன்மோகன்சிங் அவர்களின் வரலாற்று சாதனைகளை விளக்கும் நூல்."
           : "Insights and lessons drawn from 30 visionary leaders and thinkers that inspire personal and intellectual growth.";

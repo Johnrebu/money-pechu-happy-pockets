@@ -22,18 +22,23 @@ export interface RecommendationResult {
 function getCuratedBookRecommendation(answers: QuizAnswers): { book: Book; reasonTa: string; reasonEn: string } {
   const { goal, language } = answers;
   const isTamil = language === "tamil" || language === "either" || !language;
+  const defaultBook: Book = (isTamil ? booksData[0] : booksData[1]) ?? (booksData[0] as Book);
+
+  const findBook = (id: string, fallbackIdx: number): Book => {
+    return booksData.find((b) => b.id === id) ?? booksData[fallbackIdx] ?? defaultBook;
+  };
 
   // 1. Stock Market & Long-Term Wealth
   if (goal === "stocks") {
     if (isTamil) {
-      const book = booksData.find((b) => b.id === "1") || booksData[0];
+      const book = findBook("1", 0);
       return {
         book,
         reasonTa: "பங்குச் சந்தையில் முதலீடு செய்து நீண்டகாலத்தில் மிகப்பெரிய செல்வத்தை ஈட்டுவதற்கான அடிப்படை மற்றும் நடைமுறை உத்திகளை இந்த நூல் எளிய தமிழில் விளக்குகிறது.",
         reasonEn: "Focuses on foundational and practical strategies for investing in the stock market to compound extraordinary long-term wealth.",
       };
     } else {
-      const book = booksData.find((b) => b.id === "2") || booksData[1];
+      const book = findBook("2", 1);
       return {
         book,
         reasonTa: "மதிப்பு முதலீடு (value investing), சந்தை சுழற்சிகள் மற்றும் மல்டிபேக்கர் பங்குகளை ஒழுங்குடன் கண்டறியும் முழுமையான ஆங்கில வழிகாட்டி.",
@@ -45,14 +50,14 @@ function getCuratedBookRecommendation(answers: QuizAnswers): { book: Book; reaso
   // 2. Mutual Funds & Systematic SIP
   if (goal === "mutual_funds") {
     if (isTamil) {
-      const book = booksData.find((b) => b.id === "9") || booksData[8];
+      const book = findBook("9", 8);
       return {
         book,
         reasonTa: "மியூச்சுவல் ஃபண்ட் என்றால் என்ன, SIP முதலீடு செய்வது எப்படி மற்றும் முதலீட்டு அபாயங்களை எவ்வாறு குறைப்பது என்பதற்கான விரிவான தமிழ் நூல்.",
         reasonEn: "Covers what mutual funds are, how to start systematic SIP investments, and proven methods to reduce market risk.",
       };
     } else {
-      const book = booksData.find((b) => b.id === "10") || booksData[9];
+      const book = findBook("10", 9);
       return {
         book,
         reasonTa: "டெட் ஃபண்டுகள், ஈக்விட்டி ஃபண்டுகள், இன்டெக்ஸ் முதலீடு மற்றும் வரி சேமிக்கும் போர்ட்ஃபோலியோ உருவாக்கம் பற்றிய விரிவான கையேடு.",
@@ -64,14 +69,14 @@ function getCuratedBookRecommendation(answers: QuizAnswers): { book: Book; reaso
   // 3. Savings, Debt Freedom & Financial Habits
   if (goal === "savings_debt") {
     if (isTamil) {
-      const book = booksData.find((b) => b.id === "3") || booksData[2];
+      const book = findBook("3", 2);
       return {
         book,
         reasonTa: "சேமிப்பு, கடன் மேலாண்மை மற்றும் பணத்தைப் பெருக்கும் முதலீட்டுக் கலை குறித்த எளிய நடைமுறை விளக்கங்களை இந்நூல் வழங்குகிறது.",
         reasonEn: "Provides clear, accessible explanations on disciplined savings, debt management, and the practical art of multiplying money.",
       };
     } else {
-      const book = booksData.find((b) => b.id === "4") || booksData[3];
+      const book = findBook("4", 3);
       return {
         book,
         reasonTa: "பணவியல் மனநிலை, கூட்டு வட்டி (compounding), பணவீக்க பாதுகாப்பு மற்றும் நிலையான செல்வ உருவாக்கம் பற்றிய மாற்றுக் கண்ணோட்டம்.",
@@ -82,7 +87,7 @@ function getCuratedBookRecommendation(answers: QuizAnswers): { book: Book; reaso
 
   // 4. Financial Independence & Passive Income
   if (goal === "financial_independence") {
-    const book = booksData.find((b) => b.id === "6") || booksData[5];
+    const book = findBook("6", 5);
     return {
       book,
       reasonTa: "நிதி சுதந்திரம், செயலற்ற வருமான வழிகள் (passive income) மற்றும் தினசரி வேலைச் சுழற்சியிலிருந்து விடுதலை பெறுவதற்கான உத்திகளை விளக்குகிறது.",
@@ -92,7 +97,7 @@ function getCuratedBookRecommendation(answers: QuizAnswers): { book: Book; reaso
 
   // 5. Children & Family Financial Literacy
   if (goal === "kids") {
-    const book = booksData.find((b) => b.id === "7") || booksData[6];
+    const book = findBook("7", 6);
     return {
       book,
       reasonTa: "குழந்தைகளுக்கு சிறுவயதிலேயே சேமிப்பு, பணத்தின் மதிப்பு மற்றும் நிதிப் பொறுப்புணர்வை வளர்க்கும் வண்ணமயமான வழிகாட்டி.",
@@ -103,14 +108,14 @@ function getCuratedBookRecommendation(answers: QuizAnswers): { book: Book; reaso
   // 6. Leadership, History & Life Lessons
   if (goal === "leadership_biography") {
     if (isTamil) {
-      const book = booksData.find((b) => b.id === "12") || booksData[11];
+      const book = findBook("12", 11);
       return {
         book,
         reasonTa: "இந்திய பொருளாதார சீர்திருத்தங்களின் சிற்பி டாக்டர். மன்மோகன்சிங் அவர்களின் வரலாற்று சாதனைகள் மற்றும் பொருளாதார கொள்கைகளை விளக்கும் நூல்.",
         reasonEn: "Details the economic reforms, visionary policies, and historic achievements of Dr. Manmohan Singh.",
       };
     } else {
-      const book = booksData.find((b) => b.id === "5") || booksData[4];
+      const book = findBook("5", 4);
       return {
         book,
         reasonTa: "30 தொலைநோக்குப் பார்வை கொண்ட தலைவர்கள் மற்றும் சிந்தனையாளர்களிடமிருந்து தனிநபர் மற்றும் அறிவுசார் வளர்ச்சிக்கான படிப்பினைகளை வழங்குகிறது.",
@@ -120,7 +125,6 @@ function getCuratedBookRecommendation(answers: QuizAnswers): { book: Book; reaso
   }
 
   // Default fallback
-  const defaultBook = isTamil ? booksData[0] : booksData[1];
   return {
     book: defaultBook,
     reasonTa: defaultBook.description,
@@ -136,7 +140,7 @@ export const recommendBookFn = createServerFn({ method: "POST" })
   .validator((data: { answers: QuizAnswers }) => data)
   .handler(async ({ data }): Promise<RecommendationResult> => {
     const { answers } = data;
-    const apiKey = process.env.LOVABLE_API_KEY || process.env.OPENAI_API_KEY;
+    const apiKey = process.env["LOVABLE_API_KEY"] || process.env["OPENAI_API_KEY"];
 
     if (apiKey) {
       try {
