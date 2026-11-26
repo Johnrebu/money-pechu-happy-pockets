@@ -17,10 +17,7 @@ import {
   Lock,
   Mail,
   ExternalLink,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
-import { playPageRustle } from "./paperSound";
 
 const MP_LOGO = "/site-assets/311a9e9da1ba3adb.png";
 import { cn } from "@/lib/utils";
@@ -39,11 +36,6 @@ export function MoneyPechuQuartoBook({
 
   // Active spread sheet index (0 = Closed Front Cover, 1..6 = Spreads 1..6, 7 = Closed Back Cover)
   const [currentSheet, setCurrentSheet] = useState(0);
-  const [muted, setMuted] = useState(false);
-  const mutedRef = useRef(false);
-  useEffect(() => {
-    mutedRef.current = muted;
-  }, [muted]);
 
   // Dragging state machine
   const [isDragging, setIsDragging] = useState(false);
@@ -127,7 +119,6 @@ export function MoneyPechuQuartoBook({
   const turnToSheet = useCallback(
     (targetSheet: number) => {
       const clamped = Math.max(0, Math.min(totalSheets, targetSheet));
-      if (!mutedRef.current) playPageRustle();
       setCurrentSheet(clamped);
       setAnnouncement(
         clamped === 0
@@ -388,16 +379,6 @@ export function MoneyPechuQuartoBook({
               <span>வழக்கமான பார்வை (Standard View)</span>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={() => setMuted((m) => !m)}
-            className="p-2 rounded-lg border border-[#12304A]/20 bg-[#FFFEFA] text-[#12304A] hover:bg-white transition-colors cursor-pointer"
-            title={muted ? "ஒலி இயக்கு (Sound on)" : "ஒலி நிறுத்து (Mute)"}
-            aria-label={muted ? "Turn page sound on" : "Mute page sound"}
-          >
-            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
 
           <button
             type="button"
