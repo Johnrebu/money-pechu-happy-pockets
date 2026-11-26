@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { articlesData, type Article } from "@/data/articles";
 import { booksData, type Book } from "@/data/books";
+import { LiquidGlassSurface } from "@/components/brand/LiquidGlass";
 import { cn } from "@/lib/utils";
 
 interface SpotlightSearchModalProps {
@@ -103,14 +104,18 @@ export function SpotlightSearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Money Pechu Global Search Modal"
-      className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 sm:pt-20 bg-[#26352D]/40 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 sm:pt-20 bg-[#26352D]/35 backdrop-blur-md transition-opacity"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-[#E5EDE7] bg-white shadow-2xl flex flex-col max-h-[85vh] animate-in fade-in-0 zoom-in-95 duration-200">
-        {/* Search Header Bar */}
-        <div className="flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-[#E5EDE7] bg-[#F8FAF8]">
+      <LiquidGlassSurface
+        intensity="medium"
+        className="w-full max-w-2xl rounded-3xl border border-white/80 bg-white/85 shadow-2xl animate-in fade-in-0 zoom-in-95 duration-200"
+      >
+        <div className="flex flex-col max-h-[85vh]">
+          {/* Search Header Bar */}
+          <div className="flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-[#E5EDE7]/80 bg-[#F8FAF8]/75">
           <Search className="w-5 h-5 text-[#16A34A] shrink-0" />
           <input
             ref={inputRef}
@@ -336,7 +341,8 @@ export function SpotlightSearchModal({
             </button>
           </div>
         </div>
-      </div>
+        </div>
+      </LiquidGlassSurface>
     </div>
   );
 }

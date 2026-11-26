@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -39,7 +39,21 @@ import { SpotlightSearchModal } from "@/components/brand/SpotlightSearchModal";
 import { FinancialAIToolsSuite } from "@/components/brand/FinancialAIToolsSuite";
 import { MarketInfoModal } from "@/components/brand/MarketInfoModal";
 import { VideoPreviewModal, type VideoData } from "@/components/brand/VideoPreviewModal";
+import { FloatingMarketGlassWidget } from "@/components/brand/FloatingMarketGlassWidget";
+import { LiquidLogoIntro } from "@/components/brand/LiquidLogoIntro";
 import { articlesData, type Article } from "@/data/articles";
+import {
+  MoneyPechuStoryRail,
+  articleToStoryItem,
+  type StoryItem,
+} from "@/components/ui/money-pechu-story-rail";
+
+const HeroR3FMarketScene = React.lazy(() =>
+  import("@/components/brand/HeroR3FMarketScene").then((m) => ({ default: m.HeroR3FMarketScene }))
+);
+const HeroShaderGradient = React.lazy(() =>
+  import("@/components/brand/HeroShaderGradient").then((m) => ({ default: m.HeroShaderGradient }))
+);
 import { booksData } from "@/data/books";
 import { cn } from "@/lib/utils";
 
@@ -71,6 +85,7 @@ export function IndexPage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [marketModalOpen, setMarketModalOpen] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState<VideoData | null>(null);
+  const [showLiquidIntro, setShowLiquidIntro] = useState(false);
 
   // Global keyboard shortcut: Press "/" or "Cmd+K" / "Ctrl+K" to open Spotlight Search
   useEffect(() => {
@@ -88,6 +103,27 @@ export function IndexPage() {
   }, []);
 
   const [leadStory, ...otherArticles] = articlesData;
+
+  const storyRailItems: StoryItem[] = articlesData.map((art, idx) => {
+    const marketLabels: Record<string, { label: string; badge: "bull" | "bear" | "neutral" | "gold" }> = {
+      "1": { label: "+2.4% FMCG", badge: "bull" },
+      "2": { label: "+1,100 pts Dow", badge: "bull" },
+      "3": { label: "Corporate Pulse", badge: "neutral" },
+      "4": { label: "+0.68% Gold", badge: "gold" },
+      "5": { label: "Buffett Buybacks", badge: "neutral" },
+      "6": { label: "Muhurat Special", badge: "bull" },
+      "7": { label: "+₹4.25L Cr Retail", badge: "bull" },
+    };
+    const extra = marketLabels[art.id];
+    const overrides: Partial<StoryItem> = {
+      isPremium: idx === 4 || idx === 1,
+    };
+    if (extra) {
+      overrides.marketLabel = extra.label;
+      overrides.badgeType = extra.badge;
+    }
+    return articleToStoryItem(art, overrides);
+  });
 
   const categories = [
     { id: "All", labelTa: "அனைத்தும்", labelEn: "All" },
@@ -151,7 +187,7 @@ export function IndexPage() {
 
   return (
     <div className="min-h-screen bg-[#F9F9F9] text-[#1E293B] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
-      {/* Floating Pill Button to switch back to Book View from anywhere (NO BLACK) */}
+      {/* Floating Pill Button to switch back to Book View from anywhere */}
       <div className="fixed bottom-6 right-6 z-40">
         <button
           type="button"
@@ -167,6 +203,15 @@ export function IndexPage() {
         </button>
       </div>
 
+      {/* Liquid Glass Floating Market Snapshot Widget */}
+      <FloatingMarketGlassWidget onOpenMarketModal={() => setMarketModalOpen(true)} />
+
+      {/* Optional Liquid Metal Brand Logo Reveal */}
+      <LiquidLogoIntro
+        isOpen={showLiquidIntro}
+        onComplete={() => setShowLiquidIntro(false)}
+      />
+
       {/* 1. Sticky Glass Navbar with Ivory Light Blur & Scroll Progress Bar */}
       <ModernNavbar
         onSearchClick={() => setSearchOpen(true)}
@@ -177,30 +222,37 @@ export function IndexPage() {
       <LiveMarketBar onOpenMarketModal={() => setMarketModalOpen(true)} />
 
       <main>
-        {/* 3. Hero Section: Official Brand Guide Desktop Landing with 3D Low-Poly Bull & Bear */}
+        {/* 3. Hero Section: Shader Gradient Backdrop + R3F 3D Financial Visual */}
         <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 border-b border-[#E5E5DF] bg-white">
-          {/* Subtle Ambient Radial Glow (Bull Green & Bear Red Aura Diffusion) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-50"
-            style={{
-              background:
-                "radial-gradient(ellipse at 50% 25%, rgba(57, 181, 74, 0.15) 0%, rgba(227, 28, 36, 0.08) 45%, transparent 75%)",
-            }}
-          />
+          {/* Animated Shader Gradient Background (Client-Lazy + CSS Fallback) */}
+          <Suspense fallback={null}>
+            <HeroShaderGradient variant="hero" />
+          </Suspense>
 
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Column: Official Brand Headline, Subhead, CTAs & Trust Marks */}
               <div className="lg:col-span-7 space-y-6 text-left">
-                {/* Brand Badge */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#39B54A] text-xs font-bold border border-emerald-200 shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" />
-                  <span className="font-tamil">நம்பிக்கை · வளர்ச்சி · செல்வம்</span>
-                  <span className="text-gray-300">•</span>
-                  <span className="font-sans text-[11px] font-semibold text-gray-700">
-                    Trust. Growth. Wealth.
-                  </span>
+                {/* Brand Badge + Optional Liquid Logo Intro Trigger */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/90 text-[#39B54A] text-xs font-bold border border-emerald-200 shadow-2xs">
+                    <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" />
+                    <span className="font-tamil">நம்பிக்கை · வளர்ச்சி · செல்வம்</span>
+                    <span className="text-gray-300">•</span>
+                    <span className="font-sans text-[11px] font-semibold text-gray-700">
+                      Trust. Growth. Wealth.
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowLiquidIntro(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 hover:bg-emerald-50 text-[11px] font-bold text-[#26352D] hover:text-[#15803D] border border-[#E5EDE7] shadow-2xs transition-colors cursor-pointer font-tamil"
+                    title="Watch optional Liquid Metal Logo reveal"
+                  >
+                    <Sparkles className="w-3 h-3 text-[#39B54A]" />
+                    <span>பிராண்ட் அறிமுகம் (Logo Intro)</span>
+                  </button>
                 </div>
 
                 {/* Primary Headline Matching Official Brand Guide */}
@@ -294,13 +346,23 @@ export function IndexPage() {
                 </div>
               </div>
 
-              {/* Right Column: 3D Geometric Low-Poly Bull & Bear Scene */}
+              {/* Right Column: Lazy-Loaded React Three Fiber 3D Market Growth Visual */}
               <div className="lg:col-span-5 flex justify-center">
-                <HeroBullBear3D />
+                <Suspense fallback={<HeroBullBear3D />}>
+                  <HeroR3FMarketScene />
+                </Suspense>
               </div>
             </div>
           </div>
         </section>
+
+        {/* Interactive Story Rail (Reelipse-Inspired Editorial Carousel) */}
+        <MoneyPechuStoryRail
+          items={storyRailItems}
+          titleTa="முக்கிய நிதிச் செய்திகள் & சந்தைப் பார்வை"
+          subtitle="தொடர் நகர்வு, சர்வதேச சந்தை நிலவரங்கள் மற்றும் ஆனந்த் சீனிவாசனின் பிரத்யேக நிதிப் பார்வைகளை கிடைமட்டமாக இழுத்து அல்லது அம்புக்குறிகள் மூலம் பாருங்கள்."
+          badgeText="Breaking & Market Stories · நேரலைச் செய்தித் தொகுப்பு"
+        />
 
         {/* 4. Interactive Wealth Studio: SIP Compounding, 24K Gold & Stock Analysis */}
         <section className="py-12 sm:py-16 bg-[#F9F9F9] border-b border-[#E5E5DF]">

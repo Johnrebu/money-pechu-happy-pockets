@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState, Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Lock, Search, Sparkles, TrendingUp } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -6,6 +6,11 @@ import { Footer } from "@/components/Footer";
 import { CategoryTag } from "@/components/brand/ArticleCard";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
 import { FloatingCoin } from "@/components/brand/FloatingCoin";
+import { LiquidGlassSurface } from "@/components/brand/LiquidGlass";
+
+const HeroShaderGradient = React.lazy(() =>
+  import("@/components/brand/HeroShaderGradient").then((m) => ({ default: m.HeroShaderGradient }))
+);
 
 export const Route = createFileRoute("/premium")({
   head: () => ({
@@ -134,9 +139,12 @@ function PremiumPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        {/* Editorial Hero */}
-        <section className="bg-linear-to-br from-emerald-50 via-white to-emerald-100/50 text-[#1E293B] py-16 px-4 border-b border-[#E5E5DF]">
-          <div className="mx-auto max-w-7xl">
+        {/* Editorial Hero with Shader Gradient */}
+        <section className="relative overflow-hidden bg-linear-to-br from-emerald-50 via-white to-emerald-100/50 text-[#1E293B] py-16 px-4 border-b border-[#E5E5DF]">
+          <Suspense fallback={null}>
+            <HeroShaderGradient variant="premium" />
+          </Suspense>
+          <div className="relative z-10 mx-auto max-w-7xl">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <span className="inline-flex items-center gap-1.5 bg-emerald-100 text-[#39B54A] px-3 py-1 text-xs font-bold uppercase tracking-widest border border-emerald-300 rounded-full">
@@ -166,7 +174,10 @@ function PremiumPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-white border border-emerald-200 p-6 rounded-2xl shadow-md">
+              <LiquidGlassSurface
+                intensity="medium"
+                className="lg:col-span-5 rounded-2xl border border-emerald-200/80 p-6 shadow-md"
+              >
                 <div className="flex items-center gap-2 text-[#39B54A] font-bold text-xs uppercase tracking-wider">
                   <Lock className="h-4 w-4" /> Subscriber-Only Access
                 </div>
@@ -179,31 +190,33 @@ function PremiumPage() {
                     <span>முழுமையான விளம்பரமில்லா வாசிப்பு அனுபவம்</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <Check className="h-4 w-4 text-[#39B54A] shrink-0" />
                     <span>வாரந்தோறும் 2 புதிய ஆழமான பங்கு மதிப்பு பகுப்பாய்வுகள்</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <Check className="h-4 w-4 text-[#39B54A] shrink-0" />
                     <span>ஆனந்த் சீனிவாசனின் பிரத்யேக முதலீட்டாளர் வகுப்புகள்</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <Check className="h-4 w-4 text-[#39B54A] shrink-0" />
                     <span>தனிப்பட்ட டெலிகிராம் சமூகத்தில் நேரடி கலந்துரையாடல்</span>
                   </li>
                 </ul>
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-emerald-200/60 flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] text-slate-400">தொடங்கும் விலை</p>
-                    <p className="text-xl font-bold text-white">₹499<span className="text-xs font-normal text-slate-400">/மாதம்</span></p>
+                    <p className="text-[11px] text-slate-500">தொடங்கும் விலை</p>
+                    <p className="text-xl font-bold text-[#1E293B]">
+                      ₹499<span className="text-xs font-normal text-slate-500">/மாதம்</span>
+                    </p>
                   </div>
                   <Link
                     to="/pricing"
-                    className="bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+                    className="rounded-xl bg-[#39B54A] hover:bg-[#2e943c] px-4 py-2 text-xs font-bold text-white transition-colors shadow-sm"
                   >
                     இப்போதே இணைவீர்
                   </Link>
                 </div>
-              </div>
+              </LiquidGlassSurface>
             </div>
           </div>
         </section>

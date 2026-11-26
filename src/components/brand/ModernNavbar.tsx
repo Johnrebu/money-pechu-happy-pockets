@@ -44,8 +44,14 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
 
   return (
     <>
-      {/* Sticky Glass Navbar with Ivory Light Blur */}
-      <header className="sticky top-0 z-40 border-b border-[#E5E5DF] bg-[#FAFAF7]/90 backdrop-blur-md transition-all">
+      {/* Sticky Liquid Glass Navbar with Ivory Light Blur */}
+      <header
+        className="sticky top-0 z-40 border-b border-white/60 bg-[#FAFAF7]/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(18,48,74,0.05)] transition-all"
+        style={{
+          WebkitBackdropFilter: "blur(20px) saturate(170%)",
+          backdropFilter: "blur(20px) saturate(170%)",
+        }}
+      >
         <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Logo on Left */}
           <Link to="/" className="flex items-center gap-3 shrink-0">
