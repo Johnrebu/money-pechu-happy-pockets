@@ -169,7 +169,7 @@ function PricingPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="main-content">
         {/* Hero Section */}
         <section className="border-b border-border bg-linear-to-b from-card to-background px-4 py-16 text-center">
           <div className="mx-auto max-w-4xl">

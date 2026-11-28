@@ -89,9 +89,9 @@ function ArchivesPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="main-content">
         {/* Hero Section */}
-        <section className="border-b border-border bg-card py-12 px-4">
+        <section className="border-b border-border bg-[#F4EFE4]/60 py-12 px-4">
           <div className="mx-auto max-w-7xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
               <Archive className="h-3.5 w-3.5" /> Historical Knowledge Base

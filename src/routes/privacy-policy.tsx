@@ -21,9 +21,9 @@ function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="main-content">
         {/* Header Hero */}
-        <section className="border-b border-border bg-card py-12 px-4">
+        <section className="border-b border-border bg-[#F4EFE4]/60 py-12 px-4">
           <div className="mx-auto max-w-4xl">
             <Link
               to="/"

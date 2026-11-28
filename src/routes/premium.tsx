@@ -138,7 +138,7 @@ function PremiumPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="main-content">
         {/* Editorial Hero with Shader Gradient */}
         <section className="relative overflow-hidden bg-linear-to-br from-emerald-50 via-white to-emerald-100/50 text-[#1E293B] py-16 px-4 border-b border-[#E5E5DF]">
           <Suspense fallback={null}>

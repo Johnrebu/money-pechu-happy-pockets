@@ -84,19 +84,19 @@ function InternationalNewsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="main-content">
         {/* Header Breadcrumb / Title Bar */}
-        <section className="border-b border-border bg-card py-8 px-4">
+        <section className="border-b border-border bg-[#F4EFE4]/60 py-10 px-4">
           <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
                   <Globe className="h-3.5 w-3.5" /> World Financial Intelligence
                 </span>
-                <h1 className="mt-2 font-display text-3xl font-bold md:text-4xl">
+                <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
                   சர்வதேச வணிகச் செய்திகள்
                 </h1>
-                <p className="mt-1 font-tamil text-sm text-muted-foreground">
+                <p className="mt-1.5 font-tamil text-sm text-muted-foreground max-w-2xl">
                   அமெரிக்கப் பங்குச் சந்தை, கச்சா எண்ணெய், சர்வதேச தங்கம் விலை மற்றும் புவிசார் அரசியல் பொருளாதார மாற்றங்கள்.
                 </p>
               </div>
@@ -104,23 +104,25 @@ function InternationalNewsPage() {
               {/* Quick Jump to National */}
               <Link
                 to="/national-news"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors border border-border px-3 py-2 bg-background w-fit"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-foreground hover:text-primary transition-colors border border-border rounded-lg px-3.5 py-2 bg-card w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <Newspaper className="h-3.5 w-3.5" /> உள்நாட்டு செய்திகள் பார்க்க (India News) &rarr;
+                <Newspaper className="h-3.5 w-3.5 text-primary" /> உள்நாட்டு செய்திகள் பார்க்க (India News) &rarr;
               </Link>
             </div>
 
-            {/* Category Filter Pills */}
-            <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-4">
+            {/* Editorial Underline Category Tabs */}
+            <div className="mt-7 flex flex-wrap gap-5 border-t border-border pt-3" role="tablist" aria-label="International news categories">
               {intlCategories.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
+                  role="tab"
+                  aria-selected={activeCategory === cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`border-b-2 pb-2 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-t-xs ${
                     activeCategory === cat.id
-                      ? "bg-primary text-primary-foreground font-bold shadow-sm"
-                      : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+                      ? "border-primary text-foreground font-bold"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <span className="font-tamil">{cat.label}</span>

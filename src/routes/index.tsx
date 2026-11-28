@@ -231,7 +231,7 @@ export function IndexPage() {
       {/* 2. Live Market Ticker with NIFTY, SENSEX, USD/INR, Gold, Bitcoin, and Top Movers */}
       <LiveMarketBar onOpenMarketModal={() => setMarketModalOpen(true)} />
 
-      <main>
+      <main id="main-content">
         {/* 3. Hero Section: Shader Gradient Backdrop + R3F 3D Financial Visual */}
         <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 border-b border-[#E5E5DF] bg-white">
           {/* Animated Shader Gradient Background (Client-Lazy + CSS Fallback) */}
@@ -301,7 +301,7 @@ export function IndexPage() {
 
                   <Link
                     to="/archives"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#39B54A] text-white text-sm font-bold font-sans hover:bg-[#2e943c] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#13865C] text-white text-sm font-bold font-sans hover:bg-[#0F6F4C] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
                   >
                     <span>Explore Latest News</span>
                     <ArrowRight className="w-4 h-4 text-emerald-100" />

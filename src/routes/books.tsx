@@ -66,23 +66,23 @@ function BooksPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111827]">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
 
-      <main className="flex-1">
-        {/* Books Hero Banner - Pure White with Clean Fintech Accents */}
-        <section className="bg-white border-b border-[#E5E7EB] py-12 md:py-16">
+      <main id="main-content" className="flex-1">
+        {/* Editorial Bookstore Masthead */}
+        <section className="bg-[#F4EFE4]/60 border-b border-border py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                <BookOpen className="w-3.5 h-3.5" />
                 <span>அதிகாரப்பூர்வ புத்தக அங்காடி • Official Author Bookstore</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#111827] font-tamil leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-tamil leading-tight">
                 ஆனந்த் சீனிவாசன் அவர்களின் நிதி நூல்கள்
               </h1>
-              <p className="text-base sm:text-lg text-gray-600 font-tamil leading-[1.75]">
-                பங்குச் சந்தை முதலீடு, மியூச்சுвал ஃபண்ட், பண மேலாண்மை மற்றும் குழந்தைகளுக்கான நிதி அறிவை எளிய தமிழில் கற்றுக் தரும் சிறந்த நூல்கள்.
+              <p className="text-base sm:text-lg text-muted-foreground font-tamil leading-[1.75]">
+                பங்குச் சந்தை முதலீடு, மியூச்சுவல் ஃபண்ட், பண மேலாண்மை மற்றும் குழந்தைகளுக்கான நிதி அறிவை எளிய தமிழில் கற்றுத் தரும் சிறந்த நூல்கள்.
               </p>
               <div className="pt-2 flex flex-wrap gap-3">
                 <a

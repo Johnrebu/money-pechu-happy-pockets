@@ -218,7 +218,7 @@ function YouTubeChannelsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="main-content">
         {/* Hero Section */}
         <section className="bg-linear-to-br from-red-50/60 via-white to-emerald-50/50 text-[#1E293B] py-16 px-4 border-b border-[#E5E5DF]">
           <div className="mx-auto max-w-7xl">
