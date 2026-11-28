@@ -57,7 +57,7 @@ export function BookCoverCard({
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-1.5 right-0 w-[3px] rounded-r bg-linear-to-b from-amber-50/80 via-stone-200/70 to-amber-50/80 opacity-80 z-10"
+        className="pointer-events-none absolute inset-y-1.5 right-0 w-0.75 rounded-r bg-linear-to-b from-amber-50/80 via-stone-200/70 to-amber-50/80 opacity-80 z-10"
       />
     </>
   );
@@ -108,7 +108,7 @@ export function BookCoverCard({
         aria-label={`Open featured story: ${article.title}`}
         className={cn(
           baseButtonCls,
-          "w-full bg-[#172822] text-white border border-[#2C473C] min-h-[380px] sm:min-h-[420px] flex flex-col justify-between"
+          "w-full bg-[#172822] text-white border border-[#2C473C] min-h-95 sm:min-h-105 flex flex-col justify-between"
         )}
       >
         {spineOverlay}
@@ -185,7 +185,7 @@ export function BookCoverCard({
         aria-label={`Open story: ${article.title}`}
         className={cn(
           baseButtonCls,
-          "w-full bg-[#FBF9F4] text-[#1E293B] border border-[#DFD8C8] flex flex-col justify-between min-h-[340px]"
+          "w-full bg-[#FBF9F4] text-[#1E293B] border border-[#DFD8C8] flex flex-col justify-between min-h-85"
         )}
       >
         {spineOverlay}
@@ -251,7 +251,7 @@ export function BookCoverCard({
         aria-label={`Open analysis: ${article.title}`}
         className={cn(
           baseButtonCls,
-          "w-full bg-[#0F1E2E] text-white border border-slate-700/80 flex flex-col justify-between min-h-[340px]"
+          "w-full bg-[#0F1E2E] text-white border border-slate-700/80 flex flex-col justify-between min-h-85"
         )}
       >
         {spineOverlay}
@@ -267,7 +267,7 @@ export function BookCoverCard({
 
         <div className="p-4 pl-5 flex-1 flex flex-col justify-between">
           <div>
-            <div className="relative aspect-16/9 overflow-hidden rounded-md border border-white/10 mb-3">
+            <div className="relative aspect-video overflow-hidden rounded-md border border-white/10 mb-3">
               <img
                 src={article.image}
                 alt={article.title}
@@ -329,7 +329,7 @@ export function BookCoverCard({
         aria-label={`Open magazine essay: ${article.title}`}
         className={cn(
           baseButtonCls,
-          "w-full bg-[#F5F2EA] text-[#1E293B] border border-[#DDD5C3] flex flex-col justify-between min-h-[340px]"
+          "w-full bg-[#F5F2EA] text-[#1E293B] border border-[#DDD5C3] flex flex-col justify-between min-h-85"
         )}
       >
         {spineOverlay}
@@ -386,7 +386,7 @@ export function BookCoverCard({
       aria-label={`Open business story: ${article.title}`}
       className={cn(
         baseButtonCls,
-        "w-full bg-white text-[#1E293B] border border-[#E2E8F0] flex flex-col justify-between min-h-[340px]"
+        "w-full bg-white text-[#1E293B] border border-[#E2E8F0] flex flex-col justify-between min-h-85"
       )}
     >
       {spineOverlay}
