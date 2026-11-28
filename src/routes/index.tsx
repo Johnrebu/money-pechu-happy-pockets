@@ -47,6 +47,7 @@ import {
   articleToStoryItem,
   type StoryItem,
 } from "@/components/ui/money-pechu-story-rail";
+import { LivingLibrarySection } from "@/components/library/LivingLibrarySection";
 
 const HeroR3FMarketScene = React.lazy(() =>
   import("@/components/brand/HeroR3FMarketScene").then((m) => ({ default: m.HeroR3FMarketScene }))
@@ -79,7 +80,16 @@ export const Route = createFileRoute("/")({
 });
 
 export function IndexPage() {
-  const [viewMode, setViewMode] = useState<"book" | "standard">("book");
+  const [viewMode, setViewMode] = useState<"book" | "standard">(() => {
+    if (typeof window !== "undefined") {
+      try {
+        if (sessionStorage.getItem("mp_living_library_state_v1")) return "standard";
+      } catch {
+        // ignore
+      }
+    }
+    return "book";
+  });
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -355,6 +365,9 @@ export function IndexPage() {
             </div>
           </div>
         </section>
+
+        {/* The Living Financial Library: Interactive Bookstore Discovery & Reading Experience */}
+        <LivingLibrarySection />
 
         {/* Interactive Story Rail (Reelipse-Inspired Editorial Carousel) */}
         <MoneyPechuStoryRail

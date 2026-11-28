@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   TrendingUp,
@@ -11,8 +11,35 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
+import { PeakChart } from "@/components/ui/peak-chart";
+
+const GOLD_DEFAULT_PEAK = {
+  data: [74200, 74900, 75450, 75100, 76200, 77100, 77950, 78820, 78450],
+  labels: ["W1", "W1+", "W2", "W2+", "W3", "W3+", "W4", "Peak", "Now"],
+  value: 78820,
+  caption: "Monthly 24K Gold Peak",
+};
+
+const GOLD_SERIES: Record<string, { data: number[]; labels: string[]; value: number; caption: string }> = {
+  Weekly: {
+    data: [77800, 78050, 78210, 78150, 78450, 78390, 78450],
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Today"],
+    value: 78450,
+    caption: "24K Gold / 10g (INR)",
+  },
+  Monthly: GOLD_DEFAULT_PEAK,
+  Yearly: {
+    data: [62400, 63800, 65900, 68200, 71500, 70800, 72900, 74500, 76800, 78820, 78450],
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+    value: 78820,
+    caption: "2026 Gold Bull Run Peak",
+  },
+};
 
 export function MarketInsightsSection() {
+  const [goldPeriod, setGoldPeriod] = useState("Monthly");
+  const goldPeak = GOLD_SERIES[goldPeriod] ?? GOLD_DEFAULT_PEAK;
+
   const sectorData = [
     { sector: "Nifty Bank", change: "+1.24%", up: true, rsi: "62 (Bullish)" },
     { sector: "Nifty IT", change: "-0.45%", up: false, rsi: "48 (Neutral)" },
@@ -167,6 +194,25 @@ export function MarketInsightsSection() {
             <div className="mt-4 pt-3 border-t border-amber-200/60 flex items-center justify-between text-xs font-bold text-amber-900">
               <span>உதாரணம்: 30 வயதுக்கு &rarr; 70% ஈக்விட்டி + 30% தங்கம்/FD</span>
             </div>
+          </div>
+
+          {/* 24K Gold Peak Chart */}
+          <div className="flex justify-center pt-2">
+            <PeakChart
+              width={360}
+              accent="#39B54A"
+              data={goldPeak.data}
+              labels={goldPeak.labels}
+              value={goldPeak.value}
+              valueSuffix=""
+              decimals={0}
+              title="24K Gold Peak (10g)"
+              caption={goldPeak.caption}
+              updatedText="Bullion Live"
+              period={goldPeriod}
+              onPeriodChange={setGoldPeriod}
+              formatValue={(v) => `₹${Math.round(v).toLocaleString("en-IN")}`}
+            />
           </div>
         </div>
       </div>

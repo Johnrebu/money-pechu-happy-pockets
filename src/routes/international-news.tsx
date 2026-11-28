@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArticleCard, CategoryTag } from "@/components/brand/ArticleCard";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
+import { PeakChart } from "@/components/ui/peak-chart";
 import { articlesData, type Article } from "@/data/articles";
 
 export const Route = createFileRoute("/international-news")({
@@ -38,9 +39,34 @@ const globalMarketPulse = [
   { name: "US 10Y YIELD", value: "4.31%", change: "-0.03 (-0.69%)", up: false },
 ];
 
+const GLOBAL_DEFAULT_PEAK = {
+  data: [5690, 5740, 5785, 5760, 5820, 5895, 5960, 6012, 5990, 5984],
+  labels: ["D1", "D4", "D8", "D12", "D16", "D20", "D24", "Peak", "D28", "Now"],
+  value: 6012,
+  caption: "S&P 500 30-Day Peak",
+};
+
+const GLOBAL_PEAK_SERIES: Record<string, { data: number[]; labels: string[]; value: number; caption: string }> = {
+  Weekly: {
+    data: [5890, 5915, 5902, 5948, 5984, 5971, 5984],
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Today"],
+    value: 5984,
+    caption: "Wall Street Weekly Peak",
+  },
+  Monthly: GLOBAL_DEFAULT_PEAK,
+  Yearly: {
+    data: [4780, 4950, 5120, 5040, 5280, 5460, 5590, 5640, 5760, 5850, 6012],
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+    value: 6012,
+    caption: "52-Week Global High",
+  },
+};
+
 function InternationalNewsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [chartPeriod, setChartPeriod] = useState("Monthly");
+  const globalPeak = GLOBAL_PEAK_SERIES[chartPeriod] ?? GLOBAL_DEFAULT_PEAK;
 
   const internationalArticles = articlesData.filter(
     (a) => a.isDomestic === false || ["Global Markets", "Gold & Commodities", "Value Investing"].includes(a.category)
@@ -216,6 +242,25 @@ function InternationalNewsPage() {
                     உலகளாவிய எச்சரிக்கைகள் &rarr;
                   </Link>
                 </div>
+              </div>
+
+              {/* Interactive S&P 500 Peak Chart */}
+              <div className="flex justify-center">
+                <PeakChart
+                  width={330}
+                  accent="#1678ff"
+                  data={globalPeak.data}
+                  labels={globalPeak.labels}
+                  value={globalPeak.value}
+                  valueSuffix=""
+                  decimals={0}
+                  title="S&P 500 Peak"
+                  caption={globalPeak.caption}
+                  updatedText="Wall Street Live"
+                  period={chartPeriod}
+                  onPeriodChange={setChartPeriod}
+                  formatValue={(v) => `${Math.round(v).toLocaleString("en-US")}`}
+                />
               </div>
 
               {/* Trending Stories */}

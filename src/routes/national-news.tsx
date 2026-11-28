@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArticleCard, CategoryTag } from "@/components/brand/ArticleCard";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
+import { PeakChart } from "@/components/ui/peak-chart";
 import { articlesData, type Article } from "@/data/articles";
 
 export const Route = createFileRoute("/national-news")({
@@ -38,9 +39,34 @@ const marketPulse = [
   { name: "USD / INR", value: "₹84.38", change: "+0.04 (+0.05%)", up: true },
 ];
 
+const NIFTY_DEFAULT_PEAK = {
+  data: [23680, 23790, 23910, 23840, 24020, 24180, 24390, 24620, 24510, 24480.85],
+  labels: ["W1", "W1+", "W2", "W2+", "W3", "W3+", "W4", "Peak", "Now", "Close"],
+  value: 24620,
+  caption: "30-Day NSE Peak",
+};
+
+const NIFTY_PEAK_SERIES: Record<string, { data: number[]; labels: string[]; value: number; caption: string }> = {
+  Weekly: {
+    data: [24120, 24210, 24185, 24340, 24480, 24425, 24480.85],
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Today"],
+    value: 24480,
+    caption: "Weekly High Momentum",
+  },
+  Monthly: NIFTY_DEFAULT_PEAK,
+  Yearly: {
+    data: [21450, 21890, 22320, 22650, 22980, 23540, 24120, 24860, 25110, 24780, 24480],
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+    value: 25110,
+    caption: "52-Week Peak Level",
+  },
+};
+
 function NationalNewsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [chartPeriod, setChartPeriod] = useState("Monthly");
+  const niftyPeak = NIFTY_PEAK_SERIES[chartPeriod] ?? NIFTY_DEFAULT_PEAK;
 
   const domesticArticles = articlesData.filter(
     (a) => a.isDomestic !== false && a.category !== "Global Markets"
@@ -216,6 +242,25 @@ function NationalNewsPage() {
                     நேரலை எச்சரிக்கைகள் &rarr;
                   </Link>
                 </div>
+              </div>
+
+              {/* Interactive NIFTY 50 Peak Chart */}
+              <div className="flex justify-center">
+                <PeakChart
+                  width={330}
+                  accent="#39B54A"
+                  data={niftyPeak.data}
+                  labels={niftyPeak.labels}
+                  value={niftyPeak.value}
+                  valueSuffix=""
+                  decimals={0}
+                  title="NIFTY 50 Peak"
+                  caption={niftyPeak.caption}
+                  updatedText="Live NSE"
+                  period={chartPeriod}
+                  onPeriodChange={setChartPeriod}
+                  formatValue={(v) => `${Math.round(v).toLocaleString("en-IN")}`}
+                />
               </div>
 
               {/* Trending Stories */}

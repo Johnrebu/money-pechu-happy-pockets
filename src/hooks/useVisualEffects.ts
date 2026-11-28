@@ -24,7 +24,6 @@ export function usePrefersReducedMotion(): boolean {
  */
 export function useWebGLSupport(): boolean {
   const [supported, setSupported] = useState(false);
-
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
