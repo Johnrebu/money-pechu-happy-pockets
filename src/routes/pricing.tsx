@@ -164,7 +164,7 @@ const faqs = [
 ];
 
 function PricingPage() {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("annual");
+  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
@@ -188,7 +188,50 @@ function PricingPage() {
         </section>
 
         {/* Pricing Cards */}
-        <section className="mx-auto max-w-7xl px-4 py-16">
+        <section id="plans" className="mx-auto max-w-7xl px-4 py-16">
+          {selectedPlan && (
+            <div
+              role="status"
+              className="mb-10 rounded-xl border border-[#13865C]/40 bg-emerald-50/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#13865C]">
+                  Selected Plan · {selectedPlan.name} ({selectedPlan.price} / {selectedPlan.period})
+                </p>
+                <p className="mt-1 font-tamil text-sm text-foreground">
+                  {selectedPlan.id === "free"
+                    ? "இலவச வாசகர் கணக்கு தயார் — இப்போதே செய்திகளை வாசிக்கலாம்."
+                    : `${selectedPlan.nameTa} திட்டத்தைத் தேர்வு செய்துள்ளீர்கள். பணம் செலுத்தி உடனடியாக செயல்படுத்தவும்.`}
+                </p>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0">
+                {selectedPlan.id === "free" ? (
+                  <Link
+                    to="/national-news"
+                    className="rounded-lg bg-[#13865C] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F6F4C] transition-colors"
+                  >
+                    செய்திகளைப் படிக்க &rarr;
+                  </Link>
+                ) : (
+                  <a
+                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Hi Money Pechu team, I would like to subscribe to ${selectedPlan.name} (${selectedPlan.price} ${selectedPlan.period}).`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-[#13865C] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F6F4C] transition-colors"
+                  >
+                    Activate via Support &rarr;
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedPlan(null)}
+                  className="rounded-lg border border-border bg-white px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {plans.map((plan) => {
               const isPopular = plan.popular;
@@ -254,7 +297,8 @@ function PricingPage() {
                   <div className="mt-8 pt-4">
                     <button
                       type="button"
-                      className={`w-full py-3 text-sm font-semibold transition-all rounded-xs cursor-pointer ${
+                      onClick={() => setSelectedPlan(plan)}
+                      className={`w-full py-3 text-sm font-semibold transition-all rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                         isPopular
                           ? "bg-primary text-primary-foreground shadow hover:bg-primary/90"
                           : isVip
@@ -359,7 +403,7 @@ function PricingPage() {
               </a>
               <Link
                 to="/books"
-                className="border border-white/30 px-6 py-3 text-sm font-semibold hover:bg-white hover:text-slate-950 transition-all"
+                className="border border-border bg-white px-6 py-3 rounded-xl text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-all"
               >
                 புத்தகங்களைப் பார்வையிட
               </Link>

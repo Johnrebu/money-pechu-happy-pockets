@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { articlesData, type Article } from "@/data/articles";
+import { fetchWpArticleBySlugFn, fetchWpLibraryPostsFn } from "@/lib/wp-server-fn";
 
 export type BookCoverVariant =
   | "featured"
@@ -111,15 +112,19 @@ export const LIBRARY_SECTIONS: LibrarySection[] = [
   },
 ];
 
-const WP_API_BASE = "https://moneypechu.com/wp-json/wp/v2";
-
 function stripHtml(html: string): string {
   return html
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
+    .replace(/&#8211;/g, "–")
+    .replace(/&#8212;/g, "—")
+    .replace(/&#8216;/g, "'")
     .replace(/&#8217;/g, "'")
+    .replace(/&#8220;/g, '"')
+    .replace(/&#8221;/g, '"')
+    .replace(/&#038;/g, "&")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -161,7 +166,7 @@ export const FALLBACK_LIBRARY_ARTICLES: LibraryArticle[] = articlesData.map((a, 
   toLibraryArticle(a, idx)
 );
 
-interface WPPostRaw {
+export interface WPPostRaw {
   id: number;
   slug: string;
   link: string;
@@ -176,7 +181,7 @@ interface WPPostRaw {
   };
 }
 
-function mapWpPost(post: WPPostRaw, index: number): LibraryArticle {
+export function mapWpPost(post: WPPostRaw, index: number): LibraryArticle {
   const title = stripHtml(post.title?.rendered || "Money Pechu Story");
   const excerpt = stripHtml(post.excerpt?.rendered || "");
   const contentHtml = post.content?.rendered || "";
@@ -217,32 +222,8 @@ export async function fetchLibraryArticles(): Promise<{
   articles: LibraryArticle[];
   source: "wordpress" | "editorial-archive";
 }> {
-  if (typeof window === "undefined") {
-    return { articles: FALLBACK_LIBRARY_ARTICLES, source: "editorial-archive" };
-  }
-
   try {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(`${WP_API_BASE}/posts?_embed&per_page=12`, {
-      signal: controller.signal,
-      headers: { Accept: "application/json" },
-    });
-    window.clearTimeout(timer);
-
-    if (!res.ok) {
-      return { articles: FALLBACK_LIBRARY_ARTICLES, source: "editorial-archive" };
-    }
-
-    const json = (await res.json()) as WPPostRaw[];
-    if (!Array.isArray(json) || json.length === 0) {
-      return { articles: FALLBACK_LIBRARY_ARTICLES, source: "editorial-archive" };
-    }
-
-    return {
-      articles: json.map((post, idx) => mapWpPost(post, idx)),
-      source: "wordpress",
-    };
+    return await fetchWpLibraryPostsFn();
   } catch {
     return { articles: FALLBACK_LIBRARY_ARTICLES, source: "editorial-archive" };
   }
@@ -277,6 +258,27 @@ export function useLibraryArticles() {
     queryFn: fetchLibraryArticles,
     initialData: { articles: FALLBACK_LIBRARY_ARTICLES, source: "editorial-archive" as const },
     staleTime: 1000 * 60 * 5,
+    retry: false,
+  });
+}
+
+export function useLibraryArticleBySlug(slug: string) {
+  const { data } = useLibraryArticles();
+  const cachedMatch = findLibraryArticleBySlug(data.articles, slug);
+
+  return useQuery({
+    queryKey: ["money-pechu-library-article", slug],
+    queryFn: async () => {
+      const wpArticle = await fetchWpArticleBySlugFn({ data: slug });
+      return (
+        wpArticle ??
+        findLibraryArticleBySlug(FALLBACK_LIBRARY_ARTICLES, slug) ??
+        FALLBACK_LIBRARY_ARTICLES[0]!
+      );
+    },
+    initialData: cachedMatch,
+    enabled: !cachedMatch,
+    staleTime: 1000 * 60 * 10,
     retry: false,
   });
 }

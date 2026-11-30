@@ -233,9 +233,9 @@ function BooksPage() {
                           setShow360Modal(true);
                         }}
                         title="Open 3D 360° Inspection"
-                        className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-md bg-[#39B54A] hover:bg-[#2e943c] text-white shadow-sm transition-colors cursor-pointer"
+                        className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-md bg-[#13865C] hover:bg-[#0F6F4C] text-white shadow-sm transition-colors cursor-pointer"
                       >
-                        <Box className="h-3 w-3 text-emerald-400" />
+                        <Box className="h-3 w-3 text-white" />
                         <span>3D பார்வை</span>
                       </button>
                       <img

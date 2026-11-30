@@ -118,21 +118,23 @@ export function CartSheet() {
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.id, -1)}
-                              className="px-2 py-0.5 text-xs hover:bg-muted text-muted-foreground hover:text-foreground"
+                              aria-label={`Decrease quantity of ${item.title}`}
+                              className="px-2.5 py-1 text-xs hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
                             >
                               <Minus className="h-3 w-3" />
                             </button>
-                            <span className="px-2 text-xs font-bold font-mono">{item.quantity}</span>
+                            <span className="px-2.5 text-xs font-bold font-mono tabular-nums">{item.quantity}</span>
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.id, 1)}
-                              className="px-2 py-0.5 text-xs hover:bg-muted text-muted-foreground hover:text-foreground"
+                              aria-label={`Increase quantity of ${item.title}`}
+                              className="px-2.5 py-1 text-xs hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
                             >
                               <Plus className="h-3 w-3" />
                             </button>
                           </div>
 
-                          <div className="text-right">
+                          <div className="text-right tabular-nums">
                             <span className="font-display text-sm font-bold text-foreground">
                               ₹{item.price * item.quantity}
                             </span>

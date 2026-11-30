@@ -15,6 +15,7 @@ import {
   FALLBACK_LIBRARY_ARTICLES,
   articleSlugKey,
   findLibraryArticleBySlug,
+  useLibraryArticleBySlug,
   useLibraryArticles,
 } from "@/lib/wordpress";
 import { BookCoverCard } from "@/components/library/BookCoverCard";
@@ -44,9 +45,11 @@ function ArticleReadingRoomPage() {
   const { slug } = Route.useParams();
   const navigate = useNavigate();
   const { data } = useLibraryArticles();
+  const { data: singleArticle } = useLibraryArticleBySlug(slug);
   const articles = data.articles;
 
   const article =
+    singleArticle ??
     findLibraryArticleBySlug(articles, slug) ??
     findLibraryArticleBySlug(FALLBACK_LIBRARY_ARTICLES, slug) ??
     articles[0];
