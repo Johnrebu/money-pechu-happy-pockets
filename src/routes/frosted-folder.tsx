@@ -1,7 +1,12 @@
 "use client";
 
 import React from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { FrostedFolderLookbook, type FolderSheet } from "@/components/ui/frosted-folder-lookbook";
+
+export const Route = createFileRoute("/frosted-folder")({
+  component: FrostedFolderDemoPage,
+});
 
 // Sample sheets using Unsplash placeholder images
 const sampleSheets: FolderSheet[] = [

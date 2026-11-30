@@ -42,7 +42,7 @@ export const fetchWpLibraryPostsFn = createServerFn({ method: "GET" }).handler(
 );
 
 export const fetchWpArticleBySlugFn = createServerFn({ method: "GET" })
-  .inputValidator((slug: string) => slug)
+  .validator((slug: string) => slug)
   .handler(async ({ data: slug }): Promise<LibraryArticle | null> => {
     try {
       const cleanSlug = decodeURIComponent(slug).replace(/^\/+|\/+$/g, "");

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as BooksRouteImport } from './routes/books'
+import { Route as FrostedFolderRouteImport } from './routes/frosted-folder'
 import { Route as InternationalNewsRouteImport } from './routes/international-news'
 import { Route as NationalNewsRouteImport } from './routes/national-news'
 import { Route as PremiumRouteImport } from './routes/premium'
@@ -33,6 +34,11 @@ const ArchivesRoute = ArchivesRouteImport.update({
 const BooksRoute = BooksRouteImport.update({
   id: '/books',
   path: '/books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrostedFolderRoute = FrostedFolderRouteImport.update({
+  id: '/frosted-folder',
+  path: '/frosted-folder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InternationalNewsRoute = InternationalNewsRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/archives': typeof ArchivesRoute
   '/books': typeof BooksRoute
+  '/frosted-folder': typeof FrostedFolderRoute
   '/international-news': typeof InternationalNewsRoute
   '/national-news': typeof NationalNewsRoute
   '/premium': typeof PremiumRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/archives': typeof ArchivesRoute
   '/books': typeof BooksRoute
+  '/frosted-folder': typeof FrostedFolderRoute
   '/international-news': typeof InternationalNewsRoute
   '/national-news': typeof NationalNewsRoute
   '/premium': typeof PremiumRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/archives': typeof ArchivesRoute
   '/books': typeof BooksRoute
+  '/frosted-folder': typeof FrostedFolderRoute
   '/international-news': typeof InternationalNewsRoute
   '/national-news': typeof NationalNewsRoute
   '/premium': typeof PremiumRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/archives'
     | '/books'
+    | '/frosted-folder'
     | '/international-news'
     | '/national-news'
     | '/premium'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/archives'
     | '/books'
+    | '/frosted-folder'
     | '/international-news'
     | '/national-news'
     | '/premium'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/archives'
     | '/books'
+    | '/frosted-folder'
     | '/international-news'
     | '/national-news'
     | '/premium'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArchivesRoute: typeof ArchivesRoute
   BooksRoute: typeof BooksRoute
+  FrostedFolderRoute: typeof FrostedFolderRoute
   InternationalNewsRoute: typeof InternationalNewsRoute
   NationalNewsRoute: typeof NationalNewsRoute
   PremiumRoute: typeof PremiumRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/books'
       fullPath: '/books'
       preLoaderRoute: typeof BooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frosted-folder': {
+      id: '/frosted-folder'
+      path: '/frosted-folder'
+      fullPath: '/frosted-folder'
+      preLoaderRoute: typeof FrostedFolderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/international-news': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArchivesRoute: ArchivesRoute,
   BooksRoute: BooksRoute,
+  FrostedFolderRoute: FrostedFolderRoute,
   InternationalNewsRoute: InternationalNewsRoute,
   NationalNewsRoute: NationalNewsRoute,
   PremiumRoute: PremiumRoute,
