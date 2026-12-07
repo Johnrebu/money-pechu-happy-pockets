@@ -141,7 +141,7 @@ export function ModernNavbar({
             {/* Single-line Subscribe CTA Button */}
             <Link
               to="/pricing"
-              className="hidden sm:inline-flex min-w-[108px] items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl bg-[#13865C] text-white text-xs sm:text-sm font-bold hover:bg-[#0F6F4C] transition-all shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
+              className="hidden sm:inline-flex min-w-27 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl bg-[#13865C] text-white text-xs sm:text-sm font-bold hover:bg-[#0F6F4C] transition-all shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
             >
               <span>{lang === "ta" ? "சந்தா" : "Subscribe"}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

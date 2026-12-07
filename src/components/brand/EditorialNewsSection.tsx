@@ -50,7 +50,7 @@ export function EditorialNewsSection({ lang }: EditorialNewsSectionProps) {
     <section
       id="editorial-news"
       aria-labelledby="news-heading"
-      className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 border-b border-[#E4DFD3]"
+      className="mx-auto max-w-300 px-4 py-16 sm:px-6 lg:px-8 border-b border-[#E4DFD3]"
     >
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -110,7 +110,7 @@ export function EditorialNewsSection({ lang }: EditorialNewsSectionProps) {
           <Link
             to="/article/$slug"
             params={{ slug: articleSlugKey(featured.slug) }}
-            className="group lg:col-span-7 flex flex-col overflow-hidden rounded-[12px] border border-[#E4DFD3] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13865C]"
+            className="group lg:col-span-7 flex flex-col overflow-hidden rounded-2xl border border-[#E4DFD3] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13865C]"
           >
             <div className="aspect-video w-full overflow-hidden bg-stone-100">
               <img
@@ -149,7 +149,7 @@ export function EditorialNewsSection({ lang }: EditorialNewsSectionProps) {
         )}
 
         {/* Compact List */}
-        <div className="lg:col-span-5 divide-y divide-[#E4DFD3] rounded-[12px] border border-[#E4DFD3] bg-white px-5 shadow-sm">
+        <div className="lg:col-span-5 divide-y divide-[#E4DFD3] rounded-2xl border border-[#E4DFD3] bg-white px-5 shadow-sm">
           {compactList.map((art) => (
             <Link
               key={art.id}
@@ -164,7 +164,7 @@ export function EditorialNewsSection({ lang }: EditorialNewsSectionProps) {
                 onError={(e) => {
                   e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
                 }}
-                className="h-16 w-24 shrink-0 rounded-[8px] bg-stone-100 object-cover"
+                className="h-16 w-24 shrink-0 rounded-xl bg-stone-100 object-cover"
               />
               <div className="min-w-0 flex-1">
                 <span className="text-[11px] font-bold text-[#9A7414]">

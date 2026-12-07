@@ -4,7 +4,7 @@ import {
   mapWpPost,
   type LibraryArticle,
   type WPPostRaw,
-} from "@/lib/wordpress";
+} from "@/lib/wp-shared";
 
 const WP_API_BASE = "https://moneypechu.com/wp-json/wp/v2";
 

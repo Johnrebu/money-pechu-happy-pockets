@@ -138,7 +138,7 @@ export function IndexPage() {
             }}
           />
 
-          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div className="relative z-10 mx-auto max-w-300 px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
               {/* Left Copy Column (~55%) */}
               <div className="w-full lg:w-[54%] space-y-6">
@@ -191,7 +191,7 @@ export function IndexPage() {
                       setViewMode("book");
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="inline-flex items-center gap-2 rounded-[12px] bg-[#C9A227] px-6 py-3.5 text-sm font-extrabold text-[#0E1A16] shadow-md transition-all hover:bg-[#D9B43A] hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F0E1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1A16]"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-[#C9A227] px-6 py-3.5 text-sm font-extrabold text-[#0E1A16] shadow-md transition-all hover:bg-[#D9B43A] hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F0E1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1A16]"
                   >
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                     <span className={lang === "ta" ? "font-tamil" : "font-sans"}>
@@ -201,7 +201,7 @@ export function IndexPage() {
 
                   <a
                     href="#wealth-calculator"
-                    className="inline-flex items-center gap-2 rounded-[12px] border border-[#C9A227]/70 bg-transparent px-6 py-3.5 text-sm font-bold text-[#F5F0E1] transition-all hover:border-[#C9A227] hover:bg-[#C9A227]/10 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
+                    className="inline-flex items-center gap-2 rounded-2xl border border-[#C9A227]/70 bg-transparent px-6 py-3.5 text-sm font-bold text-[#F5F0E1] transition-all hover:border-[#C9A227] hover:bg-[#C9A227]/10 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
                   >
                     <span className={lang === "ta" ? "font-tamil" : "font-sans"}>
                       {lang === "ta" ? "கருவிகளைப் பார்க்க" : "Explore Tools"}
@@ -244,7 +244,7 @@ export function IndexPage() {
 
               {/* Right Visual Anchor (~42% width): 24K Gold Bullion & Editorial Balance */}
               <div className="w-full lg:w-[43%]">
-                <div className="overflow-hidden rounded-[12px] border border-[#C9A227]/30 bg-[#0A1410] shadow-2xl">
+                <div className="overflow-hidden rounded-2xl border border-[#C9A227]/30 bg-[#0A1410] shadow-2xl">
                   <img
                     src="/site-assets/4a1614f8ea559a40.webp"
                     alt={

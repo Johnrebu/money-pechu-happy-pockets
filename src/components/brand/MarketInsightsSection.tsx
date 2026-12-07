@@ -216,7 +216,7 @@ export function MarketInsightsSection() {
               />
             </div>
           ) : (
-            <div className="rounded-[12px] border border-[#E4DFD3] bg-[#FAF8F3] p-6 text-center text-xs font-semibold text-slate-500">
+            <div className="rounded-2xl border border-[#E4DFD3] bg-[#FAF8F3] p-6 text-center text-xs font-semibold text-slate-500">
               24K Gold Peak (10g) — Updating…
             </div>
           )}

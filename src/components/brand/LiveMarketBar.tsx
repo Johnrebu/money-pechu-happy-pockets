@@ -38,7 +38,7 @@ export function LiveMarketBar({ onOpenMarketModal, lang = "ta" }: LiveMarketBarP
 
   return (
     <div className="border-b border-[#E4DFD3] bg-[#FAF8F3] text-[#142333] text-xs overflow-hidden select-none py-2.5">
-      <div className="mx-auto max-w-[1200px] flex items-center px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-300 flex items-center px-4 sm:px-6 lg:px-8">
         {/* Live Badge - Clickable to open Market Info Modal */}
         <button
           type="button"

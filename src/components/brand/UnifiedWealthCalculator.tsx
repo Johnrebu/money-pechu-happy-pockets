@@ -44,7 +44,7 @@ export function UnifiedWealthCalculator({ lang }: UnifiedWealthCalculatorProps) 
     <section
       id="wealth-calculator"
       aria-labelledby="calc-heading"
-      className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8"
+      className="mx-auto max-w-300 px-4 py-16 sm:px-6 lg:px-8"
     >
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -65,7 +65,7 @@ export function UnifiedWealthCalculator({ lang }: UnifiedWealthCalculatorProps) 
         <div
           role="tablist"
           aria-label={lang === "ta" ? "கால்குலேட்டர் வகைகள்" : "Calculator modes"}
-          className="inline-flex rounded-[12px] border border-[#E4DFD3] bg-[#F4EFE4] p-1"
+          className="inline-flex rounded-2xl border border-[#E4DFD3] bg-[#F4EFE4] p-1"
         >
           {tabs.map((t) => {
             const Icon = t.icon;
@@ -94,7 +94,7 @@ export function UnifiedWealthCalculator({ lang }: UnifiedWealthCalculatorProps) 
       </div>
 
       {/* Calculator Card */}
-      <div className="grid gap-8 rounded-[12px] border border-[#E4DFD3] bg-white p-6 sm:p-8 shadow-sm lg:grid-cols-12">
+      <div className="grid gap-8 rounded-2xl border border-[#E4DFD3] bg-white p-6 sm:p-8 shadow-sm lg:grid-cols-12">
         {/* Left: Controls */}
         <div className="space-y-6 lg:col-span-7">
           {tab === "sip" && (
@@ -294,7 +294,7 @@ export function UnifiedWealthCalculator({ lang }: UnifiedWealthCalculatorProps) 
         </div>
 
         {/* Right: Results Panel */}
-        <div className="flex flex-col justify-between rounded-[12px] bg-[#0E1A16] p-6 text-[#F5F0E1] lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-2xl bg-[#0E1A16] p-6 text-[#F5F0E1] lg:col-span-5">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C9A227]">
               <Calculator className="h-4 w-4" aria-hidden="true" />

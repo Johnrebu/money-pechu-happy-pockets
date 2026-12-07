@@ -1,7 +1,9 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createMemoryHistory, createRouter, rootRouteId, RouterProvider } from "@tanstack/react-router";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { CartProvider } from "@/context/CartContext";
 import { routeTree } from "@/routeTree.gen";
 
 const EXPECTED_ROUTES = [
@@ -27,5 +29,26 @@ describe("App routing", () => {
     const matches = router.matchRoutes(path);
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
+  it("renders the homepage without throwing during SSR", async () => {
+    const queryClient = new QueryClient();
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/"] }),
+      context: { queryClient },
+    });
+    await router.load();
+
+    const html = renderToString(
+      <QueryClientProvider client={queryClient}>
+        <CartProvider>
+          <RouterProvider router={router} />
+        </CartProvider>
+      </QueryClientProvider>
+    );
+
+    expect(html).toContain("Money Pechu");
+    expect(html).not.toContain("This page didn't load");
   });
 });
