@@ -18,19 +18,11 @@ import { cn } from "@/lib/utils";
 interface ModernNavbarProps {
   onSearchClick?: (() => void) | undefined;
   onToggleJournal?: (() => void) | undefined;
-  lang?: "ta" | "en" | undefined;
-  onToggleLang?: (() => void) | undefined;
 }
 
-export function ModernNavbar({
-  onSearchClick,
-  onToggleJournal,
-  lang: controlledLang,
-  onToggleLang,
-}: ModernNavbarProps) {
+export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [innerLang, setInnerLang] = useState<"ta" | "en">("ta");
-  const lang = controlledLang ?? innerLang;
+  const [lang, setLang] = useState<"ta" | "en">("ta");
   const { pathname } = useLocation();
   const { totalCount, openCart } = useCart();
   const { progress } = useScrollProgress();
@@ -38,19 +30,16 @@ export function ModernNavbar({
   const navItems = [
     { href: "/", labelTa: "முகப்பு", labelEn: "Home" },
     { href: "/national-news", labelTa: "சந்தை", labelEn: "Markets" },
-    { href: "/international-news", labelTa: "முதலீடு", labelEn: "Global" },
-    { href: "/books", labelTa: "நூல்கள்", labelEn: "Books" },
-    { href: "/archives", labelTa: "காப்பகம்", labelEn: "Archives" },
+    { href: "/international-news", labelTa: "முதலீடு", labelEn: "Investing" },
+    { href: "/archives", labelTa: "காப்பீடு", labelEn: "Insurance" },
+    { href: "/archives", labelTa: "கற்றல்", labelEn: "Learning" },
+    { href: "/books", labelTa: "நூல்கள் & கருவிகள்", labelEn: "Tools & Books" },
     { href: "/youtube-channels", labelTa: "வீடியோ", labelEn: "Videos" },
-    { href: "/premium", labelTa: "பிரீமியம்", labelEn: "Premium" },
+    { href: "/premium", labelTa: "பிரீமியம்", labelEn: "About & Premium" },
   ];
 
   const toggleLanguage = () => {
-    if (onToggleLang) {
-      onToggleLang();
-    } else {
-      setInnerLang((prev) => (prev === "ta" ? "en" : "ta"));
-    }
+    setLang((prev) => (prev === "ta" ? "en" : "ta"));
   };
 
   return (
@@ -112,39 +101,53 @@ export function ModernNavbar({
               </button>
             )}
 
-            {/* Language Toggle (Single EN/TA source of truth) */}
+            {/* Language Toggle */}
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E5E5DF] bg-white text-xs font-bold text-gray-800 hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13865C]"
-              aria-label={lang === "ta" ? "Switch to English" : "Switch to Tamil"}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E5E5DF] bg-white text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
+              title="Change Language / மொழி மாற்றம்"
             >
-              <Globe className="w-3.5 h-3.5 text-[#13865C]" aria-hidden="true" />
-              <span>{lang === "ta" ? "EN" : "தமிழ்"}</span>
+              <Globe className="w-3.5 h-3.5 text-emerald-600" />
+              <span>{lang === "ta" ? "English" : "தமிழ்"}</span>
             </button>
+
+            {/* Optional Financial Journal Book Button */}
+            {onToggleJournal && (
+              <button
+                type="button"
+                onClick={onToggleJournal}
+                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50/80 text-xs font-bold text-[#0F9D58] hover:bg-emerald-100 transition-colors shadow-2xs cursor-pointer font-tamil"
+                title="புத்தக வடிவம் (Read Financial Journal Book)"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="hidden xl:inline">நிதி நாளிதழ்</span>
+                <span className="xl:hidden">புத்தகம்</span>
+              </button>
+            )}
 
             {/* Cart Trigger */}
             <button
               type="button"
               onClick={openCart}
-              aria-label={lang === "ta" ? "புத்தகக் கூடை" : "Open Cart"}
-              className="relative p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:text-[#13865C] hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13865C]"
+              aria-label="Open Cart"
+              className="relative p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:text-[#39B54A] hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               {totalCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#13865C] px-1 text-[10px] font-bold text-white shadow-xs">
+                <span className="absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#0F9D58] px-1 text-[10px] font-bold text-white shadow-xs">
                   {totalCount}
                 </span>
               )}
             </button>
 
-            {/* Single-line Subscribe CTA Button */}
+            {/* Subscribe CTA Button in Bull Green (#39B54A) */}
             <Link
               to="/pricing"
-              className="hidden sm:inline-flex min-w-27 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl bg-[#13865C] text-white text-xs sm:text-sm font-bold hover:bg-[#0F6F4C] transition-all shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#39B54A] text-white text-xs sm:text-sm font-bold hover:bg-[#2e943c] transition-all shadow-sm hover:shadow-md cursor-pointer"
             >
-              <span>{lang === "ta" ? "சந்தா" : "Subscribe"}</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{lang === "ta" ? "சந்தா (Subscribe)" : "Subscribe"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
             {/* Mobile Menu Hamburger */}
