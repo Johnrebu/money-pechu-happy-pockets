@@ -196,24 +196,30 @@ export function MarketInsightsSection() {
             </div>
           </div>
 
-          {/* 24K Gold Peak Chart */}
-          <div className="flex justify-center pt-2">
-            <PeakChart
-              width={360}
-              accent="#39B54A"
-              data={goldPeak.data}
-              labels={goldPeak.labels}
-              value={goldPeak.value}
-              valueSuffix=""
-              decimals={0}
-              title="24K Gold Peak (10g)"
-              caption={goldPeak.caption}
-              updatedText="Bullion Live"
-              period={goldPeriod}
-              onPeriodChange={setGoldPeriod}
-              formatValue={(v) => `₹${Math.round(v).toLocaleString("en-IN")}`}
-            />
-          </div>
+          {/* 24K Gold Peak Chart (guarded against 0 / null values) */}
+          {goldPeak.value != null && goldPeak.value > 0 ? (
+            <div className="flex justify-center pt-2">
+              <PeakChart
+                width={360}
+                accent="#39B54A"
+                data={goldPeak.data}
+                labels={goldPeak.labels}
+                value={goldPeak.value}
+                valueSuffix=""
+                decimals={0}
+                title="24K Gold Peak (10g)"
+                caption={goldPeak.caption}
+                updatedText="Bullion Live"
+                period={goldPeriod}
+                onPeriodChange={setGoldPeriod}
+                formatValue={(v) => `₹${Math.round(v).toLocaleString("en-IN")}`}
+              />
+            </div>
+          ) : (
+            <div className="rounded-[12px] border border-[#E4DFD3] bg-[#FAF8F3] p-6 text-center text-xs font-semibold text-slate-500">
+              24K Gold Peak (10g) — Updating…
+            </div>
+          )}
         </div>
       </div>
     </section>

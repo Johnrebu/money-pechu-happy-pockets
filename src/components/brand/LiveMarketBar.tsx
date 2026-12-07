@@ -25,81 +25,90 @@ const marketItems: TickerItem[] = [
 
 interface LiveMarketBarProps {
   onOpenMarketModal?: () => void;
+  lang?: "ta" | "en";
 }
 
-export function LiveMarketBar({ onOpenMarketModal }: LiveMarketBarProps = {}) {
+export function LiveMarketBar({ onOpenMarketModal, lang = "ta" }: LiveMarketBarProps = {}) {
+  const nowIst = new Intl.DateTimeFormat("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Kolkata",
+  }).format(new Date());
+
   return (
-    <div className="border-b border-[#E5EDE7] bg-[#F8FAF8] text-[#26352D] text-xs overflow-hidden select-none py-2 shadow-2xs">
-      <div className="mx-auto max-w-7xl flex items-center px-4 sm:px-6 lg:px-8">
+    <div className="border-b border-[#E4DFD3] bg-[#FAF8F3] text-[#142333] text-xs overflow-hidden select-none py-2.5">
+      <div className="mx-auto max-w-[1200px] flex items-center px-4 sm:px-6 lg:px-8">
         {/* Live Badge - Clickable to open Market Info Modal */}
         <button
           type="button"
           onClick={onOpenMarketModal}
-          className="z-10 flex shrink-0 items-center gap-2 pr-4 border-r border-[#E5EDE7] bg-[#F8FAF8] hover:opacity-80 transition-opacity cursor-pointer group"
-          title="முழு சந்தை நிலவரங்களைக் காண கிளிக் செய்யவும்"
+          className="z-10 flex shrink-0 items-center gap-2 pr-4 border-r border-[#E4DFD3] bg-[#FAF8F3] hover:opacity-80 transition-opacity cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13865C] rounded-xs"
+          aria-label={lang === "ta" ? "சந்தை விவரங்கள்" : "Open full market overview"}
         >
-          <div className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]" />
-          </div>
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#26352D] font-sans group-hover:text-[#16A34A] transition-colors">
-            LIVE MARKETS
+          <span className="h-2 w-2 rounded-full bg-[#13865C]" aria-hidden="true" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#142333] font-sans group-hover:text-[#13865C] transition-colors">
+            {lang === "ta" ? "சந்தை நேரலை" : "LIVE MARKETS"}
           </span>
         </button>
 
-        {/* Marquee Track */}
+        {/* Marquee Track (pauses on hover via .animate-marquee:hover) */}
         <div
           className="overflow-hidden flex-1 ml-4 cursor-pointer"
           onClick={onOpenMarketModal}
-          title="முழு சந்தை நிலவரங்களை விரிவாகக் காண கிளிக் செய்யவும்"
         >
           <div className="animate-marquee flex items-center gap-8 py-0.5">
-            {[...marketItems, ...marketItems].map((item, idx) => (
-              <div
-                key={`${item.symbol}-${idx}`}
-                className="flex items-center gap-2 shrink-0 group transition-transform duration-200 hover:scale-105"
-              >
-                {item.isGold ? (
-                  <FloatingCoin size="xs" animate={false} className="shrink-0" />
-                ) : (
-                  <span className="text-gray-300 text-[10px]">•</span>
-                )}
-                <span className="font-bold text-[#26352D] font-sans group-hover:text-[#16A34A] transition-colors">
-                  {item.symbol}
-                </span>
-                <span className="font-mono text-[#26352D] font-extrabold">{item.price}</span>
-                <span
-                  className={`inline-flex items-center gap-0.5 font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${
-                    item.up
-                      ? "text-[#15803D] bg-[#F0FDF4] border border-[#22C55E]/30"
-                      : "text-rose-700 bg-rose-50 border border-rose-200/60"
-                  }`}
+            {[...marketItems, ...marketItems].map((item, idx) => {
+              const isFlat = item.pct === "0.00%" || item.pct === "0%";
+              return (
+                <div
+                  key={`${item.symbol}-${idx}`}
+                  className="flex items-center gap-2 shrink-0 group"
                 >
-                  {item.up ? (
-                    <TrendingUp className="h-3 w-3" />
+                  {item.isGold ? (
+                    <FloatingCoin size="xs" animate={false} className="shrink-0" />
                   ) : (
-                    <TrendingDown className="h-3 w-3" />
+                    <span className="text-stone-300 text-[10px]" aria-hidden="true">•</span>
                   )}
-                  {item.pct}
-                </span>
-              </div>
-            ))}
+                  <span className="font-bold text-[#142333] font-sans">
+                    {item.symbol}
+                  </span>
+                  <span className="font-mono text-[#142333] font-bold tabular-nums">{item.price}</span>
+                  <span
+                    className={`inline-flex items-center gap-0.5 font-mono text-[11px] font-bold px-1.5 py-0.5 rounded tabular-nums ${
+                      isFlat
+                        ? "text-slate-600 bg-slate-100 border border-slate-200"
+                        : item.up
+                          ? "text-emerald-800 bg-emerald-50 border border-emerald-200"
+                          : "text-rose-800 bg-rose-50 border border-rose-200"
+                    }`}
+                  >
+                    {!isFlat &&
+                      (item.up ? (
+                        <TrendingUp className="h-3 w-3" aria-hidden="true" />
+                      ) : (
+                        <TrendingDown className="h-3 w-3" aria-hidden="true" />
+                      ))}
+                    {item.pct}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Quick Top Mover Tag / Trigger Modal Button */}
-        <div className="hidden lg:flex shrink-0 items-center gap-3 pl-4 border-l border-[#E5EDE7] text-[11px]">
-          <span className="font-bold text-[#64748B] font-tamil">டாப் கெயினர்:</span>
-          <span className="font-bold text-[#15803D] bg-[#F0FDF4] px-2 py-0.5 rounded border border-[#22C55E]/30 font-sans">
-            TATA MOTORS +2.30%
+        {/* Timestamp & Details Trigger */}
+        <div className="hidden lg:flex shrink-0 items-center gap-3 pl-4 border-l border-[#E4DFD3] text-[11px]">
+          <span className="font-mono text-slate-500 tabular-nums">
+            as of {nowIst} IST
           </span>
           {onOpenMarketModal && (
             <button
               type="button"
               onClick={onOpenMarketModal}
-              className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-[#16A34A] bg-[#F0FDF4] hover:bg-[#16A34A] hover:text-white border border-[#16A34A]/20 transition-all cursor-pointer font-sans"
+              className="px-2.5 py-1 rounded-md text-[11px] font-bold text-[#13865C] bg-emerald-50 hover:bg-[#13865C] hover:text-white border border-emerald-200 transition-colors cursor-pointer"
             >
-              விவரங்கள் →
+              {lang === "ta" ? "விவரங்கள் →" : "Details →"}
             </button>
           )}
         </div>
