@@ -130,10 +130,7 @@ export function FeaturedGuidesHorizontal() {
           style={{ scrollBehavior: "smooth" }}
         >
           {guides.map((guide) => (
-            <div
-              key={guide.id}
-              className="min-w-75 sm:min-w-85 max-w-85 shrink-0 snap-start"
-            >
+            <div key={guide.id} className="min-w-75 sm:min-w-85 max-w-85 shrink-0 snap-start">
               <TiltCard3D
                 maxTilt={6}
                 scaleOnHover={1.02}

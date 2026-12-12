@@ -28,7 +28,9 @@ export function FinancialCalculators() {
   const totalInvestedSip = monthlySip * totalMonths;
   const futureValueSip =
     monthlyRate > 0
-      ? monthlySip * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate)
+      ? monthlySip *
+        ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) *
+        (1 + monthlyRate)
       : totalInvestedSip;
   const wealthGainSip = futureValueSip - totalInvestedSip;
 
@@ -36,7 +38,8 @@ export function FinancialCalculators() {
   const totalGoldInvested = monthlyGoldBudget * goldYears * 12;
   // Grams accumulated per month at average escalating price
   const estimatedGramsAccumulated = (monthlyGoldBudget * 12 * goldYears) / currentGoldPricePerGram;
-  const projectedGoldPriceGram = currentGoldPricePerGram * Math.pow(1 + goldAppreciationRate / 100, goldYears);
+  const projectedGoldPriceGram =
+    currentGoldPricePerGram * Math.pow(1 + goldAppreciationRate / 100, goldYears);
   const futureGoldPortfolioValue = estimatedGramsAccumulated * projectedGoldPriceGram * 0.75; // conservative estimate
 
   // Calculate Retirement
@@ -70,7 +73,8 @@ export function FinancialCalculators() {
             செல்வத்தை திட்டமிடும் கணக்கீட்டுக் கருவிகள்
           </h2>
           <p className="mt-2 font-tamil text-sm text-muted-foreground">
-            ஆனந்த் சீனிவாசன் அவர்களின் சேமிப்பு மற்றும் முதலீட்டு வழிகாட்டுதலின் அடிப்படையில் உருவாக்கப்பட்ட நிதி கணிப்பான்.
+            ஆனந்த் சீனிவாசன் அவர்களின் சேமிப்பு மற்றும் முதலீட்டு வழிகாட்டுதலின் அடிப்படையில் உருவாக்கப்பட்ட நிதி
+            கணிப்பான்.
           </p>
         </div>
 
@@ -124,8 +128,12 @@ export function FinancialCalculators() {
               <>
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
-                    <span className="font-tamil">மாதாந்திர SIP முதலீட்டுத் தொகை (Monthly Investment):</span>
-                    <span className="font-mono text-primary text-sm font-extrabold">{formatRupee(monthlySip)}</span>
+                    <span className="font-tamil">
+                      மாதாந்திர SIP முதலீட்டுத் தொகை (Monthly Investment):
+                    </span>
+                    <span className="font-mono text-primary text-sm font-extrabold">
+                      {formatRupee(monthlySip)}
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -145,8 +153,12 @@ export function FinancialCalculators() {
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
-                    <span className="font-tamil">எதிர்பார்க்கப்படும் ஆண்டு வருமானம் (Expected Return % p.a.):</span>
-                    <span className="font-mono text-primary text-sm font-extrabold">{returnRate}%</span>
+                    <span className="font-tamil">
+                      எதிர்பார்க்கப்படும் ஆண்டு வருமானம் (Expected Return % p.a.):
+                    </span>
+                    <span className="font-mono text-primary text-sm font-extrabold">
+                      {returnRate}%
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -167,7 +179,9 @@ export function FinancialCalculators() {
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
                     <span className="font-tamil">முதலீட்டுக் காலம் (Investment Horizon):</span>
-                    <span className="font-mono text-primary text-sm font-extrabold">{sipYears} ஆண்டுகள் (Years)</span>
+                    <span className="font-mono text-primary text-sm font-extrabold">
+                      {sipYears} ஆண்டுகள் (Years)
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -191,8 +205,12 @@ export function FinancialCalculators() {
               <>
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
-                    <span className="font-tamil">மாதாந்திர தங்க சேமிப்பு பட்ஜெட் (Monthly Gold Budget):</span>
-                    <span className="font-mono text-amber-600 text-sm font-extrabold">{formatRupee(monthlyGoldBudget)}</span>
+                    <span className="font-tamil">
+                      மாதாந்திர தங்க சேமிப்பு பட்ஜெட் (Monthly Gold Budget):
+                    </span>
+                    <span className="font-mono text-amber-600 text-sm font-extrabold">
+                      {formatRupee(monthlyGoldBudget)}
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -213,7 +231,9 @@ export function FinancialCalculators() {
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
                     <span className="font-tamil">சேமிப்புக் காலம் (Accumulation Horizon):</span>
-                    <span className="font-mono text-amber-600 text-sm font-extrabold">{goldYears} ஆண்டுகள்</span>
+                    <span className="font-mono text-amber-600 text-sm font-extrabold">
+                      {goldYears} ஆண்டுகள்
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -228,8 +248,12 @@ export function FinancialCalculators() {
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
-                    <span className="font-tamil">தற்போதைய 24K தங்க விலை/கிராம் (Current 24K Price):</span>
-                    <span className="font-mono text-amber-600 text-sm font-extrabold">₹{currentGoldPricePerGram}/g</span>
+                    <span className="font-tamil">
+                      தற்போதைய 24K தங்க விலை/கிராம் (Current 24K Price):
+                    </span>
+                    <span className="font-mono text-amber-600 text-sm font-extrabold">
+                      ₹{currentGoldPricePerGram}/g
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -248,7 +272,9 @@ export function FinancialCalculators() {
               <>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-bold font-tamil block mb-1">தற்போதைய வயது (Current Age):</label>
+                    <label className="text-xs font-bold font-tamil block mb-1">
+                      தற்போதைய வயது (Current Age):
+                    </label>
                     <input
                       type="number"
                       value={currentAge}
@@ -257,7 +283,9 @@ export function FinancialCalculators() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold font-tamil block mb-1">ஓய்வு பெறும் வயது (Retirement Age):</label>
+                    <label className="text-xs font-bold font-tamil block mb-1">
+                      ஓய்வு பெறும் வயது (Retirement Age):
+                    </label>
                     <input
                       type="number"
                       value={retirementAge}
@@ -269,8 +297,12 @@ export function FinancialCalculators() {
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
-                    <span className="font-tamil">இன்றைய மாதாந்திர குடும்பச் செலவு (Current Monthly Expense):</span>
-                    <span className="font-mono text-foreground text-sm font-extrabold">{formatRupee(monthlyExpense)}</span>
+                    <span className="font-tamil">
+                      இன்றைய மாதாந்திர குடும்பச் செலவு (Current Monthly Expense):
+                    </span>
+                    <span className="font-mono text-foreground text-sm font-extrabold">
+                      {formatRupee(monthlyExpense)}
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -285,8 +317,12 @@ export function FinancialCalculators() {
 
                 <div>
                   <div className="flex justify-between text-xs font-bold mb-2">
-                    <span className="font-tamil">எதிர்பார்க்கப்படும் பணவீக்க விகிதம் (Expected Inflation %):</span>
-                    <span className="font-mono text-rose-600 text-sm font-extrabold">{inflationRate}%</span>
+                    <span className="font-tamil">
+                      எதிர்பார்க்கப்படும் பணவீக்க விகிதம் (Expected Inflation %):
+                    </span>
+                    <span className="font-mono text-rose-600 text-sm font-extrabold">
+                      {inflationRate}%
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -312,13 +348,17 @@ export function FinancialCalculators() {
               {activeTab === "sip" && (
                 <div className="mt-4 space-y-4">
                   <div className="border-b border-border pb-3">
-                    <span className="text-xs text-muted-foreground block font-tamil">நீங்கள் செலுத்தும் மொத்தத் தொகை</span>
+                    <span className="text-xs text-muted-foreground block font-tamil">
+                      நீங்கள் செலுத்தும் மொத்தத் தொகை
+                    </span>
                     <span className="text-2xl font-bold font-mono text-foreground">
                       {formatRupee(totalInvestedSip)}
                     </span>
                   </div>
                   <div className="border-b border-border pb-3">
-                    <span className="text-xs text-muted-foreground block font-tamil">கூட்டு வட்டி லாபம் (Estimated Returns)</span>
+                    <span className="text-xs text-muted-foreground block font-tamil">
+                      கூட்டு வட்டி லாபம் (Estimated Returns)
+                    </span>
                     <span className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
                       +{formatRupee(wealthGainSip)}
                     </span>
@@ -337,13 +377,18 @@ export function FinancialCalculators() {
               {activeTab === "gold" && (
                 <div className="mt-4 space-y-4">
                   <div className="border-b border-border pb-3">
-                    <span className="text-xs text-muted-foreground block font-tamil">சேமிக்கப்படும் தோராய தங்கம்</span>
+                    <span className="text-xs text-muted-foreground block font-tamil">
+                      சேமிக்கப்படும் தோராய தங்கம்
+                    </span>
                     <span className="text-2xl font-bold font-mono text-amber-600">
-                      ~{Math.round(estimatedGramsAccumulated)} கிராம் ({((estimatedGramsAccumulated / 8).toFixed(1))} சவரன்)
+                      ~{Math.round(estimatedGramsAccumulated)} கிராம் (
+                      {(estimatedGramsAccumulated / 8).toFixed(1)} சவரன்)
                     </span>
                   </div>
                   <div className="border-b border-border pb-3">
-                    <span className="text-xs text-muted-foreground block font-tamil">மொத்த முதலீடு (Total Gold Invested)</span>
+                    <span className="text-xs text-muted-foreground block font-tamil">
+                      மொத்த முதலீடு (Total Gold Invested)
+                    </span>
                     <span className="text-xl font-bold font-mono text-foreground">
                       {formatRupee(totalGoldInvested)}
                     </span>
@@ -363,7 +408,8 @@ export function FinancialCalculators() {
                 <div className="mt-4 space-y-4">
                   <div className="border-b border-border pb-3">
                     <span className="text-xs text-muted-foreground block font-tamil">
-                      ஓய்வு பெறும் வயதில் தேவைப்படும் மாதாந்திர செலவு (Monthly Expense at {retirementAge}):
+                      ஓய்வு பெறும் வயதில் தேவைப்படும் மாதாந்திர செலவு (Monthly Expense at {retirementAge}
+                      ):
                     </span>
                     <span className="text-xl font-bold font-mono text-rose-600">
                       {formatRupee(futureMonthlyExpenseAtRetirement)}/மாதம்
@@ -394,4 +440,3 @@ export function FinancialCalculators() {
     </section>
   );
 }
-

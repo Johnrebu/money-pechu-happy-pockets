@@ -41,7 +41,8 @@ export function MarketInfoModal({ isOpen, onClose }: MarketInfoModalProps) {
       up: true,
       high: "24,510.40",
       low: "24,380.10",
-      anandNote: "24,200 ஆதரவு நிலை (Support Level). புதிய முதலீட்டாளர்கள் தவணை முறையில் முதலீடு செய்யலாம்.",
+      anandNote:
+        "24,200 ஆதரவு நிலை (Support Level). புதிய முதலீட்டாளர்கள் தவணை முறையில் முதலீடு செய்யலாம்.",
     },
     {
       name: "BSE SENSEX",
@@ -75,7 +76,8 @@ export function MarketInfoModal({ isOpen, onClose }: MarketInfoModalProps) {
       up: false,
       high: "₹84.48",
       low: "₹84.38",
-      anandNote: "ரூபாயின் மதிப்பு ஸ்திரமாக உள்ளது. இறக்குமதி செலவினங்களை ஆர்பிஐ தீவிரமாக கண்காணித்து வருகிறது.",
+      anandNote:
+        "ரூபாயின் மதிப்பு ஸ்திரமாக உள்ளது. இறக்குமதி செலவினங்களை ஆர்பிஐ தீவிரமாக கண்காணித்து வருகிறது.",
     },
   ];
 
@@ -134,19 +136,15 @@ export function MarketInfoModal({ isOpen, onClose }: MarketInfoModalProps) {
               >
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <span className="font-bold text-xs text-[#26352D] block">
-                      {item.name}
-                    </span>
-                    <span className="text-[10px] text-[#64748B] font-tamil">
-                      {item.nameTa}
-                    </span>
+                    <span className="font-bold text-xs text-[#26352D] block">{item.name}</span>
+                    <span className="text-[10px] text-[#64748B] font-tamil">{item.nameTa}</span>
                   </div>
                   <span
                     className={cn(
                       "inline-flex items-center gap-0.5 text-xs font-mono font-bold px-2 py-0.5 rounded-full",
                       item.up
                         ? "bg-[#F0FDF4] text-[#15803D] border border-[#DCFCE7]"
-                        : "bg-rose-50 text-rose-700 border border-rose-200"
+                        : "bg-rose-50 text-rose-700 border border-rose-200",
                     )}
                   >
                     {item.up ? (
@@ -182,20 +180,15 @@ export function MarketInfoModal({ isOpen, onClose }: MarketInfoModalProps) {
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
               {topMovers.map((m) => (
-                <div
-                  key={m.symbol}
-                  className="p-3 rounded-xl border border-[#E5EDE7] bg-[#F8FAF8]"
-                >
+                <div key={m.symbol} className="p-3 rounded-xl border border-[#E5EDE7] bg-[#F8FAF8]">
                   <span className="text-[11px] font-bold text-[#26352D] block truncate">
                     {m.symbol}
                   </span>
-                  <span className="text-xs font-black text-[#26352D] block mt-0.5">
-                    {m.price}
-                  </span>
+                  <span className="text-xs font-black text-[#26352D] block mt-0.5">{m.price}</span>
                   <span
                     className={cn(
                       "text-[10px] font-bold",
-                      m.up ? "text-[#16A34A]" : "text-rose-600"
+                      m.up ? "text-[#16A34A]" : "text-rose-600",
                     )}
                   >
                     {m.pct}
@@ -208,9 +201,7 @@ export function MarketInfoModal({ isOpen, onClose }: MarketInfoModalProps) {
 
         {/* Modal Footer */}
         <div className="px-5 py-3 border-t border-[#E5EDE7] bg-[#F8FAF8] flex items-center justify-between text-xs text-[#64748B]">
-          <span className="font-tamil">
-            நடுநிலையான நிதித் தகவல்கள் · மணி பேச்சு
-          </span>
+          <span className="font-tamil">நடுநிலையான நிதித் தகவல்கள் · மணி பேச்சு</span>
           <button
             type="button"
             onClick={onClose}

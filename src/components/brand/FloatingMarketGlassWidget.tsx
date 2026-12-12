@@ -22,7 +22,10 @@ export function FloatingMarketGlassWidget({ onOpenMarketModal }: FloatingMarketG
 
   return (
     <div className="fixed bottom-20 right-6 z-30 hidden sm:block max-w-xs">
-      <LiquidGlassSurface intensity="medium" className="rounded-2xl p-3 border border-emerald-200/70">
+      <LiquidGlassSurface
+        intensity="medium"
+        className="rounded-2xl p-3 border border-emerald-200/70"
+      >
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"

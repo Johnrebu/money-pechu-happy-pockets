@@ -182,12 +182,12 @@ function FinancialSculpture({
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
         targetRotY,
-        Math.min(1, delta * 4)
+        Math.min(1, delta * 4),
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
         targetRotX,
-        Math.min(1, delta * 4)
+        Math.min(1, delta * 4),
       );
     }
 
@@ -297,12 +297,12 @@ function CameraRig({ pointer }: { pointer: React.MutableRefObject<{ x: number; y
     camera.position.x = THREE.MathUtils.lerp(
       camera.position.x,
       pointer.current.x * 0.42,
-      Math.min(1, delta * 3)
+      Math.min(1, delta * 3),
     );
     camera.position.y = THREE.MathUtils.lerp(
       camera.position.y,
       0.32 + pointer.current.y * 0.22,
-      Math.min(1, delta * 3)
+      Math.min(1, delta * 3),
     );
     camera.lookAt(0, 0, 0);
   });

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { ModernNavbar } from "@/components/brand/ModernNavbar";
 import { LiveMarketBar } from "@/components/brand/LiveMarketBar";
-import { Hero3DCanvas } from "@/components/brand/Hero3DCanvas";
+import { FinancialCityJourney } from "@/components/brand/FinancialCityJourney";
 import { MoneyBasicsGrid } from "@/components/brand/MoneyBasicsGrid";
 import { InteractiveFinancialTools } from "@/components/brand/InteractiveFinancialTools";
 import { MarketInsightsSection } from "@/components/brand/MarketInsightsSection";
@@ -33,7 +33,6 @@ import { Scroll3DShowcase } from "@/components/brand/Scroll3DShowcase";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
 import { FinancialJournalBook } from "@/components/book/FinancialJournalBook";
 import { MoneyPechuQuartoBook } from "@/components/book/MoneyPechuQuartoBook";
-import { HeroBullBear3D } from "@/components/brand/HeroBullBear3D";
 import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthHeroCard";
 import { SpotlightSearchModal } from "@/components/brand/SpotlightSearchModal";
 import { FinancialAIToolsSuite } from "@/components/brand/FinancialAIToolsSuite";
@@ -49,12 +48,6 @@ import {
 } from "@/components/ui/money-pechu-story-rail";
 import { LivingLibrarySection } from "@/components/library/LivingLibrarySection";
 
-const HeroR3FMarketScene = React.lazy(() =>
-  import("@/components/brand/HeroR3FMarketScene").then((m) => ({ default: m.HeroR3FMarketScene }))
-);
-const HeroShaderGradient = React.lazy(() =>
-  import("@/components/brand/HeroShaderGradient").then((m) => ({ default: m.HeroShaderGradient }))
-);
 import { booksData } from "@/data/books";
 import { cn } from "@/lib/utils";
 
@@ -70,8 +63,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Money Pechu — Tamil Financial Literacy & Investment News" },
       {
         property: "og:description",
-        content:
-          "பணத்தை புரிந்துகொள்ள எளிமையான வழி. Trust. Growth. Wealth for every Tamil family.",
+        content: "பணத்தை புரிந்துகொள்ள எளிமையான வழி. Trust. Growth. Wealth for every Tamil family.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -80,16 +72,7 @@ export const Route = createFileRoute("/")({
 });
 
 export function IndexPage() {
-  const [viewMode, setViewMode] = useState<"book" | "standard">(() => {
-    if (typeof window !== "undefined") {
-      try {
-        if (sessionStorage.getItem("mp_living_library_state_v1")) return "standard";
-      } catch {
-        // ignore
-      }
-    }
-    return "book";
-  });
+  const [viewMode, setViewMode] = useState<"book" | "standard">("standard");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -115,7 +98,10 @@ export function IndexPage() {
   const [leadStory, ...otherArticles] = articlesData;
 
   const storyRailItems: StoryItem[] = articlesData.map((art, idx) => {
-    const marketLabels: Record<string, { label: string; badge: "bull" | "bear" | "neutral" | "gold" }> = {
+    const marketLabels: Record<
+      string,
+      { label: string; badge: "bull" | "bear" | "neutral" | "gold" }
+    > = {
       "1": { label: "+2.4% FMCG", badge: "bull" },
       "2": { label: "+1,100 pts Dow", badge: "bull" },
       "3": { label: "Corporate Pulse", badge: "neutral" },
@@ -147,12 +133,26 @@ export function IndexPage() {
 
   const filteredNews = otherArticles.filter((item) => {
     if (activeCategory === "All") return true;
-    if (activeCategory === "Stocks") return item.category.toLowerCase().includes("stock") || item.category.toLowerCase().includes("corporate");
-    if (activeCategory === "Mutual Funds") return item.category.toLowerCase().includes("mutual") || item.category.toLowerCase().includes("invest");
+    if (activeCategory === "Stocks")
+      return (
+        item.category.toLowerCase().includes("stock") ||
+        item.category.toLowerCase().includes("corporate")
+      );
+    if (activeCategory === "Mutual Funds")
+      return (
+        item.category.toLowerCase().includes("mutual") ||
+        item.category.toLowerCase().includes("invest")
+      );
     if (activeCategory === "Insurance") return item.category.toLowerCase().includes("insurance");
-    if (activeCategory === "Economy") return item.category.toLowerCase().includes("economy") || item.isDomestic;
-    if (activeCategory === "Global Markets") return !item.isDomestic || item.category.toLowerCase().includes("global");
-    if (activeCategory === "Personal Finance") return item.category.toLowerCase().includes("finance") || item.category.toLowerCase().includes("tax");
+    if (activeCategory === "Economy")
+      return item.category.toLowerCase().includes("economy") || item.isDomestic;
+    if (activeCategory === "Global Markets")
+      return !item.isDomestic || item.category.toLowerCase().includes("global");
+    if (activeCategory === "Personal Finance")
+      return (
+        item.category.toLowerCase().includes("finance") ||
+        item.category.toLowerCase().includes("tax")
+      );
     return true;
   });
 
@@ -168,10 +168,7 @@ export function IndexPage() {
         />
 
         {/* Article Reader Modal */}
-        <ArticleReaderModal
-          article={selectedArticle}
-          onClose={() => setSelectedArticle(null)}
-        />
+        <ArticleReaderModal article={selectedArticle} onClose={() => setSelectedArticle(null)} />
 
         {/* Spotlight Command Palette Modal */}
         <SpotlightSearchModal
@@ -181,16 +178,10 @@ export function IndexPage() {
         />
 
         {/* Market Info Modal */}
-        <MarketInfoModal
-          isOpen={marketModalOpen}
-          onClose={() => setMarketModalOpen(false)}
-        />
+        <MarketInfoModal isOpen={marketModalOpen} onClose={() => setMarketModalOpen(false)} />
 
         {/* Video Preview Modal */}
-        <VideoPreviewModal
-          video={selectedVideo}
-          onClose={() => setSelectedVideo(null)}
-        />
+        <VideoPreviewModal video={selectedVideo} onClose={() => setSelectedVideo(null)} />
       </div>
     );
   }
@@ -217,10 +208,7 @@ export function IndexPage() {
       <FloatingMarketGlassWidget onOpenMarketModal={() => setMarketModalOpen(true)} />
 
       {/* Optional Liquid Metal Brand Logo Reveal */}
-      <LiquidLogoIntro
-        isOpen={showLiquidIntro}
-        onComplete={() => setShowLiquidIntro(false)}
-      />
+      <LiquidLogoIntro isOpen={showLiquidIntro} onComplete={() => setShowLiquidIntro(false)} />
 
       {/* 1. Sticky Glass Navbar with Ivory Light Blur & Scroll Progress Bar */}
       <ModernNavbar
@@ -232,139 +220,8 @@ export function IndexPage() {
       <LiveMarketBar onOpenMarketModal={() => setMarketModalOpen(true)} />
 
       <main id="main-content">
-        {/* 3. Hero Section: Shader Gradient Backdrop + R3F 3D Financial Visual */}
-        <section className="relative overflow-hidden pt-8 pb-16 lg:py-20 border-b border-[#E5E5DF] bg-white">
-          {/* Animated Shader Gradient Background (Client-Lazy + CSS Fallback) */}
-          <Suspense fallback={null}>
-            <HeroShaderGradient variant="hero" />
-          </Suspense>
-
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Column: Official Brand Headline, Subhead, CTAs & Trust Marks */}
-              <div className="lg:col-span-7 space-y-6 text-left">
-                {/* Brand Badge + Optional Liquid Logo Intro Trigger */}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/90 text-[#39B54A] text-xs font-bold border border-emerald-200 shadow-2xs">
-                    <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" />
-                    <span className="font-tamil">நம்பிக்கை · வளர்ச்சி · செல்வம்</span>
-                    <span className="text-gray-300">•</span>
-                    <span className="font-sans text-[11px] font-semibold text-gray-700">
-                      Trust. Growth. Wealth.
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowLiquidIntro(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 hover:bg-emerald-50 text-[11px] font-bold text-[#26352D] hover:text-[#15803D] border border-[#E5EDE7] shadow-2xs transition-colors cursor-pointer font-tamil"
-                    title="Watch optional Liquid Metal Logo reveal"
-                  >
-                    <Sparkles className="w-3 h-3 text-[#39B54A]" />
-                    <span>பிராண்ட் அறிமுகம் (Logo Intro)</span>
-                  </button>
-                </div>
-
-                {/* Primary Headline Matching Official Brand Guide */}
-                <div className="space-y-1">
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E293B] tracking-tight leading-[1.12]">
-                    Simplify Finance <br className="hidden sm:inline" />
-                    in Tamil and English
-                  </h1>
-                  <p className="font-tamil text-xl sm:text-2xl font-bold text-[#39B54A] pt-1">
-                    பணத்தை புரிந்துகொள்ள எளிமையான வழி
-                  </p>
-                </div>
-
-                {/* Subheadlines Matching Brand Guide */}
-                <p className="font-sans text-base sm:text-lg font-medium text-gray-600 leading-relaxed max-w-xl">
-                  Unbiased financial journalism and independent analysis for retail investors and entrepreneurs.
-                </p>
-
-                <p className="font-tamil text-sm text-gray-500 leading-relaxed max-w-xl">
-                  சுயாதீனமான நிதி இதழியல் மற்றும் நடுநிலையான முதலீட்டுக் கல்வி — நடுத்தர குடும்பங்கள் மற்றும் சிறு முதலீட்டாளர்களுக்காக.
-                </p>
-
-                {/* CTAs: Book View Toggle + Latest News + Calculators */}
-                <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setViewMode("book");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#13865C] text-white text-sm font-bold font-tamil hover:bg-[#0F6F4C] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
-                  >
-                    <BookOpen className="w-4 h-4 text-emerald-100" />
-                    <span>நிதி நாளிதழைப் படிக்க (Read Journal)</span>
-                  </button>
-
-                  <Link
-                    to="/archives"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#13865C] text-white text-sm font-bold font-sans hover:bg-[#0F6F4C] transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
-                  >
-                    <span>Explore Latest News</span>
-                    <ArrowRight className="w-4 h-4 text-emerald-100" />
-                  </Link>
-
-                  <a
-                    href="#financial-tools"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-gray-200 bg-white text-sm font-bold font-tamil text-[#1E293B] hover:bg-gray-50 transition-all shadow-2xs hover:border-[#39B54A] cursor-pointer"
-                  >
-                    <span>முதலீட்டுக் கருவிகள் (SIP & Tools)</span>
-                    <ChevronRight className="w-4 h-4 text-gray-400" />
-                  </a>
-                </div>
-
-                {/* Trust Metrics Pill Strip */}
-                <div className="pt-4 border-t border-gray-200/60 grid grid-cols-3 gap-4">
-                  <div className="flex items-start gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
-                        Trust.
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
-                        Verified editorial
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <TrendingUp className="w-4 h-4 text-[#39B54A] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
-                        Growth.
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
-                        Insights that compound
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs font-bold text-[#1E293B] font-sans leading-tight">
-                        Wealth.
-                      </p>
-                      <p className="text-[11px] text-gray-500 font-sans leading-tight mt-0.5">
-                        For every investor
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Lazy-Loaded React Three Fiber 3D Market Growth Visual */}
-              <div className="lg:col-span-5 flex justify-center">
-                <Suspense fallback={<HeroBullBear3D />}>
-                  <HeroR3FMarketScene />
-                </Suspense>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Scroll-guided 3D journey from household finance to the global economy */}
+        <FinancialCityJourney />
 
         {/* The Living Financial Library: Interactive Bookstore Discovery & Reading Experience */}
         <LivingLibrarySection />
@@ -389,8 +246,8 @@ export function IndexPage() {
                 கூட்டு வட்டி, தங்கம் & சந்தைப் பார்வைகளை நீங்களே பரிசோதிக்கவும்
               </h2>
               <p className="text-gray-600 font-tamil mt-2 text-sm sm:text-base">
-                மியூச்சுவல் ஃபண்ட் SIP-யின் 10-20 ஆண்டு கூட்டு வளர்ச்சி மற்றும் 24K தங்கத்தின் பணவீக்கப்
-                பாதுகாப்பை கீழே நேரடியாக மாற்றி கணக்கிடுங்கள்.
+                மியூச்சுவல் ஃபண்ட் SIP-யின் 10-20 ஆண்டு கூட்டு வளர்ச்சி மற்றும் 24K தங்கத்தின் பணவீக்கப் பாதுகாப்பை
+                கீழே நேரடியாக மாற்றி கணக்கிடுங்கள்.
               </p>
             </div>
 
@@ -518,11 +375,13 @@ export function IndexPage() {
                   "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                   activeCategory === cat.id
                     ? "bg-[#39B54A] text-white shadow-xs"
-                    : "bg-white text-gray-700 border border-[#E5E5DF] hover:bg-gray-50"
+                    : "bg-white text-gray-700 border border-[#E5E5DF] hover:bg-gray-50",
                 )}
               >
                 <span className="font-tamil">{cat.labelTa}</span>
-                <span className="hidden sm:inline text-[11px] opacity-70 ml-1">({cat.labelEn})</span>
+                <span className="hidden sm:inline text-[11px] opacity-70 ml-1">
+                  ({cat.labelEn})
+                </span>
               </button>
             ))}
           </div>
@@ -610,8 +469,8 @@ export function IndexPage() {
                 24K தங்கக் காசு & ஆனந்த் சீனிவாசன் நூல்கள் — நேரடி 360° ஆய்வு
               </h2>
               <p className="text-gray-600 font-tamil mt-2 text-sm sm:text-base">
-                தங்கத்தின் தூய்மை, விளிம்பின் reeded milled serrations மற்றும் புத்தக அட்டைகளை உங்கள்
-                திரையிலேயே சுழற்றி ஆய்வு செய்யுங்கள்.
+                தங்கத்தின் தூய்மை, விளிம்பின் reeded milled serrations மற்றும் புத்தக அட்டைகளை உங்கள் திரையிலேயே
+                சுழற்றி ஆய்வு செய்யுங்கள்.
               </p>
             </div>
 
@@ -637,16 +496,10 @@ export function IndexPage() {
       />
 
       {/* Reelipse-Style Market Information Modal */}
-      <MarketInfoModal
-        isOpen={marketModalOpen}
-        onClose={() => setMarketModalOpen(false)}
-      />
+      <MarketInfoModal isOpen={marketModalOpen} onClose={() => setMarketModalOpen(false)} />
 
       {/* Reelipse-Style Video Preview Modal */}
-      <VideoPreviewModal
-        video={selectedVideo}
-        onClose={() => setSelectedVideo(null)}
-      />
+      <VideoPreviewModal video={selectedVideo} onClose={() => setSelectedVideo(null)} />
 
       {/* 14. Modern Light Footer */}
       <ModernLightFooter />

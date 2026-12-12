@@ -55,9 +55,7 @@ export function InteractiveWealthHeroCard() {
   const totalMonths = sipYears * 12;
   const totalInvested = sipMonthly * totalMonths;
   const maturityCorpus =
-    sipMonthly *
-    ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) *
-    (1 + monthlyRate);
+    sipMonthly * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate);
   const wealthGain = Math.max(0, maturityCorpus - totalInvested);
 
   const formatLakhs = (val: number) => {
@@ -125,7 +123,7 @@ export function InteractiveWealthHeroCard() {
               "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-tamil",
               activeTab === "sip"
                 ? "bg-white text-[#0F9D58] shadow-xs"
-                : "text-gray-600 hover:text-gray-900"
+                : "text-gray-600 hover:text-gray-900",
             )}
           >
             <Layers className="w-3.5 h-3.5 text-emerald-600" />
@@ -139,7 +137,7 @@ export function InteractiveWealthHeroCard() {
               "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-tamil",
               activeTab === "stocks"
                 ? "bg-white text-[#1E293B] shadow-xs"
-                : "text-gray-600 hover:text-gray-900"
+                : "text-gray-600 hover:text-gray-900",
             )}
           >
             <LineChart className="w-3.5 h-3.5 text-blue-600" />
@@ -153,7 +151,7 @@ export function InteractiveWealthHeroCard() {
               "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-tamil",
               activeTab === "gold"
                 ? "bg-white text-amber-700 shadow-xs"
-                : "text-gray-600 hover:text-gray-900"
+                : "text-gray-600 hover:text-gray-900",
             )}
           >
             <Coins className="w-3.5 h-3.5 text-amber-500" />
@@ -186,7 +184,7 @@ export function InteractiveWealthHeroCard() {
             <div className="text-right">
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
                 <ArrowUpRight className="w-3.5 h-3.5" />
-                <span>+{(wealthGain / totalInvested * 100).toFixed(0)}% லாபம்</span>
+                <span>+{((wealthGain / totalInvested) * 100).toFixed(0)}% லாபம்</span>
               </span>
               <p className="text-[11px] text-gray-400 font-sans mt-0.5">
                 {formatINR(totalInvested)} முதலீடு
@@ -216,10 +214,7 @@ export function InteractiveWealthHeroCard() {
               </defs>
 
               {/* Area */}
-              <path
-                d="M 0 75 Q 120 70 200 40 T 300 10 L 300 80 L 0 80 Z"
-                fill="url(#sipGrad)"
-              />
+              <path d="M 0 75 Q 120 70 200 40 T 300 10 L 300 80 L 0 80 Z" fill="url(#sipGrad)" />
 
               {/* Upward Line */}
               <path
@@ -266,7 +261,7 @@ export function InteractiveWealthHeroCard() {
                     "py-1.5 rounded-lg text-xs font-bold font-mono transition-all cursor-pointer border",
                     sipMonthly === amt
                       ? "bg-[#0F9D58] text-white border-[#0F9D58] shadow-xs"
-                      : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
+                      : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100",
                   )}
                 >
                   ₹{(amt / 1000).toFixed(0)}k
@@ -286,9 +281,7 @@ export function InteractiveWealthHeroCard() {
                   onClick={() => setSipYears(yr)}
                   className={cn(
                     "px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer",
-                    sipYears === yr
-                      ? "bg-[#39B54A] text-white"
-                      : "text-gray-600 hover:bg-gray-100"
+                    sipYears === yr ? "bg-[#39B54A] text-white" : "text-gray-600 hover:bg-gray-100",
                   )}
                 >
                   {yr} Yrs
@@ -373,7 +366,8 @@ export function InteractiveWealthHeroCard() {
           <div className="bg-blue-50/70 rounded-xl p-3 border border-blue-100 flex items-start gap-2.5">
             <Activity className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
             <div className="text-xs text-blue-950 font-tamil leading-relaxed">
-              <span className="font-bold">ஆனந்த் சீனிவாசன் பார்வை:</span> உள்நாட்டு நுகர்வு மற்றும் வங்கிப் பங்குகள் வலுவாக உள்ளன. நீண்ட கால முதலீட்டாளர்கள் நிதானமாக SIP தொடரலாம்.
+              <span className="font-bold">ஆனந்த் சீனிவாசன் பார்வை:</span> உள்நாட்டு நுகர்வு மற்றும் வங்கிப்
+              பங்குகள் வலுவாக உள்ளன. நீண்ட கால முதலீட்டாளர்கள் நிதானமாக SIP தொடரலாம்.
             </div>
           </div>
         </div>

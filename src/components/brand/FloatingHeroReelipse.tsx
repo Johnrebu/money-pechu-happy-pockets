@@ -91,8 +91,8 @@ export function FloatingHeroReelipse({
           </h1>
 
           <p className="text-base sm:text-xl text-[#64748B] font-tamil max-w-2xl mx-auto leading-relaxed pt-2">
-            சாதாரண மனிதரும் புரியும் வகையில் பங்குச் சந்தை, 24K தங்கம், மியூச்சுவல் ஃபண்ட் மற்றும்
-            நீண்டகால செல்வம் உருவாக்கும் வழிகாட்டல்.
+            சாதாரண மனிதரும் புரியும் வகையில் பங்குச் சந்தை, 24K தங்கம், மியூச்சுவல் ஃபண்ட் மற்றும் நீண்டகால செல்வம்
+            உருவாக்கும் வழிகாட்டல்.
           </p>
 
           {/* Reelipse-Style Spotlight Search Bar Trigger */}
@@ -250,7 +250,9 @@ export function FloatingHeroReelipse({
               </div>
 
               <div className="mt-4 pt-3 border-t border-amber-100 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-bold text-amber-800 font-tamil">ஆனந்த் சீனிவாசன் குறிப்பு</span>
+                <span className="text-[11px] font-bold text-amber-800 font-tamil">
+                  ஆனந்த் சீனிவாசன் குறிப்பு
+                </span>
                 <button
                   type="button"
                   onClick={onOpenMarketModal}
@@ -284,7 +286,9 @@ export function FloatingHeroReelipse({
 
                 <div className="pt-3">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-mono text-2xl font-black text-[#16A34A]">₹1,00,00,000</span>
+                    <span className="font-mono text-2xl font-black text-[#16A34A]">
+                      ₹1,00,00,000
+                    </span>
                     <span className="text-xs font-mono font-bold text-[#64748B]">20 ஆண்டுகள்</span>
                   </div>
                   <p className="text-xs font-tamil text-[#64748B] mt-2 leading-relaxed">
@@ -294,7 +298,9 @@ export function FloatingHeroReelipse({
               </div>
 
               <div className="mt-4 pt-3 border-t border-[#E5EDE7] flex items-center justify-between text-xs">
-                <span className="text-[11px] font-bold text-stone-400 font-mono">WEALTH CALCULATOR</span>
+                <span className="text-[11px] font-bold text-stone-400 font-mono">
+                  WEALTH CALCULATOR
+                </span>
                 <button
                   type="button"
                   onClick={onExploreClick}

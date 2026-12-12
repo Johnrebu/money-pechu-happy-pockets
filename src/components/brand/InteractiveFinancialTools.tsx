@@ -89,7 +89,7 @@ export function InteractiveFinancialTools() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section id="financial-tools" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="max-w-3xl mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
@@ -100,8 +100,8 @@ export function InteractiveFinancialTools() {
           உங்கள் நிதி இலக்குகளை திட்டமிடுங்கள்
         </h2>
         <p className="text-gray-600 font-tamil mt-2 text-base">
-          துல்லியமான கால்குலேட்டர்கள் மூலம் முதலீட்டு வளர்ச்சி, கடன் தவணை மற்றும் ஓய்வுகால
-          தொகுப்பை எளிய தமிழில் கணக்கிடுங்கள்.
+          துல்லியமான கால்குலேட்டர்கள் மூலம் முதலீட்டு வளர்ச்சி, கடன் தவணை மற்றும் ஓய்வுகால தொகுப்பை எளிய தமிழில்
+          கணக்கிடுங்கள்.
         </p>
       </div>
 
@@ -119,7 +119,7 @@ export function InteractiveFinancialTools() {
                 "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer",
                 isActive
                   ? "bg-[#39B54A] text-white shadow-md"
-                  : "bg-white text-gray-700 border border-[#E5E5DF] hover:bg-gray-50"
+                  : "bg-white text-gray-700 border border-[#E5E5DF] hover:bg-gray-50",
               )}
             >
               <Icon className={cn("w-4 h-4", isActive ? "text-emerald-400" : "text-gray-500")} />
@@ -249,8 +249,8 @@ export function InteractiveFinancialTools() {
 
               <div className="pt-4 border-t border-gray-200 mt-4 text-xs text-gray-600 font-tamil leading-relaxed">
                 <p>
-                  💡 <strong>ஆனந்த் சீனிவாசன் குறிப்பு:</strong> "மாதாந்திர SIP மூலம் 12% கூட்டு
-                  வட்டியில் தொடர்ந்து 12 ஆண்டுகள் முதலீடு செய்தால் உங்கள் மூலதனம் மும்மடங்காகும்."
+                  💡 <strong>ஆனந்த் சீனிவாசன் குறிப்பு:</strong> "மாதாந்திர SIP மூலம் 12% கூட்டு வட்டியில்
+                  தொடர்ந்து 12 ஆண்டுகள் முதலீடு செய்தால் உங்கள் மூலதனம் மும்மடங்காகும்."
                 </p>
               </div>
             </div>
@@ -359,8 +359,8 @@ export function InteractiveFinancialTools() {
 
               <div className="pt-4 border-t border-gray-200 mt-4 text-xs text-gray-600 font-tamil leading-relaxed">
                 <p>
-                  💡 <strong>முக்கிய விழிப்புணர்வு:</strong> 20 வருட வீட்டுக் கடனில் நீங்கள் வாங்கிய
-                  அசலை விட அதிக வட்டி கட்ட நேரிடும். கடன் காலத்தை குறைப்பதே புத்திசாலித்தனம்.
+                  💡 <strong>முக்கிய விழிப்புணர்வு:</strong> 20 வருட வீட்டுக் கடனில் நீங்கள் வாங்கிய அசலை விட
+                  அதிக வட்டி கட்ட நேரிடும். கடன் காலத்தை குறைப்பதே புத்திசாலித்தனம்.
                 </p>
               </div>
             </div>
@@ -459,8 +459,8 @@ export function InteractiveFinancialTools() {
 
               <div className="pt-4 border-t border-gray-200 mt-4 text-xs text-gray-600 font-tamil leading-relaxed">
                 <p>
-                  "கூட்டு வட்டி உலகின் எட்டாவது அதிசயம். அதை புரிந்துகொள்பவர் சம்பாதிக்கிறார்;
-                  புரியாதவர் செலுத்துகிறார்." — ஆல்பர்ட் ஐன்ஸ்டீன்.
+                  "கூட்டு வட்டி உலகின் எட்டாவது அதிசயம். அதை புரிந்துகொள்பவர் சம்பாதிக்கிறார்; புரியாதவர்
+                  செலுத்துகிறார்." — ஆல்பர்ட் ஐன்ஸ்டீன்.
                 </p>
               </div>
             </div>
@@ -531,11 +531,13 @@ export function InteractiveFinancialTools() {
                         "p-2.5 rounded-xl border text-left text-xs transition-all",
                         goalRisk === risk
                           ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold shadow-xs"
-                          : "border-gray-200 text-gray-600 hover:bg-gray-50"
+                          : "border-gray-200 text-gray-600 hover:bg-gray-50",
                       )}
                     >
                       <span className="block font-tamil">{label}</span>
-                      <span className="text-[10px] text-gray-500 font-sans block mt-0.5">{desc}</span>
+                      <span className="text-[10px] text-gray-500 font-sans block mt-0.5">
+                        {desc}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -555,7 +557,9 @@ export function InteractiveFinancialTools() {
                 <div className="mt-5 space-y-2.5">
                   <div className="flex items-center gap-2 text-xs text-gray-700">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>இலக்கு: {formatINR(goalTarget)} ({goalYears} ஆண்டுகளில்)</span>
+                    <span>
+                      இலக்கு: {formatINR(goalTarget)} ({goalYears} ஆண்டுகளில்)
+                    </span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-gray-700">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -566,8 +570,8 @@ export function InteractiveFinancialTools() {
 
               <div className="pt-4 border-t border-gray-200 mt-4 text-xs text-gray-600 font-tamil leading-relaxed">
                 <p>
-                  இன்றே தொடங்குங்கள்! சிறிய மாதாந்திர சேமிப்பும் கூட்டு வட்டியின் வலிமையால் உங்கள்
-                  பெரிய இலக்குகளை எளிதில் எட்டிப் பிடிக்கும்.
+                  இன்றே தொடங்குங்கள்! சிறிய மாதாந்திர சேமிப்பும் கூட்டு வட்டியின் வலிமையால் உங்கள் பெரிய இலக்குகளை
+                  எளிதில் எட்டிப் பிடிக்கும்.
                 </p>
               </div>
             </div>

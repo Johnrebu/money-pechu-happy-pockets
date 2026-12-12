@@ -20,7 +20,10 @@ const GOLD_DEFAULT_PEAK = {
   caption: "Monthly 24K Gold Peak",
 };
 
-const GOLD_SERIES: Record<string, { data: number[]; labels: string[]; value: number; caption: string }> = {
+const GOLD_SERIES: Record<
+  string,
+  { data: number[]; labels: string[]; value: number; caption: string }
+> = {
   Weekly: {
     data: [77800, 78050, 78210, 78150, 78450, 78390, 78450],
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Today"],
@@ -60,8 +63,8 @@ export function MarketInsightsSection() {
           நிபுணர் பார்வை: இந்த வார சந்தை நகர்வுகள்
         </h2>
         <p className="text-gray-600 font-tamil mt-2 text-base">
-          இந்திய மற்றும் உலகளாவிய பொருளாதார போக்குகள், வட்டி விகித சுழற்சிகள் மற்றும் முதலீட்டு
-          வாய்ப்புகள் குறித்த நம்பகமான ஆய்வு.
+          இந்திய மற்றும் உலகளாவிய பொருளாதார போக்குகள், வட்டி விகித சுழற்சிகள் மற்றும் முதலீட்டு வாய்ப்புகள் குறித்த
+          நம்பகமான ஆய்வு.
         </p>
       </div>
 
@@ -91,7 +94,9 @@ export function MarketInsightsSection() {
                     <h4 className="font-bold text-sm text-[#1E293B] font-tamil">
                       ஆனந்த் சீனிவாசன் பிரத்யேக கட்டுரை
                     </h4>
-                    <p className="text-xs text-gray-500 font-sans">Anand Srinivasan, Chief Editor</p>
+                    <p className="text-xs text-gray-500 font-sans">
+                      Anand Srinivasan, Chief Editor
+                    </p>
                   </div>
                 </div>
                 <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
@@ -100,15 +105,14 @@ export function MarketInsightsSection() {
               </div>
 
               <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#1E293B] leading-snug">
-                "வங்கிப் பங்குகளின் எழுச்சியும் தங்கத்தின் புதிய உச்சமும்: முதலீட்டாளர்கள் கவனிக்க
-                வேண்டிய 3 ரகசியங்கள்"
+                "வங்கிப் பங்குகளின் எழுச்சியும் தங்கத்தின் புதிய உச்சமும்: முதலீட்டாளர்கள் கவனிக்க வேண்டிய 3
+                ரகசியங்கள்"
               </h3>
 
               <p className="mt-4 text-xs sm:text-sm text-gray-700 font-tamil leading-relaxed">
-                அமெரிக்க ஃபெடரல் வங்கியின் வட்டி விகித எதிர்பார்ப்புகள் மற்றும் இந்திய ஜிடிபி வளர்ச்சி
-                காரணமாக உள்நாட்டு சந்தைகளில் லார்ஜ்-கேப் நிறுவனங்கள் புதிய வேகத்தை பெற்றுள்ளன.
-                அதேவேளையில் புவிசார் அரசியல் சூழல்கள் 24 காரட் தங்கத்தை பாதுகாப்பான புகலிடமாக
-                தொடர்ந்து முன்னிறுத்துகின்றன.
+                அமெரிக்க ஃபெடரல் வங்கியின் வட்டி விகித எதிர்பார்ப்புகள் மற்றும் இந்திய ஜிடிபி வளர்ச்சி காரணமாக
+                உள்நாட்டு சந்தைகளில் லார்ஜ்-கேப் நிறுவனங்கள் புதிய வேகத்தை பெற்றுள்ளன. அதேவேளையில் புவிசார் அரசியல்
+                சூழல்கள் 24 காரட் தங்கத்தை பாதுகாப்பான புகலிடமாக தொடர்ந்து முன்னிறுத்துகின்றன.
               </p>
 
               {/* Bullet insights */}
@@ -116,15 +120,15 @@ export function MarketInsightsSection() {
                 <div className="flex items-start gap-2.5 text-xs text-gray-800 font-tamil">
                   <CheckCircle2 className="w-4 h-4 text-[#0F9D58] shrink-0 mt-0.5" />
                   <span>
-                    <strong>லாபப் பதிவு:</strong> கடந்த 2 ஆண்டுகளில் 80%+ உயர்ந்த ஸ்மால்-கேப்
-                    பங்குகளில் ஒரு பகுதியை லார்ஜ்-கேப் அல்லது தங்கத்திற்கு மாற்றுவது பாதுகாப்பு.
+                    <strong>லாபப் பதிவு:</strong> கடந்த 2 ஆண்டுகளில் 80%+ உயர்ந்த ஸ்மால்-கேப் பங்குகளில் ஒரு
+                    பகுதியை லார்ஜ்-கேப் அல்லது தங்கத்திற்கு மாற்றுவது பாதுகாப்பு.
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-gray-800 font-tamil">
                   <CheckCircle2 className="w-4 h-4 text-[#0F9D58] shrink-0 mt-0.5" />
                   <span>
-                    <strong>தங்க முதலீடு:</strong> மொத்த சொத்து மதிப்பில் 15% முதல் 20% வரை 24K
-                    தங்கக் காசாக வைத்திருப்பது பணவீக்கத்திற்கு எதிரான கவசம்.
+                    <strong>தங்க முதலீடு:</strong> மொத்த சொத்து மதிப்பில் 15% முதல் 20% வரை 24K தங்கக் காசாக
+                    வைத்திருப்பது பணவீக்கத்திற்கு எதிரான கவசம்.
                   </span>
                 </div>
               </div>
@@ -166,10 +170,9 @@ export function MarketInsightsSection() {
                     <span className="text-[10px] text-gray-500">RSI: {s.rsi}</span>
                   </div>
                   <span
-                    className={`font-mono font-bold px-2 py-0.5 rounded text-xs ${s.up
-                      ? "text-emerald-700 bg-emerald-100/70"
-                      : "text-rose-700 bg-rose-100/70"
-                      }`}
+                    className={`font-mono font-bold px-2 py-0.5 rounded text-xs ${
+                      s.up ? "text-emerald-700 bg-emerald-100/70" : "text-rose-700 bg-rose-100/70"
+                    }`}
                   >
                     {s.change}
                   </span>
@@ -188,8 +191,8 @@ export function MarketInsightsSection() {
               பாதுகாப்பான 100 - வயது விதி (Asset Allocation Rule)
             </h5>
             <p className="text-xs text-gray-600 font-tamil mt-2 leading-relaxed">
-              உங்கள் வயதை 100-லிருந்து கழித்தால் வரும் சதவீதத்தை ஈக்விட்டியிலும், மீதத்தை
-              பாதுகாப்பான தங்கம் மற்றும் டெப்ட் ஃபண்டுகளிலும் முதலீடு செய்யுங்கள்.
+              உங்கள் வயதை 100-லிருந்து கழித்தால் வரும் சதவீதத்தை ஈக்விட்டியிலும், மீதத்தை பாதுகாப்பான தங்கம் மற்றும்
+              டெப்ட் ஃபண்டுகளிலும் முதலீடு செய்யுங்கள்.
             </p>
             <div className="mt-4 pt-3 border-t border-amber-200/60 flex items-center justify-between text-xs font-bold text-amber-900">
               <span>உதாரணம்: 30 வயதுக்கு &rarr; 70% ஈக்விட்டி + 30% தங்கம்/FD</span>

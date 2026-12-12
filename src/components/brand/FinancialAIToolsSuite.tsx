@@ -16,7 +16,9 @@ export function FinancialAIToolsSuite() {
   const [activeTab, setActiveTab] = useState<"pick" | "blend" | "sip" | "glossary">("pick");
 
   // State for Pick For Me AI
-  const [riskProfile, setRiskProfile] = useState<"conservative" | "moderate" | "aggressive">("moderate");
+  const [riskProfile, setRiskProfile] = useState<"conservative" | "moderate" | "aggressive">(
+    "moderate",
+  );
   const [timeHorizon, setTimeHorizon] = useState<number>(10);
 
   // State for Blend AI
@@ -102,7 +104,7 @@ export function FinancialAIToolsSuite() {
                     "flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold font-tamil transition-all cursor-pointer",
                     isActive
                       ? "bg-[#13865C] text-white shadow-xs"
-                      : "text-stone-600 hover:text-[#12304A] hover:bg-stone-100/60"
+                      : "text-stone-600 hover:text-[#12304A] hover:bg-stone-100/60",
                   )}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -150,7 +152,7 @@ export function FinancialAIToolsSuite() {
                           "px-2.5 py-2 rounded-xl text-xs font-bold font-tamil border text-center transition-all cursor-pointer",
                           riskProfile === opt.id
                             ? "bg-[#13865C] text-white border-[#13865C] shadow-xs"
-                            : "bg-[#FAF8F3] text-stone-700 border-stone-200 hover:border-stone-400"
+                            : "bg-[#FAF8F3] text-stone-700 border-stone-200 hover:border-stone-400",
                         )}
                       >
                         {opt.label}
@@ -161,7 +163,8 @@ export function FinancialAIToolsSuite() {
 
                 <div>
                   <label className="block text-xs font-bold font-tamil text-stone-700 mb-2">
-                    முதலீட்டுக் காலம் (Horizon): <span className="text-[#13865C]">{timeHorizon} ஆண்டுகள்</span>
+                    முதலீட்டுக் காலம் (Horizon):{" "}
+                    <span className="text-[#13865C]">{timeHorizon} ஆண்டுகள்</span>
                   </label>
                   <input
                     type="range"
@@ -198,7 +201,11 @@ export function FinancialAIToolsSuite() {
                       Nifty 50 Index Fund
                     </span>
                     <span className="text-lg sm:text-xl font-bold font-mono text-emerald-700">
-                      {riskProfile === "aggressive" ? "70%" : riskProfile === "moderate" ? "55%" : "35%"}
+                      {riskProfile === "aggressive"
+                        ? "70%"
+                        : riskProfile === "moderate"
+                          ? "55%"
+                          : "35%"}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-white border border-stone-200">
@@ -206,7 +213,11 @@ export function FinancialAIToolsSuite() {
                       24K Gold / SGB
                     </span>
                     <span className="text-lg sm:text-xl font-bold font-mono text-amber-700">
-                      {riskProfile === "aggressive" ? "20%" : riskProfile === "moderate" ? "30%" : "40%"}
+                      {riskProfile === "aggressive"
+                        ? "20%"
+                        : riskProfile === "moderate"
+                          ? "30%"
+                          : "40%"}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-white border border-stone-200">
@@ -214,13 +225,18 @@ export function FinancialAIToolsSuite() {
                       Fixed Deposit / Liquid
                     </span>
                     <span className="text-lg sm:text-xl font-bold font-mono text-blue-700">
-                      {riskProfile === "aggressive" ? "10%" : riskProfile === "moderate" ? "15%" : "25%"}
+                      {riskProfile === "aggressive"
+                        ? "10%"
+                        : riskProfile === "moderate"
+                          ? "15%"
+                          : "25%"}
                     </span>
                   </div>
                 </div>
 
                 <p className="text-[11px] text-stone-600 font-tamil leading-relaxed">
-                  💡 <strong>ஆனந்த் சீனிவாசன் வழிகாட்டுதல்:</strong> தங்கமும் குறியீட்டு நிதியும் (Index Fund) இணையும் போது நடுத்தர குடும்பங்களின் பணவீக்கப் பாதுகாப்பு உறுதி செய்யப்படுகிறது.
+                  💡 <strong>ஆனந்த் சீனிவாசன் வழிகாட்டுதல்:</strong> தங்கமும் குறியீட்டு நிதியும் (Index Fund)
+                  இணையும் போது நடுத்தர குடும்பங்களின் பணவீக்கப் பாதுகாப்பு உறுதி செய்யப்படுகிறது.
                 </p>
               </div>
             </div>
@@ -293,7 +309,10 @@ export function FinancialAIToolsSuite() {
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-xs font-bold font-tamil text-stone-700 mb-2">
-                    மாதாந்திர முதலீடு: <span className="text-[#13865C] font-mono">₹{monthlySip.toLocaleString("en-IN")}</span>
+                    மாதாந்திர முதலீடு:{" "}
+                    <span className="text-[#13865C] font-mono">
+                      ₹{monthlySip.toLocaleString("en-IN")}
+                    </span>
                   </label>
                   <input
                     type="range"
@@ -374,7 +393,7 @@ export function FinancialAIToolsSuite() {
                       "px-3 py-1.5 rounded-full text-xs font-bold font-tamil border transition-all cursor-pointer",
                       selectedTerm === item.id
                         ? "bg-[#13865C] text-white border-[#13865C]"
-                        : "bg-[#FAF8F3] text-stone-700 border-stone-200 hover:border-stone-400"
+                        : "bg-[#FAF8F3] text-stone-700 border-stone-200 hover:border-stone-400",
                     )}
                   >
                     {item.term}
@@ -388,12 +407,8 @@ export function FinancialAIToolsSuite() {
                 if (!term) return null;
                 return (
                   <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
-                    <h4 className="text-sm font-bold font-tamil text-stone-900">
-                      📌 {term.term}
-                    </h4>
-                    <p className="text-xs font-tamil text-stone-700 leading-relaxed">
-                      {term.def}
-                    </p>
+                    <h4 className="text-sm font-bold font-tamil text-stone-900">📌 {term.term}</h4>
+                    <p className="text-xs font-tamil text-stone-700 leading-relaxed">{term.def}</p>
                     <div className="pt-2 border-t border-amber-200 text-xs font-tamil text-amber-900 font-semibold">
                       💡 <strong>ஆனந்த் சீனிவாசன் குறிப்பு:</strong> {term.anandTip}
                     </div>

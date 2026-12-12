@@ -76,7 +76,7 @@ export function HeroBullBear3D() {
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-tamil",
                 activeMarket === "bull"
                   ? "bg-[#39B54A] text-white shadow-xs"
-                  : "text-gray-600 hover:text-gray-900"
+                  : "text-gray-600 hover:text-gray-900",
               )}
             >
               <TrendingUp className="w-3.5 h-3.5" />
@@ -90,7 +90,7 @@ export function HeroBullBear3D() {
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-tamil",
                 activeMarket === "bear"
                   ? "bg-[#E31C24] text-white shadow-xs"
-                  : "text-gray-600 hover:text-gray-900"
+                  : "text-gray-600 hover:text-gray-900",
               )}
             >
               <TrendingDown className="w-3.5 h-3.5" />
@@ -104,7 +104,7 @@ export function HeroBullBear3D() {
                 "px-2 py-0.5 rounded-full border text-[10px]",
                 activeMarket === "bull"
                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-rose-50 text-rose-700 border-rose-200"
+                  : "bg-rose-50 text-rose-700 border-rose-200",
               )}
             >
               {activeMarket === "bull" ? "+0.58% NIFTY" : "RISK HEDGE"}
@@ -167,7 +167,7 @@ export function HeroBullBear3D() {
               }}
               className={cn(
                 "relative w-44 sm:w-52 h-44 sm:h-52 cursor-pointer transition-opacity",
-                activeMarket === "bull" ? "opacity-100" : "opacity-75 hover:opacity-100"
+                activeMarket === "bull" ? "opacity-100" : "opacity-75 hover:opacity-100",
               )}
               onClick={() => setActiveMarket("bull")}
               title="Click to view Bull Market Insights"
@@ -246,7 +246,7 @@ export function HeroBullBear3D() {
               }}
               className={cn(
                 "relative w-44 sm:w-52 h-44 sm:h-52 cursor-pointer transition-opacity",
-                activeMarket === "bear" ? "opacity-100" : "opacity-75 hover:opacity-100"
+                activeMarket === "bear" ? "opacity-100" : "opacity-75 hover:opacity-100",
               )}
               onClick={() => setActiveMarket("bear")}
               title="Click to view Bear Hedge Insights"
@@ -313,7 +313,7 @@ export function HeroBullBear3D() {
             "mt-3.5 p-3 rounded-2xl border transition-all text-xs font-tamil flex items-start gap-2.5",
             activeMarket === "bull"
               ? "bg-emerald-50/70 border-emerald-200/80 text-emerald-950"
-              : "bg-rose-50/70 border-rose-200/80 text-rose-950"
+              : "bg-rose-50/70 border-rose-200/80 text-rose-950",
           )}
         >
           {activeMarket === "bull" ? (
@@ -325,15 +325,13 @@ export function HeroBullBear3D() {
           <div className="leading-relaxed">
             {activeMarket === "bull" ? (
               <p>
-                <strong>காளை சந்தை பார்வை:</strong> இந்திய நிறுவனங்களின் வருவாய் மற்றும் நுகர்வு
-                வளர்ச்சி ஆரோக்கியமாக உள்ளது. நீண்ட கால முதலீட்டாளர்கள் தரமான பங்குகளிலும் SIP-யிலும்
-                தொடரலாம்.
+                <strong>காளை சந்தை பார்வை:</strong> இந்திய நிறுவனங்களின் வருவாய் மற்றும் நுகர்வு வளர்ச்சி
+                ஆரோக்கியமாக உள்ளது. நீண்ட கால முதலீட்டாளர்கள் தரமான பங்குகளிலும் SIP-யிலும் தொடரலாம்.
               </p>
             ) : (
               <p>
-                <strong>கரடி சந்தை எச்சரிக்கை:</strong> உலகளாவிய பணவீக்கம் அல்லது சந்தை சரிவின்
-                போது அவசரப்பட்டு பங்குகளை விற்காதீர்கள். அவசரகால நிதியும், 24K தங்கமும் உங்களைப்
-                பாதுகாக்கும்.
+                <strong>கரடி சந்தை எச்சரிக்கை:</strong> உலகளாவிய பணவீக்கம் அல்லது சந்தை சரிவின் போது
+                அவசரப்பட்டு பங்குகளை விற்காதீர்கள். அவசரகால நிதியும், 24K தங்கமும் உங்களைப் பாதுகாக்கும்.
               </p>
             )}
           </div>

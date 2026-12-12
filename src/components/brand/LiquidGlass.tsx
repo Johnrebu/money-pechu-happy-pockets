@@ -53,11 +53,13 @@ export function LiquidGlassSurface({
         "relative overflow-hidden border border-white/70 bg-white/75 shadow-[0_8px_32px_rgba(18,48,74,0.08)]",
         blurClass,
         "transition-shadow duration-300",
-        className
+        className,
       )}
       style={{
-        WebkitBackdropFilter: intensity === "medium" ? "blur(24px) saturate(180%)" : "blur(12px) saturate(160%)",
-        backdropFilter: intensity === "medium" ? "blur(24px) saturate(180%)" : "blur(12px) saturate(160%)",
+        WebkitBackdropFilter:
+          intensity === "medium" ? "blur(24px) saturate(180%)" : "blur(12px) saturate(160%)",
+        backdropFilter:
+          intensity === "medium" ? "blur(24px) saturate(180%)" : "blur(12px) saturate(160%)",
       }}
     >
       {/* Hidden SVG Optical Refraction Filter */}

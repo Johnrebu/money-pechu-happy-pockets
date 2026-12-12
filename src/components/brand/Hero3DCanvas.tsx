@@ -102,7 +102,15 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
       // Collect renderable 3D entities for depth sorting
       type Entity =
         | { type: "rupee"; z: number }
-        | { type: "coin"; z: number; x: number; y: number; size: number; label: string; angle: number }
+        | {
+            type: "coin";
+            z: number;
+            x: number;
+            y: number;
+            size: number;
+            label: string;
+            angle: number;
+          }
         | { type: "chart"; z: number }
         | { type: "badge"; z: number; x: number; y: number };
 
@@ -164,7 +172,10 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
           // Render 3D rising bars in isometric projection
           ctx.save();
           bars.forEach((b, idx) => {
-            const barProgress = Math.min(1, Math.max(0.3, Math.sin(time * 1.5 + idx * 0.4) * 0.15 + 0.85));
+            const barProgress = Math.min(
+              1,
+              Math.max(0.3, Math.sin(time * 1.5 + idx * 0.4) * 0.15 + 0.85),
+            );
             const currentH = b.targetH * barProgress;
             const barW = 20;
             const barD = 14;
@@ -207,7 +218,10 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
           ctx.lineWidth = 3;
           ctx.beginPath();
           bars.forEach((b, idx) => {
-            const barProgress = Math.min(1, Math.max(0.3, Math.sin(time * 1.5 + idx * 0.4) * 0.15 + 0.85));
+            const barProgress = Math.min(
+              1,
+              Math.max(0.3, Math.sin(time * 1.5 + idx * 0.4) * 0.15 + 0.85),
+            );
             const currentH = b.targetH * barProgress;
             const px = cx + b.x * 1.1;
             const py = cy + 130 - idx * 6 - currentH - 7;
@@ -293,7 +307,12 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
 
           // Dynamic light sweep highlight across the coin
           const sweepX = cx + Math.sin(time * 1.8) * 70;
-          const sweepGrad = ctx.createLinearGradient(sweepX - 25, bobY - medalR, sweepX + 25, bobY + medalR);
+          const sweepGrad = ctx.createLinearGradient(
+            sweepX - 25,
+            bobY - medalR,
+            sweepX + 25,
+            bobY + medalR,
+          );
           sweepGrad.addColorStop(0, "transparent");
           sweepGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.35)");
           sweepGrad.addColorStop(1, "transparent");
@@ -320,7 +339,7 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
             r * 0.1,
             entity.x,
             entity.y,
-            r
+            r,
           );
           coinGrad.addColorStop(0, "#FEF3C7");
           coinGrad.addColorStop(0.4, "#F59E0B");
@@ -405,9 +424,7 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
           className="absolute bottom-10 right-10 w-72 h-72 rounded-full bg-linear-to-bl from-[#DCFCE7] via-[#BBF7D0] to-transparent animate-float-slow"
           style={{ animationDuration: "8s" }}
         />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-linear-to-r from-[#FEF3C7] to-[#FDE68A] opacity-60"
-        />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-linear-to-r from-[#FEF3C7] to-[#FDE68A] opacity-60" />
       </div>
 
       {/* HTML5 3D WebGL/Canvas */}
@@ -422,9 +439,7 @@ export function Hero3DCanvas({ className }: Hero3DCanvasProps) {
         <span>Market Insights · 60fps 3D</span>
       </div>
 
-      <div
-        className="absolute top-4 right-4 z-20 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-amber-200 text-xs font-semibold text-amber-800 shadow-sm animate-float-reverse"
-      >
+      <div className="absolute top-4 right-4 z-20 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-amber-200 text-xs font-semibold text-amber-800 shadow-sm animate-float-reverse">
         <Sparkles className="w-3.5 h-3.5 text-amber-500" />
         <span>24K Sovereign · 999.9 Gold</span>
       </div>

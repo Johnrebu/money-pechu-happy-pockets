@@ -31,7 +31,7 @@ export function FloatingCoin({
         animate && "animate-float-slow",
         interactive && "transition-transform duration-300 hover:scale-110 cursor-pointer",
         sizeMap[size],
-        className
+        className,
       )}
       style={{
         boxShadow:
@@ -78,9 +78,7 @@ export function FloatingCoin({
                   24K
                 </span>
                 <span className="text-[0.6em] font-bold text-amber-900">•</span>
-                <span className="text-[0.65em] font-black tracking-tighter font-sans">
-                  999.9
-                </span>
+                <span className="text-[0.65em] font-black tracking-tighter font-sans">999.9</span>
               </div>
               <span className="text-[0.55em] font-bold uppercase tracking-widest text-amber-900/90">
                 {weightLabel} SOVEREIGN
@@ -92,4 +90,3 @@ export function FloatingCoin({
     </div>
   );
 }
-

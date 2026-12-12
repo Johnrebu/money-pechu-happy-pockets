@@ -13,13 +13,63 @@ interface MarketItem {
 }
 
 const initialMarketData: MarketItem[] = [
-  { symbol: "NIFTY 50", nameTa: "நிஃப்டி 50", price: "24,480.25", change: "+142.50", pct: "+0.58%", up: true },
-  { symbol: "SENSEX", nameTa: "சென்செக்ஸ்", price: "80,518.35", change: "+468.20", pct: "+0.58%", up: true },
-  { symbol: "NIFTY BANK", nameTa: "வங்கி நிஃப்டி", price: "52,140.80", change: "+310.40", pct: "+0.60%", up: true },
-  { symbol: "24K GOLD (8g)", nameTa: "தங்கம் 24K (பவுன்)", price: "₹62,480", change: "+₹420", pct: "+0.68%", up: true, isGold: true },
-  { symbol: "SILVER (1kg)", nameTa: "வெள்ளி (1 கிலோ)", price: "₹94,500", change: "+₹650", pct: "+0.69%", up: true },
-  { symbol: "USD / INR", nameTa: "டாலர் / ரூபாய்", price: "₹84.42", change: "-0.05", pct: "-0.06%", up: false },
-  { symbol: "BRENT CRUDE", nameTa: "கச்சா எண்ணெய்", price: "$74.20", change: "-0.45", pct: "-0.60%", up: false },
+  {
+    symbol: "NIFTY 50",
+    nameTa: "நிஃப்டி 50",
+    price: "24,480.25",
+    change: "+142.50",
+    pct: "+0.58%",
+    up: true,
+  },
+  {
+    symbol: "SENSEX",
+    nameTa: "சென்செக்ஸ்",
+    price: "80,518.35",
+    change: "+468.20",
+    pct: "+0.58%",
+    up: true,
+  },
+  {
+    symbol: "NIFTY BANK",
+    nameTa: "வங்கி நிஃப்டி",
+    price: "52,140.80",
+    change: "+310.40",
+    pct: "+0.60%",
+    up: true,
+  },
+  {
+    symbol: "24K GOLD (8g)",
+    nameTa: "தங்கம் 24K (பவுன்)",
+    price: "₹62,480",
+    change: "+₹420",
+    pct: "+0.68%",
+    up: true,
+    isGold: true,
+  },
+  {
+    symbol: "SILVER (1kg)",
+    nameTa: "வெள்ளி (1 கிலோ)",
+    price: "₹94,500",
+    change: "+₹650",
+    pct: "+0.69%",
+    up: true,
+  },
+  {
+    symbol: "USD / INR",
+    nameTa: "டாலர் / ரூபாய்",
+    price: "₹84.42",
+    change: "-0.05",
+    pct: "-0.06%",
+    up: false,
+  },
+  {
+    symbol: "BRENT CRUDE",
+    nameTa: "கச்சா எண்ணெய்",
+    price: "$74.20",
+    change: "-0.45",
+    pct: "-0.60%",
+    up: false,
+  },
 ];
 
 export function MarketTicker() {
