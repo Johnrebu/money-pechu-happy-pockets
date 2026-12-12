@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Do not pin `rolldown` independently of Vite; let Vite resolve its compatible bundler version to avoid build-plugin API mismatches.
