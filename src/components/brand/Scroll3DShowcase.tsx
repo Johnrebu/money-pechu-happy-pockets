@@ -236,7 +236,7 @@ export function Scroll3DShowcase({
                 playsInline
                 muted={isMuted}
                 loop
-                preload="auto"
+                preload="metadata"
                 onTimeUpdate={handleTimeUpdate}
                 className="absolute inset-0 w-full h-full object-cover"
               />

@@ -55,13 +55,13 @@ export function LivingLibrarySection() {
   }, []);
 
   const currentSectionObj =
-    hoveredSection ??
-    LIBRARY_SECTIONS.find((s) => s.id === activeSection) ??
-    LIBRARY_SECTIONS[0]!;
+    hoveredSection ?? LIBRARY_SECTIONS.find((s) => s.id === activeSection) ?? LIBRARY_SECTIONS[0]!;
 
   const shelfArticles = useMemo(() => {
     return articles.filter((art) => matchesLibrarySection(art, activeSection));
   }, [articles, activeSection]);
+  const isComingSoonAisle =
+    shelfArticles.length === 0 && (activeSection === "economy" || activeSection === "real-estate");
 
   const featuredArticle = shelfArticles[0];
   const restShelfArticles = shelfArticles.slice(1);
@@ -74,7 +74,7 @@ export function LivingLibrarySection() {
           JSON.stringify({
             sectionId: activeSection,
             scrollY: window.scrollY,
-          } satisfies SavedLibraryState)
+          } satisfies SavedLibraryState),
         );
       } catch {
         // ignore storage errors
@@ -141,8 +141,8 @@ export function LivingLibrarySection() {
               Discover today&apos;s financial stories.
             </h2>
             <p className="mt-2 font-tamil text-sm sm:text-base text-slate-600 leading-relaxed">
-              ஒவ்வொரு செய்தியும் ஒரு புத்தகம் — பிரிவுகளைப் பார்வையிட்டு, உங்களுக்குத் தேவையான
-              பொருளாதாரக் கதையை எடுத்துப் படியுங்கள்.
+              ஒவ்வொரு செய்தியும் ஒரு புத்தகம் — பிரிவுகளைப் பார்வையிட்டு, உங்களுக்குத் தேவையான பொருளாதாரக் கதையை
+              எடுத்துப் படியுங்கள்.
             </p>
           </div>
 
@@ -156,7 +156,9 @@ export function LivingLibrarySection() {
                 </span>
               </div>
               <p className="mt-0.5 text-[11px] font-mono text-slate-500">
-                {shelfArticles.length} Volumes in {currentSectionObj.shelfCode}
+                {isComingSoonAisle
+                  ? `Coming Soon · ${currentSectionObj.shelfCode}`
+                  : `${shelfArticles.length} Volumes in ${currentSectionObj.shelfCode}`}
               </p>
             </div>
           </div>
@@ -215,14 +217,14 @@ export function LivingLibrarySection() {
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39B54A]",
                     isSelected
                       ? "bg-[#1E293B] text-white border-[#1E293B] shadow-md -translate-y-0.5"
-                      : "bg-white/90 text-[#1E293B] border-[#DFD8C6] hover:border-[#39B54A]/60 hover:bg-white"
+                      : "bg-white/90 text-[#1E293B] border-[#DFD8C6] hover:border-[#39B54A]/60 hover:bg-white",
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={cn(
                         "text-[10px] font-mono tracking-widest",
-                        isSelected ? "text-emerald-300" : "text-slate-400"
+                        isSelected ? "text-emerald-300" : "text-slate-400",
                       )}
                     >
                       {sec.shelfCode}
@@ -230,12 +232,12 @@ export function LivingLibrarySection() {
                     <span
                       className={cn(
                         "rounded-full px-1.5 py-0.5 text-[10px] font-mono font-bold",
-                        isSelected
-                          ? "bg-white/15 text-white"
-                          : "bg-stone-100 text-slate-600"
+                        isSelected ? "bg-white/15 text-white" : "bg-stone-100 text-slate-600",
                       )}
                     >
-                      {count}
+                      {count === 0 && (sec.id === "economy" || sec.id === "real-estate")
+                        ? "Coming Soon"
+                        : count}
                     </span>
                   </div>
                   <p className="mt-1 font-tamil text-xs sm:text-sm font-bold whitespace-nowrap">
@@ -244,7 +246,7 @@ export function LivingLibrarySection() {
                   <p
                     className={cn(
                       "text-[11px] font-sans whitespace-nowrap",
-                      isSelected ? "text-stone-300" : "text-slate-500"
+                      isSelected ? "text-stone-300" : "text-slate-500",
                     )}
                   >
                     {sec.labelEn}
@@ -338,6 +340,15 @@ export function LivingLibrarySection() {
               </div>
             )}
           </div>
+        ) : isComingSoonAisle ? (
+          <div className="mt-10 rounded-2xl border border-dashed border-[#C8DCCB] bg-white/70 px-6 py-12 text-center">
+            <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#13865C]">
+              Coming Soon · விரைவில்
+            </span>
+            <p className="mt-3 text-sm font-semibold text-[#1E293B]">
+              This aisle is being prepared for the library.
+            </p>
+          </div>
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-[#D6CEBA] bg-white/60 py-14 text-center">
             <BookOpen className="w-8 h-8 text-slate-400 mx-auto" />
@@ -361,7 +372,9 @@ export function LivingLibrarySection() {
           aria-hidden="true"
           className="fixed inset-0 z-50 pointer-events-none transition-colors duration-300"
           style={{
-            backgroundColor: pickingUp.expanded ? "rgba(250, 248, 243, 0.96)" : "rgba(250, 248, 243, 0)",
+            backgroundColor: pickingUp.expanded
+              ? "rgba(250, 248, 243, 0.96)"
+              : "rgba(250, 248, 243, 0)",
           }}
         >
           <div

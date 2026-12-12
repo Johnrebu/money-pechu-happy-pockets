@@ -4,6 +4,7 @@ import { LiquidGlassSurface } from "@/components/brand/LiquidGlass";
 
 interface FloatingMarketGlassWidgetProps {
   onOpenMarketModal?: () => void;
+  placement?: "floating" | "embedded";
 }
 
 const SNAPSHOT_QUOTES = [
@@ -17,11 +18,18 @@ const SNAPSHOT_QUOTES = [
  * Floating Liquid Glass market snapshot widget positioned cleanly in the corner.
  * Collapsible on mobile/desktop so it never obstructs editorial reading.
  */
-export function FloatingMarketGlassWidget({ onOpenMarketModal }: FloatingMarketGlassWidgetProps) {
+export function FloatingMarketGlassWidget({
+  onOpenMarketModal,
+  placement = "floating",
+}: FloatingMarketGlassWidgetProps) {
   const [collapsed, setCollapsed] = useState(true);
+  const placementClass =
+    placement === "embedded"
+      ? "relative z-20 w-full max-w-xs"
+      : "fixed bottom-20 right-6 z-30 hidden sm:block max-w-xs";
 
   return (
-    <div className="fixed bottom-20 right-6 z-30 hidden sm:block max-w-xs">
+    <div className={placementClass}>
       <LiquidGlassSurface
         intensity="medium"
         className="rounded-2xl p-3 border border-emerald-200/70"

@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   Sparkles,
   Sliders,
-  TrendingUp,
   Coins,
   CheckCircle2,
   ArrowRight,
@@ -13,7 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export function FinancialAIToolsSuite() {
-  const [activeTab, setActiveTab] = useState<"pick" | "blend" | "sip" | "glossary">("pick");
+  const [activeTab, setActiveTab] = useState<"pick" | "blend" | "glossary">("pick");
 
   // State for Pick For Me AI
   const [riskProfile, setRiskProfile] = useState<"conservative" | "moderate" | "aggressive">(
@@ -24,18 +23,8 @@ export function FinancialAIToolsSuite() {
   // State for Blend AI
   const [equityRatio, setEquityRatio] = useState<number>(70);
 
-  // State for Goal SIP
-  const [monthlySip, setMonthlySip] = useState<number>(10000);
-  const [years, setYears] = useState<number>(15);
-
-  // Selected Glossary term
+  // Glossary term selection
   const [selectedTerm, setSelectedTerm] = useState<string>("pe");
-
-  // SIP calculation at 12% CAGR
-  const r = 0.12 / 12;
-  const n = years * 12;
-  const invested = monthlySip * n;
-  const futureValue = Math.round(monthlySip * ((Math.pow(1 + r, n) - 1) / r) * (1 + r));
 
   const glossaryItems = [
     {
@@ -80,7 +69,8 @@ export function FinancialAIToolsSuite() {
             எங்கு, எப்படி முதலீடு செய்வது? எளிய AI தேர்வுக் கருவிகள்
           </p>
           <p className="font-sans text-sm text-stone-600 mt-2">
-            Reelipse-style interactive modules tailored for your personal financial health.
+            உங்கள் இலக்குகள், முதலீட்டு காலம், இடர் விருப்பம் ஆகியவற்றை வைத்து நிதி முடிவுகளை ஒப்பிடுங்கள்.
+            (Compare options using your goals, time horizon, and comfort with risk.)
           </p>
         </div>
 
@@ -90,7 +80,6 @@ export function FinancialAIToolsSuite() {
             {[
               { id: "pick", labelTa: "என் தேர்வு AI (Pick For Me)", icon: Shield },
               { id: "blend", labelTa: "பங்கு + தங்கம் கலவை (Blend AI)", icon: Layers },
-              { id: "sip", labelTa: "இலக்கு SIP கால்குலேட்டர்", icon: TrendingUp },
               { id: "glossary", labelTa: "நிதி கலைச்சொற்கள்", icon: HelpCircle },
             ].map((tab) => {
               const Icon = tab.icon;
@@ -294,83 +283,7 @@ export function FinancialAIToolsSuite() {
             </div>
           )}
 
-          {/* TAB 3: Goal Compounding SIP */}
-          {activeTab === "sip" && (
-            <div className="space-y-6 animate-in fade-in-50 duration-200">
-              <div className="border-b border-[#EADBCE] pb-4">
-                <span className="text-[10px] font-mono font-bold uppercase text-[#13865C] tracking-wider">
-                  AI TOOL #3 · COMPOUND WEALTH CALCULATOR
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold font-tamil text-[#12304A] mt-1">
-                  மாதாந்திர SIP கூட்டு வட்டி பெருக்கக் கணக்கீடு (12% CAGR)
-                </h3>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-xs font-bold font-tamil text-stone-700 mb-2">
-                    மாதாந்திர முதலீடு:{" "}
-                    <span className="text-[#13865C] font-mono">
-                      ₹{monthlySip.toLocaleString("en-IN")}
-                    </span>
-                  </label>
-                  <input
-                    type="range"
-                    min={1000}
-                    max={50000}
-                    step={1000}
-                    value={monthlySip}
-                    onChange={(e) => setMonthlySip(Number(e.target.value))}
-                    className="w-full accent-[#13865C] cursor-pointer"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold font-tamil text-stone-700 mb-2">
-                    முதலீட்டுக் காலம்: <span className="text-[#13865C] font-mono">{years} ஆண்டுகள்</span>
-                  </label>
-                  <input
-                    type="range"
-                    min={5}
-                    max={30}
-                    step={1}
-                    value={years}
-                    onChange={(e) => setYears(Number(e.target.value))}
-                    className="w-full accent-[#13865C] cursor-pointer"
-                  />
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-linear-to-r from-emerald-50 via-white to-emerald-50 border border-emerald-300 grid sm:grid-cols-3 gap-4 text-center">
-                <div>
-                  <span className="text-[10px] font-bold text-stone-500 font-tamil block">
-                    மொத்த முதலீடு:
-                  </span>
-                  <span className="text-base sm:text-lg font-bold font-mono text-stone-800">
-                    ₹{invested.toLocaleString("en-IN")}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] font-bold text-stone-500 font-tamil block">
-                    வட்டி வருவாய்:
-                  </span>
-                  <span className="text-base sm:text-lg font-bold font-mono text-emerald-700">
-                    ₹{(futureValue - invested).toLocaleString("en-IN")}
-                  </span>
-                </div>
-                <div className="sm:border-l sm:border-emerald-200">
-                  <span className="text-[10px] font-bold text-emerald-800 font-tamil block">
-                    எதிர்பார்க்கப்படும் மொத்த மதிப்பு:
-                  </span>
-                  <span className="text-xl sm:text-2xl font-black font-mono text-[#13865C]">
-                    ₹{futureValue.toLocaleString("en-IN")}
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 4: Tamil Financial Glossary */}
+          {/* TAB 3: Tamil Financial Glossary */}
           {activeTab === "glossary" && (
             <div className="space-y-6 animate-in fade-in-50 duration-200">
               <div className="border-b border-[#EADBCE] pb-4">

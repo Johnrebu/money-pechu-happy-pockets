@@ -17,7 +17,7 @@ const GOLD_DEFAULT_PEAK = {
   data: [74200, 74900, 75450, 75100, 76200, 77100, 77950, 78820, 78450],
   labels: ["W1", "W1+", "W2", "W2+", "W3", "W3+", "W4", "Peak", "Now"],
   value: 78820,
-  caption: "Monthly 24K Gold Peak",
+  caption: "Indicative 24K / 10g reference",
 };
 
 const GOLD_SERIES: Record<
@@ -41,7 +41,11 @@ const GOLD_SERIES: Record<
 
 export function MarketInsightsSection() {
   const [goldPeriod, setGoldPeriod] = useState("Monthly");
-  const goldPeak = GOLD_SERIES[goldPeriod] ?? GOLD_DEFAULT_PEAK;
+  const selectedGoldPeak = GOLD_SERIES[goldPeriod] ?? GOLD_DEFAULT_PEAK;
+  const goldPeak =
+    Number.isFinite(selectedGoldPeak.value) && selectedGoldPeak.value > 0
+      ? selectedGoldPeak
+      : GOLD_DEFAULT_PEAK;
 
   const sectorData = [
     { sector: "Nifty Bank", change: "+1.24%", up: true, rsi: "62 (Bullish)" },
@@ -211,7 +215,7 @@ export function MarketInsightsSection() {
               decimals={0}
               title="24K Gold Peak (10g)"
               caption={goldPeak.caption}
-              updatedText="Bullion Live"
+              updatedText="Indicative reference"
               period={goldPeriod}
               onPeriodChange={setGoldPeriod}
               formatValue={(v) => `₹${Math.round(v).toLocaleString("en-IN")}`}

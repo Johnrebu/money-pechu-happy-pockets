@@ -1,21 +1,6 @@
 import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  PlayCircle,
-  ShieldCheck,
-  TrendingUp,
-  Sparkles,
-  BookOpen,
-  Box,
-  Compass,
-  Clock,
-  User,
-  Filter,
-  CheckCircle2,
-  ChevronRight,
-  Flame,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Clock, User, Filter, CheckCircle2 } from "lucide-react";
 import { ModernNavbar } from "@/components/brand/ModernNavbar";
 import { LiveMarketBar } from "@/components/brand/LiveMarketBar";
 import { FinancialNewsroomJourney } from "@/components/brand/FinancialNewsroomJourney";
@@ -28,27 +13,18 @@ import { AboutMissionSection } from "@/components/brand/AboutMissionSection";
 import { NewsletterLightSection } from "@/components/brand/NewsletterLightSection";
 import { ModernLightFooter } from "@/components/brand/ModernLightFooter";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
-import { Viewer360 } from "@/components/brand/Viewer360";
-import { Scroll3DShowcase } from "@/components/brand/Scroll3DShowcase";
+import { TabbedFinancialShowcase } from "@/components/brand/TabbedFinancialShowcase";
 import { ArticleReaderModal } from "@/components/brand/ArticleReaderModal";
 import { FinancialJournalBook } from "@/components/book/FinancialJournalBook";
 import { MoneyPechuQuartoBook } from "@/components/book/MoneyPechuQuartoBook";
-import { InteractiveWealthHeroCard } from "@/components/brand/InteractiveWealthHeroCard";
 import { SpotlightSearchModal } from "@/components/brand/SpotlightSearchModal";
 import { FinancialAIToolsSuite } from "@/components/brand/FinancialAIToolsSuite";
 import { MarketInfoModal } from "@/components/brand/MarketInfoModal";
 import { VideoPreviewModal, type VideoData } from "@/components/brand/VideoPreviewModal";
-import { FloatingMarketGlassWidget } from "@/components/brand/FloatingMarketGlassWidget";
 import { LiquidLogoIntro } from "@/components/brand/LiquidLogoIntro";
 import { articlesData, type Article } from "@/data/articles";
-import {
-  MoneyPechuStoryRail,
-  articleToStoryItem,
-  type StoryItem,
-} from "@/components/ui/money-pechu-story-rail";
 import { LivingLibrarySection } from "@/components/library/LivingLibrarySection";
 
-import { booksData } from "@/data/books";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -73,6 +49,7 @@ export const Route = createFileRoute("/")({
 
 export function IndexPage() {
   const [viewMode, setViewMode] = useState<"book" | "standard">("standard");
+  const [language, setLanguage] = useState<"ta" | "en">("ta");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -95,31 +72,7 @@ export function IndexPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const [leadStory, ...otherArticles] = articlesData;
-
-  const storyRailItems: StoryItem[] = articlesData.map((art, idx) => {
-    const marketLabels: Record<
-      string,
-      { label: string; badge: "bull" | "bear" | "neutral" | "gold" }
-    > = {
-      "1": { label: "+2.4% FMCG", badge: "bull" },
-      "2": { label: "+1,100 pts Dow", badge: "bull" },
-      "3": { label: "Corporate Pulse", badge: "neutral" },
-      "4": { label: "+0.68% Gold", badge: "gold" },
-      "5": { label: "Buffett Buybacks", badge: "neutral" },
-      "6": { label: "Muhurat Special", badge: "bull" },
-      "7": { label: "+₹4.25L Cr Retail", badge: "bull" },
-    };
-    const extra = marketLabels[art.id];
-    const overrides: Partial<StoryItem> = {
-      isPremium: idx === 4 || idx === 1,
-    };
-    if (extra) {
-      overrides.marketLabel = extra.label;
-      overrides.badgeType = extra.badge;
-    }
-    return articleToStoryItem(art, overrides);
-  });
+  const otherArticles = articlesData;
 
   const categories = [
     { id: "All", labelTa: "அனைத்தும்", labelEn: "All" },
@@ -204,9 +157,6 @@ export function IndexPage() {
         </button>
       </div>
 
-      {/* Liquid Glass Floating Market Snapshot Widget */}
-      <FloatingMarketGlassWidget onOpenMarketModal={() => setMarketModalOpen(true)} />
-
       {/* Optional Liquid Metal Brand Logo Reveal */}
       <LiquidLogoIntro isOpen={showLiquidIntro} onComplete={() => setShowLiquidIntro(false)} />
 
@@ -214,6 +164,8 @@ export function IndexPage() {
       <ModernNavbar
         onSearchClick={() => setSearchOpen(true)}
         onToggleJournal={() => setViewMode("book")}
+        language={language}
+        onLanguageChange={setLanguage}
       />
 
       {/* 2. Live Market Ticker with NIFTY, SENSEX, USD/INR, Gold, Bitcoin, and Top Movers */}
@@ -224,126 +176,15 @@ export function IndexPage() {
         <FinancialNewsroomJourney
           onOpenArticle={setSelectedArticle}
           onOpenVideo={setSelectedVideo}
+          language={language}
+          onOpenMarket={() => setMarketModalOpen(true)}
         />
 
         {/* The Living Financial Library: Interactive Bookstore Discovery & Reading Experience */}
         <LivingLibrarySection />
 
-        {/* Interactive Story Rail (Reelipse-Inspired Editorial Carousel) */}
-        <MoneyPechuStoryRail
-          items={storyRailItems}
-          titleTa="முக்கிய நிதிச் செய்திகள் & சந்தைப் பார்வை"
-          subtitle="தொடர் நகர்வு, சர்வதேச சந்தை நிலவரங்கள் மற்றும் ஆனந்த் சீனிவாசனின் பிரத்யேக நிதிப் பார்வைகளை கிடைமட்டமாக இழுத்து அல்லது அம்புக்குறிகள் மூலம் பாருங்கள்."
-          badgeText="Breaking & Market Stories · நேரலைச் செய்தித் தொகுப்பு"
-        />
-
-        {/* 4. Interactive Wealth Studio: SIP Compounding, 24K Gold & Stock Analysis */}
-        <section className="py-12 sm:py-16 bg-[#F9F9F9] border-b border-[#E5E5DF]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#39B54A] text-xs font-bold border border-emerald-200">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>Interactive Wealth Studio · ஊடாடும் நிதி ஆய்வகம்</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E293B] font-display mt-3">
-                கூட்டு வட்டி, தங்கம் & சந்தைப் பார்வைகளை நீங்களே பரிசோதிக்கவும்
-              </h2>
-              <p className="text-gray-600 font-tamil mt-2 text-sm sm:text-base">
-                மியூச்சுவல் ஃபண்ட் SIP-யின் 10-20 ஆண்டு கூட்டு வளர்ச்சி மற்றும் 24K தங்கத்தின் பணவீக்கப் பாதுகாப்பை
-                கீழே நேரடியாக மாற்றி கணக்கிடுங்கள்.
-              </p>
-            </div>
-
-            <InteractiveWealthHeroCard />
-          </div>
-        </section>
-
         {/* 5. Reelipse-Style Interactive Financial AI Decision Suite */}
         <FinancialAIToolsSuite />
-
-        {/* 4. Featured Story Section: Large editorial card with author, tag, reading time, CTA */}
-        {leadStory && (
-          <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#E5E5DF]">
-              <div className="flex items-center gap-2">
-                <Flame className="w-5 h-5 text-amber-500" />
-                <h2 className="text-xl sm:text-2xl font-bold font-tamil text-[#1E293B]">
-                  இன்றைய தலைப்புச் செய்தி • Featured Editorial Story
-                </h2>
-              </div>
-              <span className="text-xs font-bold text-gray-500 font-sans hidden sm:inline">
-                Curated by Anand Srinivasan
-              </span>
-            </div>
-
-            <TiltCard3D
-              maxTilt={6}
-              scaleOnHover={1.01}
-              glowColor="rgba(57, 181, 74, 0.15)"
-              onClick={() => setSelectedArticle(leadStory)}
-              className="group cursor-pointer rounded-3xl border border-[#E5E5DF] bg-white p-6 sm:p-8 lg:p-10 shadow-lg hover:shadow-2xl transition-all"
-            >
-              <div className="grid lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 aspect-16/10 rounded-2xl overflow-hidden bg-gray-100 relative shadow-inner">
-                  <img
-                    src={leadStory.image}
-                    alt={leadStory.title}
-                    onError={(e) => {
-                      e.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
-                    }}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#E31C24] text-white text-xs font-bold font-sans uppercase tracking-wider shadow-sm">
-                    Lead Analysis
-                  </div>
-                  <div className="absolute bottom-4 right-4 z-10 px-3 py-1 rounded-full bg-slate-800/85 backdrop-blur-xs text-white text-xs font-mono font-semibold">
-                    {leadStory.readTime}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold">
-                    <span className="text-[#39B54A] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 font-tamil">
-                      {leadStory.categoryTa}
-                    </span>
-                    <span className="text-gray-400">•</span>
-                    <span className="text-gray-500 font-sans">{leadStory.date}</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-bold font-tamil text-[#1E293B] leading-snug group-hover:text-[#39B54A] transition-colors">
-                    {leadStory.title}
-                  </h3>
-
-                  <p className="text-sm text-gray-600 font-tamil leading-relaxed line-clamp-3">
-                    {leadStory.excerpt}
-                  </p>
-
-                  <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <img
-                        src="/anand-srinivasan.jpg"
-                        onError={(e) => {
-                          e.currentTarget.src = "/site-assets/anand-srinivasan.jpg";
-                        }}
-                        alt="ஆனந்த் சீனிவாசன்"
-                        className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#39B54A] shadow-sm"
-                      />
-                      <div>
-                        <p className="text-xs font-bold text-[#1E293B]">ஆனந்த் சீனிவாசன்</p>
-                        <p className="text-[10px] text-gray-400 font-sans">Lead Market Analyst</p>
-                      </div>
-                    </div>
-
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#39B54A] group-hover:translate-x-1 transition-transform font-tamil">
-                      <span>முழுமையாக வாசிக்க</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </TiltCard3D>
-          </section>
-        )}
 
         {/* 5. Latest Financial News Grid with Category Filter Tabs */}
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[#E5E5DF]">
@@ -457,29 +298,7 @@ export function IndexPage() {
         {/* 10. Horizontal Scrolling Curated Learning Series */}
         <FeaturedGuidesHorizontal />
 
-        {/* 11. Cinematic Scroll-Scrubbed 3D Motion Showcase (Turntable, Exploded Layers & Specs) */}
-        <Scroll3DShowcase videoUrl="/videos/turntable.mp4" />
-
-        {/* 12. 360° Interactive Asset & Book Viewer Section */}
-        <section className="bg-white border-y border-[#E5E5DF] py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">
-                <Box className="w-3.5 h-3.5 text-amber-600" />
-                <span>3D Interactive Inspection • 360° பிரத்யேக பார்வை</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-tamil text-[#1E293B] mt-3">
-                24K தங்கக் காசு & ஆனந்த் சீனிவாசன் நூல்கள் — நேரடி 360° ஆய்வு
-              </h2>
-              <p className="text-gray-600 font-tamil mt-2 text-sm sm:text-base">
-                தங்கத்தின் தூய்மை, விளிம்பின் reeded milled serrations மற்றும் புத்தக அட்டைகளை உங்கள் திரையிலேயே
-                சுழற்றி ஆய்வு செய்யுங்கள்.
-              </p>
-            </div>
-
-            <Viewer360 initialMode="coin" />
-          </div>
-        </section>
+        <TabbedFinancialShowcase />
 
         {/* 12. About Money Pechu Section */}
         <AboutMissionSection />

@@ -18,11 +18,19 @@ import { cn } from "@/lib/utils";
 interface ModernNavbarProps {
   onSearchClick?: (() => void) | undefined;
   onToggleJournal?: (() => void) | undefined;
+  language?: "ta" | "en";
+  onLanguageChange?: ((language: "ta" | "en") => void) | undefined;
 }
 
-export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarProps) {
+export function ModernNavbar({
+  onSearchClick,
+  onToggleJournal,
+  language,
+  onLanguageChange,
+}: ModernNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [lang, setLang] = useState<"ta" | "en">("ta");
+  const [localLanguage, setLocalLanguage] = useState<"ta" | "en">("ta");
+  const lang = language ?? localLanguage;
   const { pathname } = useLocation();
   const { totalCount, openCart } = useCart();
   const { progress } = useScrollProgress();
@@ -33,13 +41,15 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
     { href: "/international-news", labelTa: "முதலீடு", labelEn: "Investing" },
     { href: "/archives", labelTa: "காப்பீடு", labelEn: "Insurance" },
     { href: "/archives", labelTa: "கற்றல்", labelEn: "Learning" },
-    { href: "/books", labelTa: "நூல்கள் & கருவிகள்", labelEn: "Tools & Books" },
+    { href: "/books", labelTa: "நூல்கள்", labelEn: "Tools & Books" },
     { href: "/youtube-channels", labelTa: "வீடியோ", labelEn: "Videos" },
     { href: "/premium", labelTa: "பிரீமியம்", labelEn: "About & Premium" },
   ];
 
   const toggleLanguage = () => {
-    setLang((prev) => (prev === "ta" ? "en" : "ta"));
+    const nextLanguage = lang === "ta" ? "en" : "ta";
+    if (onLanguageChange) onLanguageChange(nextLanguage);
+    else setLocalLanguage(nextLanguage);
   };
 
   return (
@@ -52,7 +62,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
           backdropFilter: "blur(20px) saturate(170%)",
         }}
       >
-        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 sm:h-20 max-w-[1440px] items-center justify-between gap-2 overflow-x-clip px-3 sm:px-4 lg:px-6 xl:px-8">
           {/* Logo on Left */}
           <Link to="/" className="flex items-center gap-3 shrink-0">
             <img
@@ -63,7 +73,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
           </Link>
 
           {/* Desktop Navigation Menu */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden xl:flex min-w-0 items-center gap-0.5 2xl:gap-1">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
@@ -71,10 +81,10 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
                   key={item.href + item.labelEn}
                   to={item.href}
                   className={cn(
-                    "px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all cursor-pointer",
+                    "whitespace-nowrap px-2 py-2 rounded-lg text-xs 2xl:text-sm font-semibold transition-all cursor-pointer",
                     active
                       ? "text-[#0F9D58] bg-emerald-50/80 font-bold"
-                      : "text-gray-700 hover:text-[#39B54A] hover:bg-gray-100/60"
+                      : "text-gray-700 hover:text-[#39B54A] hover:bg-gray-100/60",
                   )}
                 >
                   <span className="font-tamil">{lang === "ta" ? item.labelTa : item.labelEn}</span>
@@ -84,13 +94,13 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
           </nav>
 
           {/* Right Action Utilities */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {/* Reelipse-Style Spotlight Search Button */}
             {onSearchClick && (
               <button
                 type="button"
                 onClick={onSearchClick}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#EADBCE] bg-white text-xs font-semibold text-gray-700 hover:text-[#13865C] hover:border-[#13865C] hover:bg-emerald-50/50 transition-colors shadow-2xs cursor-pointer group"
+                className="flex shrink-0 items-center gap-1.5 px-2 py-1.5 rounded-lg border border-[#EADBCE] bg-white text-xs font-semibold text-gray-700 hover:text-[#13865C] hover:border-[#13865C] hover:bg-emerald-50/50 transition-colors shadow-2xs cursor-pointer group"
                 title="Search / தேடல் (Press /)"
               >
                 <Search className="w-3.5 h-3.5 text-stone-500 group-hover:text-[#13865C]" />
@@ -105,7 +115,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E5E5DF] bg-white text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
+              className="flex shrink-0 items-center gap-1.5 px-2 py-1.5 rounded-lg border border-[#E5E5DF] bg-white text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
               title="Change Language / மொழி மாற்றம்"
             >
               <Globe className="w-3.5 h-3.5 text-emerald-600" />
@@ -117,7 +127,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
               <button
                 type="button"
                 onClick={onToggleJournal}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50/80 text-xs font-bold text-[#0F9D58] hover:bg-emerald-100 transition-colors shadow-2xs cursor-pointer font-tamil"
+                className="hidden sm:flex shrink-0 items-center gap-1.5 px-2 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50/80 text-xs font-bold text-[#0F9D58] hover:bg-emerald-100 transition-colors shadow-2xs cursor-pointer font-tamil"
                 title="புத்தக வடிவம் (Read Financial Journal Book)"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -131,7 +141,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
               type="button"
               onClick={openCart}
               aria-label="Open Cart"
-              className="relative p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:text-[#39B54A] hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
+              className="relative shrink-0 p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:text-[#39B54A] hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               {totalCount > 0 && (
@@ -144,7 +154,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
             {/* Subscribe CTA Button in Bull Green (#39B54A) */}
             <Link
               to="/pricing"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#39B54A] text-white text-xs sm:text-sm font-bold hover:bg-[#2e943c] transition-all shadow-sm hover:shadow-md cursor-pointer"
+              className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#39B54A] text-white text-xs sm:text-sm font-bold hover:bg-[#2e943c] transition-all shadow-sm hover:shadow-md cursor-pointer"
             >
               <span>{lang === "ta" ? "சந்தா (Subscribe)" : "Subscribe"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -155,7 +165,7 @@ export function ModernNavbar({ onSearchClick, onToggleJournal }: ModernNavbarPro
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open mobile menu"
-              className="lg:hidden p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:bg-gray-50 cursor-pointer"
+              className="xl:hidden shrink-0 p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:bg-gray-50 cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>

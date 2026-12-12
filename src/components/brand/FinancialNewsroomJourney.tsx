@@ -15,6 +15,47 @@ import {
 import { articlesData, type Article } from "@/data/articles";
 import { EXPLAINER_VIDEOS } from "@/data/explainer-videos";
 import type { VideoData } from "@/components/brand/VideoPreviewModal";
+import { FloatingMarketGlassWidget } from "@/components/brand/FloatingMarketGlassWidget";
+
+const NEWSROOM_TAMIL = [
+  {
+    name: "ஆசிரியர் குழு",
+    label: "01 / செய்தியகம்",
+    title: "Money Pechu செய்தியகத்தின் உள்ளே.",
+    description: "உங்கள் பணத்தைப் பற்றிய செய்திகளுக்குப் பின்னால் இருக்கும் மனிதர்களையும் சிந்தனைகளையும் பாருங்கள்.",
+  },
+  {
+    name: "செய்தி மேசை",
+    label: "02 / அண்மைச் செய்திகள்",
+    title: "ஒவ்வொரு சந்தை மாற்றத்திற்கும் ஒரு கதை உண்டு.",
+    description: "வணிகம், பொருளாதாரம், தனிநபர் நிதி பற்றிய அண்மைத் தலைப்புகளைப் பின்தொடருங்கள்.",
+  },
+  {
+    name: "ஆய்வுத் திரைகள்",
+    label: "03 / ஆய்வு",
+    title: "எண்களைத் தாண்டிப் படியுங்கள்.",
+    description:
+      "நிறுவன முடிவுகள், கொள்கை மாற்றங்கள், உலக நிகழ்வுகள் உங்கள் நிதியை எப்படிப் பாதிக்கின்றன என்பதை அறியுங்கள்.",
+  },
+  {
+    name: "சந்தை ஆய்வு",
+    label: "04 / சந்தைப் பார்வை",
+    title: "சந்தை மாற்றங்களுக்கான தெளிவான பின்னணி.",
+    description: "அண்மைச் சந்தை நகர்வுகளுக்குப் பின்னால் உள்ள செய்திகளையும் ஆய்வுகளையும் பாருங்கள்.",
+  },
+  {
+    name: "வீடியோ அரங்கம்",
+    label: "05 / தமிழ் விளக்கங்கள்",
+    title: "சிக்கலான நிதி, எளிய விளக்கம்.",
+    description: "Money Pechu குழுவின் தமிழ் விளக்கங்களைப் பார்த்து உங்கள் நேரத்தில் கற்றுக்கொள்ளுங்கள்.",
+  },
+  {
+    name: "விளக்க அரங்கம்",
+    label: "06 / ஆசிரியர் பார்வை",
+    title: "தெளிவான பார்வை. சிறந்த முடிவுகள்.",
+    description: "உள்ளூர் வாழ்க்கையையும் உலகப் பொருளாதாரத்தையும் இணைக்கும் ஆசிரியர் குழுவின் பார்வை.",
+  },
+] as const;
 
 const NEWSROOM_STOPS = [
   {
@@ -264,11 +305,15 @@ function NewsroomSet({ progress }: { progress: number }) {
 interface FinancialNewsroomJourneyProps {
   onOpenArticle: (article: Article) => void;
   onOpenVideo: (video: VideoData) => void;
+  language: "ta" | "en";
+  onOpenMarket: () => void;
 }
 
 export function FinancialNewsroomJourney({
   onOpenArticle,
   onOpenVideo,
+  language,
+  onOpenMarket,
 }: FinancialNewsroomJourneyProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
@@ -278,6 +323,9 @@ export function FinancialNewsroomJourney({
     Math.floor(progress * NEWSROOM_STOPS.length),
   );
   const active = NEWSROOM_STOPS[activeIndex]!;
+  const localized = NEWSROOM_TAMIL[activeIndex]!;
+  const title = language === "ta" ? localized.title : active.title;
+  const description = language === "ta" ? localized.description : active.description;
   const ActiveIcon = active.icon;
   const article = articlesData[STORY_SEQUENCE[activeIndex]!]!;
   const featuredVideo = EXPLAINER_VIDEOS[0]!;
@@ -346,6 +394,10 @@ export function FinancialNewsroomJourney({
           </div>
         </div>
 
+        <div className="absolute bottom-28 right-4 z-20 hidden sm:block lg:right-12">
+          <FloatingMarketGlassWidget placement="embedded" onOpenMarketModal={onOpenMarket} />
+        </div>
+
         <div
           key={activeIndex}
           className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-7xl items-end px-4 pb-8 sm:px-8 sm:pb-10 lg:px-12"
@@ -357,21 +409,25 @@ export function FinancialNewsroomJourney({
               </div>
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.19em] text-[#13865C]">
-                  {active.label}
+                  {language === "ta" ? localized.label : active.label}
                 </p>
-                <p className="mt-0.5 text-xs font-medium text-slate-500">{active.name}</p>
+                <p className="mt-0.5 text-xs font-medium text-slate-500">
+                  {language === "ta" ? localized.name : active.name}
+                </p>
               </div>
             </div>
             {activeIndex === 0 && (
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#9a7849]">
-                A closer look at the stories behind your money
+                {language === "ta"
+                  ? "உங்கள் பணத்தைப் பற்றிய செய்திகளின் பின்னணி"
+                  : "A closer look at the stories behind your money"}
               </p>
             )}
             <h1 className="max-w-lg text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] text-[#173d2d] sm:text-4xl lg:text-5xl">
-              {active.title}
+              {title}
             </h1>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-              {active.description}
+              {description}
             </p>
             <div className="mt-5 flex items-center gap-3">
               <button
@@ -379,7 +435,8 @@ export function FinancialNewsroomJourney({
                 onClick={() => onOpenArticle(article)}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#13865C] px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#0f704c] sm:text-sm"
               >
-                Read the story <ArrowRight className="h-4 w-4" />
+                {language === "ta" ? "செய்தியைப் படிக்க" : "Read the story"}{" "}
+                <ArrowRight className="h-4 w-4" />
               </button>
               {activeIndex === 0 && (
                 <span className="hidden items-center gap-1.5 text-xs font-medium text-slate-500 sm:inline-flex">
@@ -478,7 +535,7 @@ export function FinancialNewsroomJourney({
                   {article.title}
                 </h2>
                 <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#13865C]">
-                  Open this story{" "}
+                  {language === "ta" ? "இந்தச் செய்தியைத் திறக்க" : "Open this story"}{" "}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
