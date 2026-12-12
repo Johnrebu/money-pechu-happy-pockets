@@ -310,6 +310,16 @@ body {
   line-height: 1.75;
 }
 
+.hero-story-title {
+  line-height: 1.35;
+}
+
+@media (max-width: 639px) {
+  .hero-story-title {
+    line-height: 1.45;
+  }
+}
+
 .tamil-text {
   font-family: var(--font-tamil);
   line-height: 1.75;

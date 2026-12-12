@@ -423,7 +423,7 @@ export function FinancialNewsroomJourney({
                   : "A closer look at the stories behind your money"}
               </p>
             )}
-            <h1 className="max-w-lg font-tamil text-[1.65rem] font-extrabold leading-[1.3] text-[#173d2d] sm:text-4xl sm:leading-tight lg:text-5xl">
+            <h1 className="hero-story-title max-w-lg font-tamil text-[1.45rem] font-extrabold text-[#173d2d] sm:text-3xl lg:text-4xl">
               {title}
             </h1>
             <p className="mt-2 max-w-md font-tamil text-[13px] leading-[1.65] text-slate-600 sm:mt-3 sm:text-base sm:leading-relaxed">
