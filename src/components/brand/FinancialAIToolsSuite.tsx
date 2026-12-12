@@ -138,7 +138,7 @@ export function FinancialAIToolsSuite() {
                         type="button"
                         onClick={() => setRiskProfile(opt.id as typeof riskProfile)}
                         className={cn(
-                          "px-2.5 py-2 rounded-xl text-xs font-bold font-tamil border text-center transition-all cursor-pointer",
+                          "min-h-11 px-2.5 py-2 rounded-xl text-xs font-bold font-tamil border text-center transition-all cursor-pointer",
                           riskProfile === opt.id
                             ? "bg-[#13865C] text-white border-[#13865C] shadow-xs"
                             : "bg-[#FAF8F3] text-stone-700 border-stone-200 hover:border-stone-400",
@@ -164,10 +164,23 @@ export function FinancialAIToolsSuite() {
                     onChange={(e) => setTimeHorizon(Number(e.target.value))}
                     className="w-full accent-[#13865C] cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-stone-400 font-mono mt-1">
-                    <span>3 Yrs</span>
-                    <span>10 Yrs</span>
-                    <span>25 Yrs</span>
+                  <div className="mt-1 flex justify-between gap-2 text-[10px] font-mono text-stone-400">
+                    {[3, 10, 25].map((years) => (
+                      <button
+                        key={years}
+                        type="button"
+                        onClick={() => setTimeHorizon(years)}
+                        aria-pressed={timeHorizon === years}
+                        className={cn(
+                          "min-h-11 rounded-lg px-2 font-bold transition-colors",
+                          timeHorizon === years
+                            ? "bg-emerald-50 text-[#13865C]"
+                            : "hover:bg-stone-50 hover:text-stone-700",
+                        )}
+                      >
+                        {years} Yrs
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>

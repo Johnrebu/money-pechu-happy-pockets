@@ -394,7 +394,7 @@ export function FinancialNewsroomJourney({
           </div>
         </div>
 
-        <div className="absolute bottom-28 right-4 z-20 hidden sm:block lg:right-12">
+        <div className="absolute right-3 top-[4.25rem] z-20 max-w-[calc(100%-1.5rem)] sm:bottom-28 sm:right-4 sm:top-auto lg:right-12">
           <FloatingMarketGlassWidget placement="embedded" onOpenMarketModal={onOpenMarket} />
         </div>
 
@@ -402,7 +402,7 @@ export function FinancialNewsroomJourney({
           key={activeIndex}
           className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-7xl items-end px-4 pb-8 sm:px-8 sm:pb-10 lg:px-12"
         >
-          <div className="max-w-[24rem] animate-in fade-in slide-in-from-bottom-3 rounded-[28px] border border-white/90 bg-white/90 p-5 shadow-[0_24px_90px_rgba(34,94,65,0.2)] backdrop-blur-xl duration-500 sm:p-7">
+          <div className="max-w-[24rem] animate-in fade-in slide-in-from-bottom-3 rounded-[24px] border border-white/90 bg-white/90 p-4 shadow-[0_24px_90px_rgba(34,94,65,0.2)] backdrop-blur-xl duration-500 sm:rounded-[28px] sm:p-7">
             <div className="mb-4 flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-[#13865C] ring-1 ring-emerald-100">
                 <ActiveIcon className="h-5 w-5" />
@@ -417,26 +417,33 @@ export function FinancialNewsroomJourney({
               </div>
             </div>
             {activeIndex === 0 && (
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#9a7849]">
+              <p className="mb-2 text-[9px] font-bold leading-relaxed text-[#9a7849] sm:text-[11px] sm:uppercase sm:tracking-[0.2em]">
                 {language === "ta"
                   ? "உங்கள் பணத்தைப் பற்றிய செய்திகளின் பின்னணி"
                   : "A closer look at the stories behind your money"}
               </p>
             )}
-            <h1 className="max-w-lg text-3xl font-extrabold leading-[1.04] tracking-[-0.045em] text-[#173d2d] sm:text-4xl lg:text-5xl">
+            <h1 className="max-w-lg font-tamil text-[1.65rem] font-extrabold leading-[1.3] text-[#173d2d] sm:text-4xl sm:leading-tight lg:text-5xl">
               {title}
             </h1>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-2 max-w-md font-tamil text-[13px] leading-[1.65] text-slate-600 sm:mt-3 sm:text-base sm:leading-relaxed">
               {description}
             </p>
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onOpenArticle(article)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#13865C] px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#0f704c] sm:text-sm"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#13865C] px-3 text-xs font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#0f704c] sm:px-4 sm:text-sm"
               >
                 {language === "ta" ? "செய்தியைப் படிக்க" : "Read the story"}{" "}
                 <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenArticle(article)}
+                className="inline-flex min-h-11 items-center rounded-xl border border-emerald-200 bg-white/80 px-3 text-[11px] font-bold text-[#13865C] sm:hidden"
+              >
+                {language === "ta" ? "இந்தச் செய்தியைத் திறக்க" : "Open this story"}
               </button>
               {activeIndex === 0 && (
                 <span className="hidden items-center gap-1.5 text-xs font-medium text-slate-500 sm:inline-flex">
@@ -452,7 +459,7 @@ export function FinancialNewsroomJourney({
 
         <div
           key={`panel-${activeIndex}`}
-          className="absolute right-4 top-6 z-10 w-[min(20rem,calc(100%-2rem))] animate-in fade-in slide-in-from-right-3 duration-500 sm:right-8 sm:top-6 md:right-[max(2rem,calc((100vw-80rem)/2))] md:top-6"
+          className="absolute right-4 top-6 z-10 hidden w-[min(20rem,calc(100%-2rem))] animate-in fade-in slide-in-from-right-3 duration-500 sm:right-8 sm:top-6 sm:block md:right-[max(2rem,calc((100vw-80rem)/2))] md:top-6"
         >
           {activeIndex === 4 ? (
             <article className="group overflow-hidden rounded-[24px] border border-white/90 bg-white/90 p-3 shadow-[0_20px_70px_rgba(34,94,65,0.2)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_90px_rgba(34,94,65,0.26)]">

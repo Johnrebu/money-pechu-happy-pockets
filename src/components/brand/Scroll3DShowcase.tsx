@@ -18,11 +18,13 @@ import { cn } from "@/lib/utils";
 interface Scroll3DShowcaseProps {
   /** Optional URL to a custom AI-generated 3D turntable video (e.g. from ElevenLabs / Luma / Runway) */
   videoUrl?: string;
+  initialViewMode?: "video" | "exploded";
   className?: string;
 }
 
 export function Scroll3DShowcase({
   videoUrl = "/videos/turntable.mp4",
+  initialViewMode,
   className,
 }: Scroll3DShowcaseProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -31,7 +33,9 @@ export function Scroll3DShowcase({
   const [activeStage, setActiveStage] = useState<1 | 2 | 3 | 4>(1);
 
   // Active view: "video" (10s AI turntable) vs "exploded" (native 3D CSS layers)
-  const [viewMode, setViewMode] = useState<"video" | "exploded">(videoUrl ? "video" : "exploded");
+  const [viewMode, setViewMode] = useState<"video" | "exploded">(
+    initialViewMode ?? (videoUrl ? "video" : "exploded"),
+  );
 
   // Video playback states
   const [isPlaying, setIsPlaying] = useState(false);
@@ -45,37 +49,47 @@ export function Scroll3DShowcase({
 
   // Track scroll inside container
   useEffect(() => {
+    let frameId = 0;
     const handleScroll = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        if (rect.bottom < 0 || rect.top > windowHeight) return;
 
-      // Calculate progress through container
-      const totalDist = rect.height - windowHeight;
-      if (totalDist <= 0) return;
+        // Calculate progress through container
+        const totalDist = rect.height - windowHeight;
+        if (totalDist <= 0) return;
 
-      const current = -rect.top;
-      const progress = Math.min(Math.max(current / totalDist, 0), 1);
-      setScrollProgress(progress);
+        const current = -rect.top;
+        const progress = Math.min(Math.max(current / totalDist, 0), 1);
+        setScrollProgress((previous) =>
+          Math.abs(previous - progress) > 0.002 ? progress : previous,
+        );
 
-      // Map progress to 4 Stages
-      if (progress < 0.25) setActiveStage(1);
-      else if (progress < 0.55) setActiveStage(2);
-      else if (progress < 0.8) setActiveStage(3);
-      else setActiveStage(4);
+        // Map progress to 4 Stages
+        if (progress < 0.25) setActiveStage(1);
+        else if (progress < 0.55) setActiveStage(2);
+        else if (progress < 0.8) setActiveStage(3);
+        else setActiveStage(4);
 
-      // If video exists and user is NOT manually playing in loop mode, scrub video time with scroll!
-      if (videoRef.current && !isPlaying) {
-        const vidDur = videoRef.current.duration || 10;
-        videoRef.current.currentTime = progress * vidDur;
-        setCurrentTime(progress * vidDur);
-      }
+        // Keep video scrubbing scoped to the active video view.
+        if (viewMode === "video" && videoRef.current && !isPlaying) {
+          const vidDur = videoRef.current.duration || 10;
+          videoRef.current.currentTime = progress * vidDur;
+          setCurrentTime(progress * vidDur);
+        }
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isPlaying]);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(frameId);
+    };
+  }, [isPlaying, viewMode]);
 
   // Video time update listener
   const handleTimeUpdate = () => {
@@ -168,12 +182,12 @@ export function Scroll3DShowcase({
 
           {/* Mode Switcher Pill (Video vs Exploded Anatomy) */}
           {videoUrl && (
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/90 border border-gray-200 shadow-xs text-xs font-medium">
+            <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-gray-200 bg-white/90 p-1 text-xs font-medium shadow-xs">
               <button
                 type="button"
                 onClick={() => setViewMode("video")}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-tamil",
+                  "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 transition-all cursor-pointer font-tamil",
                   viewMode === "video"
                     ? "bg-[#13865C] text-white shadow-xs font-bold"
                     : "text-gray-600 hover:text-gray-900",
@@ -186,7 +200,7 @@ export function Scroll3DShowcase({
                 type="button"
                 onClick={() => setViewMode("exploded")}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-tamil",
+                  "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 transition-all cursor-pointer font-tamil",
                   viewMode === "exploded"
                     ? "bg-[#13865C] text-white shadow-xs font-bold"
                     : "text-gray-600 hover:text-gray-900",
@@ -236,8 +250,9 @@ export function Scroll3DShowcase({
                 playsInline
                 muted={isMuted}
                 loop
-                preload="metadata"
+                preload="none"
                 onTimeUpdate={handleTimeUpdate}
+                onError={() => setViewMode("exploded")}
                 className="absolute inset-0 w-full h-full object-cover"
               />
 

@@ -86,47 +86,49 @@ interface LiveMarketBarProps {
 
 export function LiveMarketBar({ onOpenMarketModal }: LiveMarketBarProps = {}) {
   return (
-    <div className="border-b border-[#E5EDE7] bg-[#F8FAF8] text-[#26352D] text-xs overflow-hidden select-none py-2 shadow-2xs">
-      <div className="mx-auto max-w-7xl flex items-center px-4 sm:px-6 lg:px-8">
+    <div className="border-b border-[#E5EDE7] bg-[#F8FAF8] py-1.5 text-xs text-[#26352D] shadow-2xs sm:py-2">
+      <div className="mx-auto flex max-w-7xl items-center px-3 sm:px-6 lg:px-8">
         {/* Live Badge - Clickable to open Market Info Modal */}
         <button
           type="button"
           onClick={onOpenMarketModal}
-          className="z-10 flex shrink-0 items-center gap-2 pr-4 border-r border-[#E5EDE7] bg-[#F8FAF8] hover:opacity-80 transition-opacity cursor-pointer group"
+          className="z-10 flex min-h-11 shrink-0 items-center gap-1.5 border-r border-[#E5EDE7] bg-[#F8FAF8] pr-2.5 transition-opacity hover:opacity-80 group sm:gap-2 sm:pr-4"
           title="முழு சந்தை நிலவரங்களைக் காண கிளிக் செய்யவும்"
         >
           <div className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]" />
           </div>
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#26352D] font-sans group-hover:text-[#16A34A] transition-colors">
+          <span className="whitespace-nowrap font-sans text-[9px] font-black uppercase tracking-wide text-[#26352D] transition-colors group-hover:text-[#16A34A] sm:text-[11px] sm:tracking-wider">
             LIVE MARKETS
           </span>
         </button>
 
         {/* Marquee Track */}
         <div
-          className="overflow-hidden flex-1 ml-4 cursor-pointer"
+          className="ml-2 flex min-h-11 min-w-0 flex-1 cursor-pointer items-center overflow-hidden sm:ml-4"
           onClick={onOpenMarketModal}
           title="முழு சந்தை நிலவரங்களை விரிவாகக் காண கிளிக் செய்யவும்"
         >
-          <div className="animate-marquee flex items-center gap-8 py-0.5">
+          <div className="animate-marquee flex items-center gap-4 py-0.5 sm:gap-8">
             {[...marketItems, ...marketItems].map((item, idx) => (
               <div
                 key={`${item.symbol}-${idx}`}
-                className="flex items-center gap-2 shrink-0 group transition-transform duration-200 hover:scale-105"
+                className="group flex shrink-0 items-center gap-1.5 transition-transform duration-200 hover:scale-105 sm:gap-2"
               >
                 {item.isGold ? (
                   <FloatingCoin size="xs" animate={false} className="shrink-0" />
                 ) : (
                   <span className="text-gray-300 text-[10px]">•</span>
                 )}
-                <span className="font-bold text-[#26352D] font-sans group-hover:text-[#16A34A] transition-colors">
+                <span className="whitespace-nowrap font-sans text-[10px] font-bold text-[#26352D] transition-colors group-hover:text-[#16A34A] sm:text-xs">
                   {item.symbol}
                 </span>
-                <span className="font-mono text-[#26352D] font-extrabold">{item.price}</span>
+                <span className="whitespace-nowrap font-mono text-[10px] font-extrabold text-[#26352D] sm:text-xs">
+                  {item.price}
+                </span>
                 <span
-                  className={`inline-flex items-center gap-0.5 font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${
+                  className={`inline-flex items-center gap-0.5 whitespace-nowrap rounded px-1 py-0.5 font-mono text-[9px] font-bold sm:px-1.5 sm:text-[11px] ${
                     item.up
                       ? "text-[#15803D] bg-[#F0FDF4] border border-[#22C55E]/30"
                       : "text-rose-700 bg-rose-50 border border-rose-200/60"

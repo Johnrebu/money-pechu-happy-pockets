@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   TrendingUp,
@@ -41,11 +41,26 @@ const GOLD_SERIES: Record<
 
 export function MarketInsightsSection() {
   const [goldPeriod, setGoldPeriod] = useState("Monthly");
+  const [goldChartWidth, setGoldChartWidth] = useState(320);
+  const goldChartContainerRef = useRef<HTMLDivElement>(null);
   const selectedGoldPeak = GOLD_SERIES[goldPeriod] ?? GOLD_DEFAULT_PEAK;
   const goldPeak =
     Number.isFinite(selectedGoldPeak.value) && selectedGoldPeak.value > 0
       ? selectedGoldPeak
       : GOLD_DEFAULT_PEAK;
+
+  useEffect(() => {
+    const container = goldChartContainerRef.current;
+    if (!container) return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      setGoldChartWidth(Math.max(280, Math.min(360, Math.floor(entry.contentRect.width))));
+    });
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   const sectorData = [
     { sector: "Nifty Bank", change: "+1.24%", up: true, rsi: "62 (Bullish)" },
@@ -204,9 +219,9 @@ export function MarketInsightsSection() {
           </div>
 
           {/* 24K Gold Peak Chart */}
-          <div className="flex justify-center pt-2">
+          <div ref={goldChartContainerRef} className="flex w-full min-w-0 justify-center pt-2">
             <PeakChart
-              width={360}
+              width={goldChartWidth}
               accent="#39B54A"
               data={goldPeak.data}
               labels={goldPeak.labels}

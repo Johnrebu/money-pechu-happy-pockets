@@ -116,7 +116,7 @@ export function InteractiveFinancialTools() {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer",
+                "flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer",
                 isActive
                   ? "bg-[#39B54A] text-white shadow-md"
                   : "bg-white text-gray-700 border border-[#E5E5DF] hover:bg-gray-50",

@@ -240,12 +240,17 @@ export function BookGoalQuiz({ className }: { className?: string }) {
               key={step}
               type="button"
               onClick={() => setCurrentStep(step)}
-              className={cn(
-                "h-2 rounded-full transition-all duration-300",
-                currentStep === step ? "w-10 bg-[#13865C]" : "w-2.5 bg-gray-200 hover:bg-gray-300",
-              )}
+              className="quiz-progress-step grid size-11 cursor-pointer place-items-center rounded-full"
               aria-label={`Go to step ${step}`}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-2 rounded-full transition-all duration-300",
+                  currentStep === step ? "w-10 bg-[#13865C]" : "w-2.5 bg-gray-200",
+                )}
+              />
+            </button>
           ))}
         </div>
       </div>

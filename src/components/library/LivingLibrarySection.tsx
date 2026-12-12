@@ -196,7 +196,7 @@ export function LivingLibrarySection() {
             ref={shelfNavRef}
             role="tablist"
             aria-label="Financial Library Sections"
-            className="flex items-stretch gap-2.5 overflow-x-auto pb-3 scrollbar-none"
+            className="-mx-4 flex snap-x snap-mandatory items-stretch gap-2.5 overflow-x-auto overscroll-x-contain px-4 pb-3 scroll-smooth scrollbar-none sm:mx-0 sm:px-0"
           >
             {LIBRARY_SECTIONS.map((sec) => {
               const isSelected = activeSection === sec.id;
@@ -213,7 +213,7 @@ export function LivingLibrarySection() {
                   onFocus={() => setHoveredSection(sec)}
                   onBlur={() => setHoveredSection(null)}
                   className={cn(
-                    "group shrink-0 rounded-xl border px-4 py-2.5 text-left transition-all cursor-pointer",
+                    "group min-h-11 shrink-0 snap-start rounded-xl border px-4 py-2.5 text-left transition-all cursor-pointer",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39B54A]",
                     isSelected
                       ? "bg-[#1E293B] text-white border-[#1E293B] shadow-md -translate-y-0.5"
@@ -231,7 +231,7 @@ export function LivingLibrarySection() {
                     </span>
                     <span
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[10px] font-mono font-bold",
+                        "whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-mono font-bold",
                         isSelected ? "bg-white/15 text-white" : "bg-stone-100 text-slate-600",
                       )}
                     >

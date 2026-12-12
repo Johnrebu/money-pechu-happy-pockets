@@ -67,7 +67,7 @@ export function TabbedFinancialShowcase() {
               aria-selected={activeTab === "motion"}
               onClick={() => setActiveTab("motion")}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 sm:text-sm",
+                "inline-flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 sm:text-sm",
                 activeTab === "motion"
                   ? "bg-[#13865C] text-white shadow-sm"
                   : "text-slate-600 hover:bg-emerald-50 hover:text-[#13865C]",
@@ -81,7 +81,7 @@ export function TabbedFinancialShowcase() {
               aria-selected={activeTab === "inspection"}
               onClick={() => setActiveTab("inspection")}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 sm:text-sm",
+                "inline-flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 sm:text-sm",
                 activeTab === "inspection"
                   ? "bg-[#13865C] text-white shadow-sm"
                   : "text-slate-600 hover:bg-emerald-50 hover:text-[#13865C]",
@@ -92,9 +92,9 @@ export function TabbedFinancialShowcase() {
           </div>
         </div>
 
-        <div role="tabpanel" className="min-h-[65vh]">
+        <div role="tabpanel" className="min-h-[280px] sm:min-h-[65vh]">
           {!hasEntered ? (
-            <div className="grid min-h-[65vh] place-items-center rounded-3xl border border-emerald-100 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#edf7f0_75%)]">
+            <div className="grid min-h-[280px] place-items-center rounded-3xl border border-emerald-100 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#edf7f0_75%)] sm:min-h-[65vh]">
               <span className="rounded-full border border-emerald-200 bg-white/80 px-4 py-2 text-xs font-semibold text-[#13865C]">
                 3D showcase loads as you approach
               </span>
@@ -102,13 +102,22 @@ export function TabbedFinancialShowcase() {
           ) : (
             <Suspense
               fallback={
-                <div className="grid min-h-[65vh] place-items-center rounded-3xl border border-emerald-100 bg-white text-sm font-semibold text-[#13865C]">
+                <div className="grid min-h-[280px] place-items-center rounded-3xl border border-emerald-100 bg-white text-sm font-semibold text-[#13865C] sm:min-h-[65vh]">
                   Preparing the 3D showcase…
                 </div>
               }
             >
               {activeTab === "motion" ? (
-                <Scroll3DShowcase videoUrl="/videos/turntable.mp4" />
+                <Scroll3DShowcase
+                  videoUrl="/videos/turntable.mp4"
+                  initialViewMode={
+                    typeof window !== "undefined" &&
+                    window.matchMedia("(max-width: 640px), (prefers-reduced-motion: reduce)")
+                      .matches
+                      ? "exploded"
+                      : "video"
+                  }
+                />
               ) : (
                 <Viewer360 initialMode="coin" />
               )}

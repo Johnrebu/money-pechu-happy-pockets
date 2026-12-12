@@ -62,18 +62,29 @@ export function ModernNavbar({
           backdropFilter: "blur(20px) saturate(170%)",
         }}
       >
-        <div className="mx-auto flex h-16 sm:h-20 max-w-[1440px] items-center justify-between gap-2 overflow-x-clip px-3 sm:px-4 lg:px-6 xl:px-8">
+        <div className="mx-auto grid min-h-16 max-w-[1440px] grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-2 gap-y-1 overflow-x-clip px-3 py-2 sm:flex sm:h-20 sm:min-h-0 sm:justify-between sm:gap-2 sm:px-4 sm:py-0 lg:px-6 xl:px-8">
           {/* Logo on Left */}
-          <Link to="/" className="flex items-center gap-3 shrink-0">
+          <Link
+            to="/"
+            className="col-start-1 row-start-1 flex min-h-11 shrink-0 items-center gap-3"
+          >
             <img
               src="/site-assets/311a9e9da1ba3adb.png"
               alt="Money Pechu"
-              className="h-9 sm:h-11 w-auto object-contain"
+              className="h-8 w-auto object-contain sm:h-11"
             />
           </Link>
 
+          <Link
+            to="/pricing"
+            className="col-start-2 row-start-1 inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-xl bg-[#39B54A] px-2.5 text-[11px] font-bold text-white shadow-sm sm:hidden"
+          >
+            <span>{lang === "ta" ? "சந்தா (Subscribe)" : "Subscribe"}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+
           {/* Desktop Navigation Menu */}
-          <nav className="hidden xl:flex min-w-0 items-center gap-0.5 2xl:gap-1">
+          <nav className="hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
@@ -94,17 +105,17 @@ export function ModernNavbar({
           </nav>
 
           {/* Right Action Utilities */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="col-span-2 row-start-2 flex w-full items-center justify-between gap-1 sm:col-auto sm:row-auto sm:w-auto sm:shrink-0 sm:justify-start sm:gap-2">
             {/* Reelipse-Style Spotlight Search Button */}
             {onSearchClick && (
               <button
                 type="button"
                 onClick={onSearchClick}
-                className="flex shrink-0 items-center gap-1.5 px-2 py-1.5 rounded-lg border border-[#EADBCE] bg-white text-xs font-semibold text-gray-700 hover:text-[#13865C] hover:border-[#13865C] hover:bg-emerald-50/50 transition-colors shadow-2xs cursor-pointer group"
+                className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-[#EADBCE] bg-white px-2 text-[11px] font-semibold text-gray-700 shadow-2xs transition-colors hover:border-[#13865C] hover:bg-emerald-50/50 hover:text-[#13865C] sm:text-xs"
                 title="Search / தேடல் (Press /)"
               >
                 <Search className="w-3.5 h-3.5 text-stone-500 group-hover:text-[#13865C]" />
-                <span className="hidden md:inline font-tamil">தேடல்</span>
+                <span className="inline font-tamil">தேடல் /</span>
                 <kbd className="hidden md:inline-block px-1.5 py-0.5 rounded bg-stone-100 text-[10px] font-mono text-stone-500 border border-stone-200">
                   /
                 </kbd>
@@ -115,7 +126,7 @@ export function ModernNavbar({
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex shrink-0 items-center gap-1.5 px-2 py-1.5 rounded-lg border border-[#E5E5DF] bg-white text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
+              className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-[#E5E5DF] bg-white px-2 text-[11px] font-bold text-gray-700 shadow-2xs transition-colors hover:bg-gray-50 sm:text-xs"
               title="Change Language / மொழி மாற்றம்"
             >
               <Globe className="w-3.5 h-3.5 text-emerald-600" />
@@ -127,12 +138,12 @@ export function ModernNavbar({
               <button
                 type="button"
                 onClick={onToggleJournal}
-                className="hidden sm:flex shrink-0 items-center gap-1.5 px-2 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50/80 text-xs font-bold text-[#0F9D58] hover:bg-emerald-100 transition-colors shadow-2xs cursor-pointer font-tamil"
+                className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50/80 px-2 text-[11px] font-bold text-[#0F9D58] shadow-2xs transition-colors hover:bg-emerald-100 sm:text-xs font-tamil"
                 title="புத்தக வடிவம் (Read Financial Journal Book)"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span className="hidden xl:inline">நிதி நாளிதழ்</span>
-                <span className="xl:hidden">புத்தகம்</span>
+                <span className="inline xl:hidden">புத்தகம்</span>
               </button>
             )}
 
@@ -141,7 +152,7 @@ export function ModernNavbar({
               type="button"
               onClick={openCart}
               aria-label="Open Cart"
-              className="relative shrink-0 p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:text-[#39B54A] hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer"
+              className="relative flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[#E5E5DF] bg-white text-gray-700 shadow-2xs transition-colors hover:bg-gray-50 hover:text-[#39B54A]"
             >
               <ShoppingBag className="w-4 h-4" />
               {totalCount > 0 && (
@@ -154,7 +165,7 @@ export function ModernNavbar({
             {/* Subscribe CTA Button in Bull Green (#39B54A) */}
             <Link
               to="/pricing"
-              className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#39B54A] text-white text-xs sm:text-sm font-bold hover:bg-[#2e943c] transition-all shadow-sm hover:shadow-md cursor-pointer"
+              className="hidden min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[#39B54A] px-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#2e943c] hover:shadow-md sm:inline-flex sm:px-3 sm:text-sm"
             >
               <span>{lang === "ta" ? "சந்தா (Subscribe)" : "Subscribe"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -165,7 +176,7 @@ export function ModernNavbar({
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open mobile menu"
-              className="xl:hidden shrink-0 p-2 rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:bg-gray-50 cursor-pointer"
+              className="xl:hidden flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[#E5E5DF] bg-white text-gray-700 hover:bg-gray-50"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -225,7 +236,7 @@ export function ModernNavbar({
                     key={item.href + item.labelEn}
                     to={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between p-3 rounded-xl font-tamil text-sm font-bold text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                    className="flex min-h-11 items-center justify-between rounded-xl p-3 font-tamil text-sm font-bold text-gray-800 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
                   >
                     <span>{lang === "ta" ? item.labelTa : item.labelEn}</span>
                     <ArrowRight className="w-4 h-4 text-gray-400" />
@@ -239,7 +250,7 @@ export function ModernNavbar({
               <Link
                 to="/pricing"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#39B54A] text-white text-sm font-bold font-tamil hover:bg-[#2e943c] shadow-md"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#39B54A] py-3 text-sm font-bold font-tamil text-white shadow-md hover:bg-[#2e943c]"
               >
                 <span>பிரீமியம் சந்தா (Subscribe Now)</span>
                 <ArrowRight className="w-4 h-4" />

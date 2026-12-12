@@ -32,13 +32,13 @@ export function FloatingMarketGlassWidget({
     <div className={placementClass}>
       <LiquidGlassSurface
         intensity="medium"
-        className="rounded-2xl p-3 border border-emerald-200/70"
+        className="rounded-2xl border border-emerald-200/70 p-2.5 sm:p-3"
       >
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="flex items-center gap-2 text-left cursor-pointer group"
+            className="flex min-h-11 items-center gap-2 text-left group"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#39B54A] opacity-75" />
@@ -58,7 +58,7 @@ export function FloatingMarketGlassWidget({
             <button
               type="button"
               onClick={onOpenMarketModal}
-              className="p-1 rounded-lg hover:bg-emerald-50 text-[#15803D] transition-colors cursor-pointer"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[#15803D] transition-colors hover:bg-emerald-50"
               title="Open Full Market Snapshot"
               aria-label="Open Full Market Snapshot"
             >
@@ -74,7 +74,7 @@ export function FloatingMarketGlassWidget({
                 key={q.label}
                 type="button"
                 onClick={onOpenMarketModal}
-                className="flex flex-col rounded-xl bg-white/70 hover:bg-white/95 border border-[#E5EDE7] px-2.5 py-1.5 text-left transition-colors cursor-pointer"
+                className="flex min-h-11 flex-col justify-center rounded-xl border border-[#E5EDE7] bg-white/70 px-2.5 py-1.5 text-left transition-colors hover:bg-white/95"
               >
                 <span className="text-[10px] font-bold text-[#64748B]">{q.label}</span>
                 <span className="text-xs font-extrabold font-mono text-[#1E293B] mt-0.5">

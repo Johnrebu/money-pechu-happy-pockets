@@ -142,18 +142,20 @@ export function IndexPage() {
   return (
     <div className="min-h-screen bg-[#F9F9F9] text-[#1E293B] selection:bg-emerald-100 selection:text-emerald-900 font-sans">
       {/* Floating Pill Button to switch back to Book View from anywhere */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] right-3 z-40 max-w-[calc(100vw-1.5rem)] md:bottom-6 md:right-6">
         <button
           type="button"
           onClick={() => {
             setViewMode("book");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#13865C] text-white shadow-xl hover:shadow-2xl hover:bg-[#0F6F4C] border border-white/50 transition-all cursor-pointer group"
+          className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-white/50 bg-[#13865C] px-3 py-2.5 text-white shadow-xl transition-all hover:bg-[#0F6F4C] hover:shadow-2xl group md:gap-2.5 md:px-4 md:py-3"
           title="புத்தக வடிவம் (Read Financial Journal Book)"
         >
           <BookOpen className="w-4 h-4 text-emerald-100 group-hover:scale-110 transition-transform" />
-          <span className="font-tamil font-bold text-xs">நிதி நாளிதழ் (Book View)</span>
+          <span className="font-tamil text-[10px] font-bold sm:text-xs">
+            நிதி நாளிதழ் (Book View)
+          </span>
         </button>
       </div>
 

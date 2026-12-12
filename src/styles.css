@@ -163,6 +163,19 @@
 }
 
 @layer base {
+  html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   * {
     border-color: var(--color-border);
   }
@@ -301,6 +314,34 @@ body {
   font-family: var(--font-tamil);
   line-height: 1.75;
   text-rendering: optimizeLegibility;
+}
+
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+
+  input[type="range"] {
+    min-height: 44px;
+    touch-action: pan-y;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  button.quiz-progress-step {
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
 }
 
 /* 3D Perspective & Motion Utilities */

@@ -49,8 +49,7 @@ const sampleBooks = [
     price: 349,
     coverColor: "from-blue-700 via-indigo-900 to-slate-900",
     coverImage: "/site-assets/1f9e2b10df111776.jpg",
-    blurb:
-      "மாத சம்பளம் முதல் பல வழிகளில் வருமானம் ஈட்டுவது வரை, பணத்தை உங்களுக்காக உழைக்க வைக்கும் வழிமுறைகள்.",
+    blurb: "மாத சம்பளம் முதல் பல வழிகளில் வருமானம் ஈட்டுவது வரை, பணத்தை உங்களுக்காக உழைக்க வைக்கும் வழிமுறைகள்.",
     pages: "196 பக்கங்கள் • 3வது பதிப்பு",
     isbn: "978-81-94523-14-3",
   },
@@ -62,8 +61,7 @@ const sampleBooks = [
     price: 499,
     coverColor: "from-amber-600 via-amber-800 to-stone-900",
     coverImage: "/site-assets/6f130b9ee27b089d.jpg",
-    blurb:
-      "செல்வத்தை உருவாக்குவதற்கும் அதை தலைமுறைக்கு தக்க வைப்பதற்குமான உளவியல் தத்துவங்கள்.",
+    blurb: "செல்வத்தை உருவாக்குவதற்கும் அதை தலைமுறைக்கு தக்க வைப்பதற்குமான உளவியல் தத்துவங்கள்.",
     pages: "280 பக்கங்கள் • ஹார்ட்கவர் பதிப்பு",
     isbn: "978-81-94523-19-8",
   },
@@ -78,7 +76,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
 
   // 3D Video Turntable State
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
   const [videoTime, setVideoTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(10);
@@ -88,6 +86,12 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
   const [rotX, setRotX] = useState(10);
   const [zoom, setZoom] = useState(1);
   const [autoRotate, setAutoRotate] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
+      setAutoRotate(false);
+    }
+  }, []);
 
   // Drag physics refs
   const isDraggingRef = useRef(false);
@@ -100,6 +104,8 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
 
   // Auto-rotation and inertia loop
   useEffect(() => {
+    if (!autoRotate) return;
+
     let lastTime = performance.now();
 
     const loop = (currentTime: number) => {
@@ -185,7 +191,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
     <div
       className={cn(
         "rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden",
-        className
+        className,
       )}
     >
       {/* Top Controller Strip */}
@@ -202,7 +208,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all",
               mode === "coin"
                 ? "bg-[#39B54A] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-900",
             )}
           >
             <Coins className="h-3.5 w-3.5 text-amber-300" />
@@ -218,7 +224,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
               mode === "book"
                 ? "bg-[#39B54A] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-900",
             )}
           >
             <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
@@ -234,7 +240,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
               mode === "video"
                 ? "bg-[#13865C] text-white shadow-xs font-bold"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-slate-900",
             )}
           >
             <Film className="h-3.5 w-3.5 text-amber-300" />
@@ -260,7 +266,11 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 }}
                 className="flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-700 cursor-pointer"
               >
-                {isVideoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                {isVideoPlaying ? (
+                  <Pause className="h-3.5 w-3.5" />
+                ) : (
+                  <Play className="h-3.5 w-3.5" />
+                )}
                 <span>{isVideoPlaying ? "இயங்குகிறது" : "இயக்கு"}</span>
               </button>
               <button
@@ -287,7 +297,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                   "flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer",
                   autoRotate
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                    : "border-slate-200 bg-white hover:bg-slate-50"
+                    : "border-slate-200 bg-white hover:bg-slate-50",
                 )}
               >
                 {autoRotate ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -382,8 +392,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                   playsInline
                   muted={isVideoMuted}
                   loop
-                  autoPlay
-                  preload="auto"
+                  preload="none"
                   onTimeUpdate={() => {
                     if (videoRef.current) {
                       setVideoTime(videoRef.current.currentTime);
@@ -416,7 +425,11 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                       }}
                       className="px-2.5 py-1 rounded-md bg-[#13865C] hover:bg-[#0F6F4C] text-white font-bold flex items-center gap-1 cursor-pointer"
                     >
-                      {isVideoPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 fill-current" />}
+                      {isVideoPlaying ? (
+                        <Pause className="h-3 w-3" />
+                      ) : (
+                        <Play className="h-3 w-3 fill-current" />
+                      )}
                       <span>{isVideoPlaying ? "Pause" : "Play"}</span>
                     </button>
 
@@ -430,7 +443,11 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                       className="p-1 rounded-md bg-white/10 hover:bg-white/20 text-white cursor-pointer"
                       title={isVideoMuted ? "Unmute" : "Mute"}
                     >
-                      {isVideoMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                      {isVideoMuted ? (
+                        <VolumeX className="h-3.5 w-3.5" />
+                      ) : (
+                        <Volume2 className="h-3.5 w-3.5" />
+                      )}
                     </button>
                   </div>
 
@@ -577,7 +594,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 <div
                   className={cn(
                     "absolute top-0 bottom-0 left-0 w-8 bg-linear-to-r text-white flex flex-col items-center justify-between py-4 shadow-md",
-                    selectedBook.coverColor
+                    selectedBook.coverColor,
                   )}
                   style={{
                     transform: "rotateY(-90deg) translateZ(4px)",
@@ -597,7 +614,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 <div
                   className={cn(
                     "absolute inset-0 rounded-r-md bg-linear-to-br text-white p-4 flex flex-col justify-between shadow-2xl backface-hidden",
-                    selectedBook.coverColor
+                    selectedBook.coverColor,
                   )}
                   style={{
                     transform: "rotateY(180deg) translateZ(12px)",
@@ -635,8 +652,8 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                     </h5>
                   </div>
                   <p className="font-tamil text-[8px] text-slate-600 mt-2 leading-relaxed">
-                    "பணம் சம்பாதிப்பதை விட, சம்பாதித்த பணத்தை பணவீக்கத்திலிருந்து பாதுகாத்து
-                    வளரச் செய்வதே நிதி விடுதலையின் முதல்படி..."
+                    "பணம் சம்பாதிப்பதை விட, சம்பாதித்த பணத்தை பணவீக்கத்திலிருந்து பாதுகாத்து வளரச் செய்வதே நிதி
+                    விடுதலையின் முதல்படி..."
                   </p>
                   <div className="mt-4 flex items-center gap-1 text-[7px] text-emerald-800 font-semibold">
                     <Check className="h-3 w-3 text-emerald-600" />
@@ -648,7 +665,7 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                 <div
                   className={cn(
                     "absolute inset-0 rounded-r-md bg-linear-to-br text-white p-5 flex flex-col justify-between shadow-2xl preserve-3d transition-transform duration-700",
-                    selectedBook.coverColor
+                    selectedBook.coverColor,
                   )}
                   style={{
                     transformOrigin: "left center",
@@ -712,7 +729,9 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
               className="mt-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#39B54A] px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-[#2e943c] transition-colors"
             >
               <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
-              <span>{isBookOpen ? "புத்தகத்தை மூடுக (Close Cover)" : "உள்ளே பார்க்க (Peek Inside Pages)"}</span>
+              <span>
+                {isBookOpen ? "புத்தகத்தை மூடுக (Close Cover)" : "உள்ளே பார்க்க (Peek Inside Pages)"}
+              </span>
             </button>
           )}
         </div>
@@ -731,29 +750,40 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                   Money Pechu — ஆனந்த் சீனிவாசன் அதிகாரப்பூர்வ பதிப்பு
                 </h3>
                 <p className="text-xs text-slate-600 font-tamil mt-1">
-                  லக்ஸுரி ஹார்ட்கவர் நூல் மற்றும் 24K சுத்த தங்கக் காசுகள் 360° சுழற்சி கோணத்தில் நேரடி சினிமாட்டிக் தயாரிப்பாக காட்சிப்படுத்தப்பட்டுள்ளது.
+                  லக்ஸுரி ஹார்ட்கவர் நூல் மற்றும் 24K சுத்த தங்கக் காசுகள் 360° சுழற்சி கோணத்தில் நேரடி சினிமாட்டிக்
+                  தயாரிப்பாக காட்சிப்படுத்தப்பட்டுள்ளது.
                 </p>
               </div>
 
               {/* Spec Grid */}
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">வடிவம் (Format)</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    வடிவம் (Format)
+                  </span>
                   <span className="text-sm font-black text-[#1E293B]">Hardcover Edition</span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">தங்கக் காசு (Bullion)</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    தங்கக் காசு (Bullion)
+                  </span>
                   <span className="text-sm font-black text-amber-600">24K 999.9 Purity</span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">சுழற்சி (Motion)</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    சுழற்சி (Motion)
+                  </span>
                   <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1 mt-0.5">
                     <RotateCcw className="h-3.5 w-3.5 text-emerald-600" /> 360° Turntable
                   </span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">தரம் (Resolution)</span>
-                  <span className="text-xs font-bold text-[#1E293B] mt-0.5 block">Ultra 4K Studio</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    தரம் (Resolution)
+                  </span>
+                  <span className="text-xs font-bold text-[#1E293B] mt-0.5 block">
+                    Ultra 4K Studio
+                  </span>
                 </div>
               </div>
 
@@ -768,7 +798,8 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                       அனைத்து அசல் நூல்களும் கிடைக்கும்
                     </h5>
                     <p className="text-[11px] text-emerald-900/90 font-tamil mt-1 leading-relaxed">
-                      பங்குச் சந்தை, தனிநபர் நிதி மேலாண்மை, மியூச்சுவல் ஃபண்ட் மற்றும் தங்க முதலீடு குறித்த அனைத்து அதிகாரப்பூர்வ பதிப்புகளும் ஒரே இடத்தில்.
+                      பங்குச் சந்தை, தனிநபர் நிதி மேலாண்மை, மியூச்சுவல் ஃபண்ட் மற்றும் தங்க முதலீடு குறித்த அனைத்து
+                      அதிகாரப்பூர்வ பதிப்புகளும் ஒரே இடத்தில்.
                     </p>
                   </div>
                 </div>
@@ -786,30 +817,40 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                   மணி பேச்சு பிரத்யேக தங்கக் காசு (8g)
                 </h3>
                 <p className="text-xs text-slate-600 font-tamil mt-1">
-                  ஆனந்த் சீனிவாசன் பரிந்துரைக்கும் நீண்டகால சொத்து பாதுகாப்பு மற்றும் குடும்ப
-                  முதலீட்டுக்கான சான்றளிக்கப்பட்ட 24 காரட் தங்கக் காசு.
+                  ஆனந்த் சீனிவாசன் பரிந்துரைக்கும் நீண்டகால சொத்து பாதுகாப்பு மற்றும் குடும்ப முதலீட்டுக்கான
+                  சான்றளிக்கப்பட்ட 24 காரட் தங்கக் காசு.
                 </p>
               </div>
 
               {/* Spec Grid */}
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">எடை (Weight)</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    எடை (Weight)
+                  </span>
                   <span className="text-sm font-black text-[#1E293B]">8 Grams (1 பவுன்)</span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">தூய்மை (Purity)</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    தூய்மை (Purity)
+                  </span>
                   <span className="text-sm font-black text-amber-600">24K / 999.9 Fine</span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">சான்றிதழ் (Assay)</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    சான்றிதழ் (Assay)
+                  </span>
                   <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1 mt-0.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> BIS Hallmarked
                   </span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">விளிம்பு (Edge)</span>
-                  <span className="text-xs font-bold text-[#1E293B] mt-0.5 block">Reeded Milled Rim</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">
+                    விளிம்பு (Edge)
+                  </span>
+                  <span className="text-xs font-bold text-[#1E293B] mt-0.5 block">
+                    Reeded Milled Rim
+                  </span>
                 </div>
               </div>
 
@@ -824,8 +865,8 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                       ஏன் தங்கக் காசு சிறந்த முதலீடு?
                     </h5>
                     <p className="text-[11px] text-amber-900/90 font-tamil mt-1 leading-relaxed">
-                      ஆபரணத் தங்கத்திற்கான செய்கூலி, சேதாரம் போன்ற கூடுதல் கட்டணங்கள் இன்றி 100%
-                      தூய தங்கத்தில் நேரடியாக சேமிக்கலாம்.
+                      ஆபரணத் தங்கத்திற்கான செய்கூலி, சேதாரம் போன்ற கூடுதல் கட்டணங்கள் இன்றி 100% தூய தங்கத்தில்
+                      நேரடியாக சேமிக்கலாம்.
                     </p>
                   </div>
                 </div>
@@ -863,14 +904,16 @@ export function Viewer360({ initialMode = "coin", className, onBookSelect }: Vie
                         "w-full text-left p-2.5 rounded-lg border text-xs transition-all flex items-center justify-between",
                         selectedBookIndex === idx
                           ? "border-emerald-500 bg-emerald-50/70 text-[#1E293B] font-bold shadow-xs"
-                          : "border-slate-200 hover:bg-slate-50 text-slate-700"
+                          : "border-slate-200 hover:bg-slate-50 text-slate-700",
                       )}
                     >
                       <div className="flex items-center gap-2">
                         <BookOpen className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                         <span className="font-tamil line-clamp-1">{b.title}</span>
                       </div>
-                      <span className="font-sans font-bold text-emerald-700 shrink-0">₹{b.price}</span>
+                      <span className="font-sans font-bold text-emerald-700 shrink-0">
+                        ₹{b.price}
+                      </span>
                     </button>
                   ))}
                 </div>
