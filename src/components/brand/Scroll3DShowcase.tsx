@@ -21,7 +21,10 @@ interface Scroll3DShowcaseProps {
   className?: string;
 }
 
-export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className }: Scroll3DShowcaseProps) {
+export function Scroll3DShowcase({
+  videoUrl = "/videos/turntable.mp4",
+  className,
+}: Scroll3DShowcaseProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0); // 0 to 1
@@ -143,7 +146,6 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
     >
       {/* Sticky Viewport Container */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden select-none">
-        
         {/* Soft Ambient Radial Lights (Warm Golden Parchment + Emerald) */}
         <div
           aria-hidden="true"
@@ -174,7 +176,7 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
                   "flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-tamil",
                   viewMode === "video"
                     ? "bg-[#13865C] text-white shadow-xs font-bold"
-                    : "text-gray-600 hover:text-gray-900"
+                    : "text-gray-600 hover:text-gray-900",
                 )}
               >
                 <Film className="w-3.5 h-3.5 text-amber-300" />
@@ -187,7 +189,7 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
                   "flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-tamil",
                   viewMode === "exploded"
                     ? "bg-[#13865C] text-white shadow-xs font-bold"
-                    : "text-gray-600 hover:text-gray-900"
+                    : "text-gray-600 hover:text-gray-900",
                 )}
               >
                 <Layers className="w-3.5 h-3.5 text-emerald-200" />
@@ -200,11 +202,17 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
           <div className="hidden md:flex items-center gap-3 text-xs font-mono text-[#12304A]/70 bg-white/80 backdrop-blur-xs px-4 py-1.5 rounded-full border border-gray-200">
             <span className={cn(activeStage === 1 && "font-bold text-[#13865C]")}>1. Hero</span>
             <span>•</span>
-            <span className={cn(activeStage === 2 && "font-bold text-[#13865C]")}>2. 360° Turntable</span>
+            <span className={cn(activeStage === 2 && "font-bold text-[#13865C]")}>
+              2. 360° Turntable
+            </span>
             <span>•</span>
-            <span className={cn(activeStage === 3 && "font-bold text-[#13865C]")}>3. Exploded View</span>
+            <span className={cn(activeStage === 3 && "font-bold text-[#13865C]")}>
+              3. Exploded View
+            </span>
             <span>•</span>
-            <span className={cn(activeStage === 4 && "font-bold text-[#13865C]")}>4. Financial Specs</span>
+            <span className={cn(activeStage === 4 && "font-bold text-[#13865C]")}>
+              4. Financial Specs
+            </span>
           </div>
         </div>
 
@@ -212,11 +220,9 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
          * CENTER 3D STAGE (TURNTABLE VIDEO / EXPLODED 3D BOOK & COIN)
          * ========================================================================= */}
         <div className="relative z-10 flex-1 flex items-center justify-center max-w-6xl mx-auto w-full px-4 my-auto">
-          
           {viewMode === "video" && videoUrl ? (
             /* LAYER 1: 10-SEC 3D AI TURNTABLE VIDEO (Scroll-Scrubbed + Interactive Play) */
-            <div className="relative w-full max-w-3xl aspect-video rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-300/70 bg-slate-950 flex flex-col justify-end group">
-              
+            <div className="relative w-full max-w-3xl aspect-video rounded-3xl overflow-hidden shadow-2xl border-2 border-emerald-200 bg-[#f5fbf6] flex flex-col justify-end group">
               {/* Ground Pedestal Ring Light Under the Video Frame */}
               <div
                 aria-hidden="true"
@@ -237,18 +243,17 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
 
               {/* Top Video Header Overlay */}
               <div className="absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-amber-300/40 text-[11px] font-mono text-amber-200">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-emerald-200 text-[11px] font-mono text-[#13865C] shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-[#39B54A] animate-pulse" />
                   <span>4K 3D TURNTABLE • MONEY PECHU</span>
                 </div>
-                <div className="px-2.5 py-0.5 rounded-full bg-slate-900/70 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white/90">
+                <div className="px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md border border-emerald-100 text-[10px] font-mono text-[#496b56] shadow-sm">
                   {isPlaying ? "LOOPING PLAY" : "SCROLL SCRUBBED"}
                 </div>
               </div>
 
               {/* Bottom Interactive Video Controller Bar */}
-              <div className="relative z-20 p-4 bg-linear-to-t from-slate-950/95 via-slate-900/80 to-transparent flex flex-col gap-2 transition-opacity duration-200">
-                
+              <div className="relative z-20 p-4 bg-linear-to-t from-white/95 via-white/75 to-transparent flex flex-col gap-2 transition-opacity duration-200">
                 {/* Timeline Scrubber */}
                 <div className="flex items-center gap-3">
                   <input
@@ -258,48 +263,54 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
                     step="0.05"
                     value={currentTime}
                     onChange={handleSeek}
-                    className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-[#39B54A]"
+                    className="w-full h-1.5 bg-emerald-100 rounded-lg appearance-none cursor-pointer accent-[#39B54A]"
                     title="Scrub 3D turntable time"
                   />
-                  <span className="text-[11px] font-mono text-amber-300 shrink-0">
+                  <span className="text-[11px] font-mono text-amber-700 shrink-0">
                     {formatTime(currentTime)} / {formatTime(duration)}
                   </span>
                 </div>
 
                 {/* Control Actions Row */}
-                <div className="flex items-center justify-between text-white text-xs pt-1">
+                <div className="flex items-center justify-between text-[#173d2d] text-xs pt-1">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={togglePlay}
                       className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#13865C] hover:bg-[#0F6F4C] text-white font-bold transition-all shadow-sm cursor-pointer"
                     >
-                      {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                      {isPlaying ? (
+                        <Pause className="w-3.5 h-3.5" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                      )}
                       <span>{isPlaying ? "நிறுத்து (Pause)" : "இயக்கு (Play 10s)"}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={toggleMute}
-                      className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer"
+                      className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#13865C] transition-all cursor-pointer"
                       title={isMuted ? "Unmute" : "Mute"}
                     >
-                      {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                      {isMuted ? (
+                        <VolumeX className="w-3.5 h-3.5" />
+                      ) : (
+                        <Volume2 className="w-3.5 h-3.5" />
+                      )}
                     </button>
 
-                    <span className="hidden sm:inline text-[11px] text-gray-300 font-tamil">
+                    <span className="hidden sm:inline text-[11px] text-gray-600 font-tamil">
                       {isPlaying ? "தொடர்ந்து சுழல்கிறது" : "மவுஸ் / டச் மூலம் ஸ்க்ரோல் செய்யும்போது சுழலும்"}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[11px] text-amber-300/90 font-mono">
-                    <Sparkles className="w-3 h-3 text-amber-400" />
+                  <div className="flex items-center gap-2 text-[11px] text-emerald-800 font-mono">
+                    <Sparkles className="w-3 h-3 text-emerald-600" />
                     <span>24K Gold Coin & Hardcover</span>
                   </div>
                 </div>
-
               </div>
-
             </div>
           ) : (
             /* LAYER 2: NATIVE CSS 3D + HARDWARE ACCELERATED TURNTABLE & EXPLODED ANATOMY */
@@ -328,31 +339,31 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
               >
                 {/* 1. PHYSICAL HARDBOUND MONEY PECHU BOOK (Front & Back Faces) */}
                 <div
-                  className="absolute inset-0 rounded-2xl rounded-l-xs bg-[#12304A] text-white p-6 shadow-2xl border-y border-r border-[#B78B36]/60 preserve-3d transition-all duration-100"
+                  className="absolute inset-0 rounded-2xl rounded-l-xs bg-[#e6f3e9] text-[#173d2d] p-6 shadow-2xl border-y border-r border-emerald-200 preserve-3d transition-all duration-100"
                   style={{
                     transform: `translateZ(${explosionDistance * 0.4}px)`,
                   }}
                 >
                   {/* Gold Foil Title & Emblem */}
-                  <div className="h-full flex flex-col justify-between border border-[#B78B36]/50 rounded-xl p-4 bg-linear-to-br from-[#163B5C] to-[#0A1E2F]">
+                  <div className="h-full flex flex-col justify-between border border-emerald-200 rounded-xl p-4 bg-linear-to-br from-white to-[#dcefe2]">
                     <div className="text-center pt-2">
-                      <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#B78B36] font-mono">
+                      <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-emerald-800 font-mono">
                         Author Edition
                       </span>
-                      <div className="w-10 h-10 mx-auto mt-2 rounded-full border border-[#B78B36] flex items-center justify-center bg-white/5">
-                        <span className="font-serif font-black text-amber-300 text-sm">MP</span>
+                      <div className="w-10 h-10 mx-auto mt-2 rounded-full border border-emerald-300 flex items-center justify-center bg-white/75">
+                        <span className="font-serif font-black text-emerald-700 text-sm">MP</span>
                       </div>
                     </div>
 
                     <div className="text-center space-y-1">
-                      <h3 className="font-tamil text-xl font-extrabold text-white leading-tight">
+                      <h3 className="font-tamil text-xl font-extrabold text-[#173d2d] leading-tight">
                         சாதாரண பங்கு <br />
-                        <span className="text-emerald-400">அசாதாரண லாபம்</span>
+                        <span className="text-emerald-700">அசாதாரண லாபம்</span>
                       </h3>
-                      <p className="text-[10px] text-amber-200/80 font-tamil">ஆனந்த் சீனிவாசன்</p>
+                      <p className="text-[10px] text-amber-800 font-tamil">ஆனந்த் சீனிவாசன்</p>
                     </div>
 
-                    <div className="text-center border-t border-[#B78B36]/30 pt-2 text-[9px] text-gray-300 font-mono">
+                    <div className="text-center border-t border-emerald-200 pt-2 text-[9px] text-gray-600 font-mono">
                       Trust • Growth • Wealth
                     </div>
                   </div>
@@ -363,7 +374,7 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
 
                 {/* 2. EXPLODED INNER PARCHMENT PAGES (Drifting Outward on Scroll) */}
                 <div
-                  className="absolute inset-1.5 rounded-2xl bg-[#F6EEDC] text-[#12304A] p-5 shadow-lg border border-[#12304A]/10 preserve-3d transition-all duration-100 flex flex-col justify-between"
+                  className="absolute inset-1.5 rounded-2xl bg-[#f5fbf6] text-[#173d2d] p-5 shadow-lg border border-emerald-100 preserve-3d transition-all duration-100 flex flex-col justify-between"
                   style={{
                     transform: `rotateY(${-bookOpenAngle}deg) translateZ(${-explosionDistance * 0.8}px) translateX(${explosionDistance * 0.6}px)`,
                   }}
@@ -372,14 +383,15 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
                     <span className="text-[9px] font-bold uppercase tracking-wider text-[#13865C] font-mono block">
                       Chapter Excerpt · அத்தியாயம்
                     </span>
-                    <h4 className="font-tamil text-xs font-bold text-[#12304A]">
+                    <h4 className="font-tamil text-xs font-bold text-[#173d2d]">
                       பணவீக்கத்தை வெல்லும் முதலீட்டு கலை:
                     </h4>
                     <p className="font-tamil text-[10px] text-gray-700 leading-relaxed">
-                      "பணத்தை சேமித்து வைப்பதை விட, பணவீக்கத்தை விட அதிக லாபம் ஈட்டும் சொத்துக்களில் முதலீடு செய்வதே குடும்பத்தின் உண்மையான நிதி விடுதலை."
+                      "பணத்தை சேமித்து வைப்பதை விட, பணவீக்கத்தை விட அதிக லாபம் ஈட்டும் சொத்துக்களில் முதலீடு
+                      செய்வதே குடும்பத்தின் உண்மையான நிதி விடுதலை."
                     </p>
                   </div>
-                  <div className="text-[9px] font-mono text-[#12304A]/50 border-t border-[#12304A]/10 pt-1 flex justify-between">
+                  <div className="text-[9px] font-mono text-[#173d2d]/60 border-t border-emerald-100 pt-1 flex justify-between">
                     <span>பக்கம் 48</span>
                     <span>Anand Srinivasan</span>
                   </div>
@@ -400,13 +412,18 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
                     }}
                   >
                     <div className="w-full h-full rounded-full border border-dashed border-amber-200/60 flex flex-col items-center justify-center p-2">
-                      <span className="text-[9px] font-black font-mono text-amber-950">24K 999.9</span>
-                      <span className="text-xs font-black font-serif text-amber-950 leading-none">GOLD</span>
-                      <span className="text-[8px] font-tamil text-amber-900 mt-0.5">தங்க முதலீடு</span>
+                      <span className="text-[9px] font-black font-mono text-amber-950">
+                        24K 999.9
+                      </span>
+                      <span className="text-xs font-black font-serif text-amber-950 leading-none">
+                        GOLD
+                      </span>
+                      <span className="text-[8px] font-tamil text-amber-900 mt-0.5">
+                        தங்க முதலீடு
+                      </span>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
           )}
@@ -428,24 +445,36 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 font-mono block">
                 01 • Track Record
               </span>
-              <p className="text-xl sm:text-2xl font-black font-mono text-[#12304A] mt-1">30+ Years</p>
-              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">சந்தை அனுபவம் மற்றும் வழிகாட்டல்</p>
+              <p className="text-xl sm:text-2xl font-black font-mono text-[#12304A] mt-1">
+                30+ Years
+              </p>
+              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">
+                சந்தை அனுபவம் மற்றும் வழிகாட்டல்
+              </p>
             </div>
 
             <div className="p-3.5 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-gray-200 shadow-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 font-mono block">
                 02 • Readership
               </span>
-              <p className="text-xl sm:text-2xl font-black font-mono text-[#12304A] mt-1">50,000+</p>
-              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">அசல் நூல்களைப் பெற்ற வாசகர்கள்</p>
+              <p className="text-xl sm:text-2xl font-black font-mono text-[#12304A] mt-1">
+                50,000+
+              </p>
+              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">
+                அசல் நூல்களைப் பெற்ற வாசகர்கள்
+              </p>
             </div>
 
             <div className="p-3.5 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-gray-200 shadow-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 font-mono block">
                 03 • Compounding
               </span>
-              <p className="text-xl sm:text-2xl font-black font-mono text-[#12304A] mt-1">15% - 18%</p>
-              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">நீண்டகால SIP போர்ட்ஃபோலியோ மாதிரி</p>
+              <p className="text-xl sm:text-2xl font-black font-mono text-[#12304A] mt-1">
+                15% - 18%
+              </p>
+              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">
+                நீண்டகால SIP போர்ட்ஃபோலியோ மாதிரி
+              </p>
             </div>
 
             <div className="p-3.5 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-gray-200 shadow-xs">
@@ -453,7 +482,9 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
                 04 • Trust
               </span>
               <p className="text-xl sm:text-2xl font-black font-mono text-[#12304A] mt-1">100%</p>
-              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">நடுநிலையான சுதந்திர நிதி இதழியல்</p>
+              <p className="text-[11px] font-tamil text-gray-500 mt-0.5">
+                நடுநிலையான சுதந்திர நிதி இதழியல்
+              </p>
             </div>
           </div>
 
@@ -485,7 +516,6 @@ export function Scroll3DShowcase({ videoUrl = "/videos/turntable.mp4", className
             </a>
           </div>
         </div>
-
       </div>
     </div>
   );

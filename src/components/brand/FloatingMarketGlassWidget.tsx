@@ -18,7 +18,7 @@ const SNAPSHOT_QUOTES = [
  * Collapsible on mobile/desktop so it never obstructs editorial reading.
  */
 export function FloatingMarketGlassWidget({ onOpenMarketModal }: FloatingMarketGlassWidgetProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   return (
     <div className="fixed bottom-20 right-6 z-30 hidden sm:block max-w-xs">

@@ -1,5 +1,16 @@
 import React, { useState } from "react";
-import { Sparkles, CheckCircle2, ArrowRight, RotateCcw, ShoppingBag, BookOpen, Star, ShieldCheck, HelpCircle, Loader2 } from "lucide-react";
+import {
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+  RotateCcw,
+  ShoppingBag,
+  BookOpen,
+  Star,
+  ShieldCheck,
+  HelpCircle,
+  Loader2,
+} from "lucide-react";
 import { type Book, booksData } from "@/data/books";
 import { useCart } from "@/context/CartContext";
 import { recommendBookFn, type QuizAnswers } from "@/lib/book-recommendation-fn";
@@ -148,11 +159,13 @@ export function BookGoalQuiz({ className }: { className?: string }) {
         en = fallbackBook.description;
       } else if (selectedGoal === "kids") {
         fallbackBook = booksData[6] ?? defaultBook;
-        ta = "குழந்தைகளுக்கு சிறுவயதிலேயே சேமிப்பு, பணத்தின் மதிப்பு மற்றும் நிதிப் பொறுப்புணர்வை வளர்க்கும் வண்ணமயமான வழிகாட்டி.";
+        ta =
+          "குழந்தைகளுக்கு சிறுவயதிலேயே சேமிப்பு, பணத்தின் மதிப்பு மற்றும் நிதிப் பொறுப்புணர்வை வளர்க்கும் வண்ணமயமான வழிகாட்டி.";
         en = fallbackBook.description;
       } else if (selectedGoal === "financial_independence") {
         fallbackBook = booksData[5] ?? defaultBook;
-        ta = "நிதி சுதந்திரம், செயலற்ற வருமான வழிகள் மற்றும் தினசரி வேலைச் சுழற்சியிலிருந்து விடுதலை பெறுவதற்கான உத்திகள்.";
+        ta =
+          "நிதி சுதந்திரம், செயலற்ற வருமான வழிகள் மற்றும் தினசரி வேலைச் சுழற்சியிலிருந்து விடுதலை பெறுவதற்கான உத்திகள்.";
         en = fallbackBook.description;
       } else if (selectedGoal === "leadership_biography") {
         fallbackBook = (isTamil ? booksData[11] : booksData[4]) ?? defaultBook;
@@ -195,7 +208,7 @@ export function BookGoalQuiz({ className }: { className?: string }) {
       id="book-quiz"
       className={cn(
         "relative rounded-3xl border border-emerald-200/80 bg-linear-to-b from-emerald-50/40 via-[#FDFBF7] to-white p-6 sm:p-8 md:p-10 shadow-md overflow-hidden",
-        className
+        className,
       )}
     >
       {/* Decorative Warm Foliage & Glow */}
@@ -216,7 +229,8 @@ export function BookGoalQuiz({ className }: { className?: string }) {
           உங்கள் நிதி இலக்குக்கு ஏற்ற புத்தகத்தைக் கண்டறியுங்கள்
         </h2>
         <p className="text-xs sm:text-sm text-gray-600 font-tamil max-w-xl mx-auto">
-          2 எளிய கேள்விகளுக்கு பதிலளியுங்கள். அதிகாரப்பூர்வ புத்தக விவரக்குறிப்புகளின் அடிப்படையில் (Using only book descriptions), AI Gateway உங்களுக்கான சிறந்த நூலை பரிந்துரைக்கும்.
+          2 எளிய கேள்விகளுக்கு பதிலளியுங்கள். அதிகாரப்பூர்வ புத்தக விவரக்குறிப்புகளின் அடிப்படையில் (Using only
+          book descriptions), AI Gateway உங்களுக்கான சிறந்த நூலை பரிந்துரைக்கும்.
         </p>
 
         {/* Progress Step Pills */}
@@ -228,7 +242,7 @@ export function BookGoalQuiz({ className }: { className?: string }) {
               onClick={() => setCurrentStep(step)}
               className={cn(
                 "h-2 rounded-full transition-all duration-300",
-                currentStep === step ? "w-10 bg-[#13865C]" : "w-2.5 bg-gray-200 hover:bg-gray-300"
+                currentStep === step ? "w-10 bg-[#13865C]" : "w-2.5 bg-gray-200 hover:bg-gray-300",
               )}
               aria-label={`Go to step ${step}`}
             />
@@ -243,7 +257,9 @@ export function BookGoalQuiz({ className }: { className?: string }) {
           <div className="space-y-5 animate-fade-in">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C]">படி 1 / 3 · Goal Selection</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C]">
+                  படி 1 / 3 · Goal Selection
+                </span>
                 <h3 className="text-base sm:text-lg font-bold text-[#12304A] font-tamil mt-0.5">
                   உங்கள் முதன்மை நிதி இலக்கு என்ன? (What is your main financial goal?)
                 </h3>
@@ -263,7 +279,7 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                       "text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer group",
                       isSelected
                         ? "border-[#13865C] bg-emerald-50/70 shadow-2xs ring-1 ring-[#13865C]/50"
-                        : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50/50"
+                        : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50/50",
                     )}
                   >
                     <span className="text-2xl shrink-0 mt-0.5">{opt.icon}</span>
@@ -302,7 +318,9 @@ export function BookGoalQuiz({ className }: { className?: string }) {
           <div className="space-y-5 animate-fade-in">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C]">படி 2 / 3 · Language</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C]">
+                  படி 2 / 3 · Language
+                </span>
                 <h3 className="text-base sm:text-lg font-bold text-[#12304A] font-tamil mt-0.5">
                   நீங்கள் எந்த மொழியில் வாசிக்க விரும்புகிறீர்கள்? (Preferred Language?)
                 </h3>
@@ -322,7 +340,7 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                       "w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer group",
                       isSelected
                         ? "border-[#13865C] bg-emerald-50/70 shadow-2xs ring-1 ring-[#13865C]/50"
-                        : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50/50"
+                        : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50/50",
                     )}
                   >
                     <div>
@@ -334,7 +352,7 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                     <div
                       className={cn(
                         "w-5 h-5 rounded-full border flex items-center justify-center shrink-0",
-                        isSelected ? "border-[#13865C] bg-[#13865C] text-white" : "border-gray-300"
+                        isSelected ? "border-[#13865C] bg-[#13865C] text-white" : "border-gray-300",
                       )}
                     >
                       {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
@@ -369,7 +387,9 @@ export function BookGoalQuiz({ className }: { className?: string }) {
           <div className="space-y-5 animate-fade-in">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C]">படி 3 / 3 · Experience Level</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#13865C]">
+                  படி 3 / 3 · Experience Level
+                </span>
                 <h3 className="text-base sm:text-lg font-bold text-[#12304A] font-tamil mt-0.5">
                   உங்கள் முதலீட்டு அனுபவம் என்ன? (Investment Experience?)
                 </h3>
@@ -389,7 +409,7 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                       "w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer group",
                       isSelected
                         ? "border-[#13865C] bg-emerald-50/70 shadow-2xs ring-1 ring-[#13865C]/50"
-                        : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50/50"
+                        : "border-gray-200 hover:border-emerald-300 hover:bg-gray-50/50",
                     )}
                   >
                     <div>
@@ -401,7 +421,7 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                     <div
                       className={cn(
                         "w-5 h-5 rounded-full border flex items-center justify-center shrink-0",
-                        isSelected ? "border-[#13865C] bg-[#13865C] text-white" : "border-gray-300"
+                        isSelected ? "border-[#13865C] bg-[#13865C] text-white" : "border-gray-300",
                       )}
                     >
                       {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
@@ -499,7 +519,9 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                     <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{recommendedBook.rating}</span>
-                      <span className="text-gray-400 font-normal">({recommendedBook.reviewsCount} மதிப்புரைகள்)</span>
+                      <span className="text-gray-400 font-normal">
+                        ({recommendedBook.reviewsCount} மதிப்புரைகள்)
+                      </span>
                     </div>
                   </div>
 
@@ -507,7 +529,8 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                     {recommendedBook.title}
                   </h3>
                   <p className="text-xs text-gray-600 font-tamil font-medium">
-                    நூலாசிரியர்: <span className="text-[#13865C] font-bold">{recommendedBook.author}</span>
+                    நூலாசிரியர்:{" "}
+                    <span className="text-[#13865C] font-bold">{recommendedBook.author}</span>
                   </p>
                 </div>
 
@@ -564,11 +587,13 @@ export function BookGoalQuiz({ className }: { className?: string }) {
                         "inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold font-tamil transition-all shadow-md cursor-pointer",
                         isAddedToCart
                           ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                          : "bg-[#13865C] text-white hover:bg-[#0F6F4C] hover:-translate-y-0.5"
+                          : "bg-[#13865C] text-white hover:bg-[#0F6F4C] hover:-translate-y-0.5",
                       )}
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
-                      <span>{isAddedToCart ? "கார்ட்டில் உள்ளது ✓" : "கார்ட்டில் சேர்க்க (Add to Cart)"}</span>
+                      <span>
+                        {isAddedToCart ? "கார்ட்டில் உள்ளது ✓" : "கார்ட்டில் சேர்க்க (Add to Cart)"}
+                      </span>
                     </button>
                   </div>
                 </div>

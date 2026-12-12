@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { ModernNavbar } from "@/components/brand/ModernNavbar";
 import { LiveMarketBar } from "@/components/brand/LiveMarketBar";
-import { FinancialCityJourney } from "@/components/brand/FinancialCityJourney";
+import { FinancialNewsroomJourney } from "@/components/brand/FinancialNewsroomJourney";
 import { MoneyBasicsGrid } from "@/components/brand/MoneyBasicsGrid";
 import { InteractiveFinancialTools } from "@/components/brand/InteractiveFinancialTools";
 import { MarketInsightsSection } from "@/components/brand/MarketInsightsSection";
@@ -220,8 +220,11 @@ export function IndexPage() {
       <LiveMarketBar onOpenMarketModal={() => setMarketModalOpen(true)} />
 
       <main id="main-content">
-        {/* Scroll-guided 3D journey from household finance to the global economy */}
-        <FinancialCityJourney />
+        {/* Scroll-guided 3D journey through the Money Pechu financial newsroom */}
+        <FinancialNewsroomJourney
+          onOpenArticle={setSelectedArticle}
+          onOpenVideo={setSelectedVideo}
+        />
 
         {/* The Living Financial Library: Interactive Bookstore Discovery & Reading Experience */}
         <LivingLibrarySection />

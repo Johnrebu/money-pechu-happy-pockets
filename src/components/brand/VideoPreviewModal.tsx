@@ -68,7 +68,7 @@ export function VideoPreviewModal({ video, onClose }: VideoPreviewModalProps) {
         </div>
 
         {/* Video Player Container */}
-        <div className="relative aspect-video w-full bg-slate-950 overflow-hidden">
+        <div className="relative aspect-video w-full overflow-hidden bg-[#eaf5ee]">
           {video.embedId ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${video.embedId}?autoplay=1`}
@@ -84,7 +84,7 @@ export function VideoPreviewModal({ video, onClose }: VideoPreviewModalProps) {
                 alt={video.titleTa}
                 className="w-full h-full object-cover opacity-80"
               />
-              <div className="absolute inset-0 bg-slate-950/40 flex flex-col items-center justify-center text-center p-6 text-white space-y-3">
+              <div className="absolute inset-0 flex flex-col items-center justify-center space-y-3 bg-[#173d2d]/45 p-6 text-center text-white">
                 <a
                   href={video.url}
                   target="_blank"
@@ -94,7 +94,7 @@ export function VideoPreviewModal({ video, onClose }: VideoPreviewModalProps) {
                   <Youtube className="w-8 h-8 fill-current" />
                 </a>
                 <p className="font-tamil text-sm font-semibold max-w-md drop-shadow">
-                  YouTube-ல் இந்த முழுமையான காணொளியை நேரடியாகக் காண கீழே உள்ள பொத்தானை அழுத்தவும்:
+                  Money Pechu YouTube சேனலில் தமிழ் நிதி விளக்க வீடியோக்களைப் பாருங்கள்:
                 </p>
                 <a
                   href={video.url}
@@ -102,7 +102,7 @@ export function VideoPreviewModal({ video, onClose }: VideoPreviewModalProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold font-tamil shadow-md hover:scale-105 transition-all cursor-pointer"
                 >
-                  <span>YouTube-ல் காண (Watch Video)</span>
+                  <span>YouTube வீடியோக்களைப் பார்க்க (Browse Videos)</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -121,27 +121,23 @@ export function VideoPreviewModal({ video, onClose }: VideoPreviewModalProps) {
               <Clock className="w-3.5 h-3.5" /> {video.duration}
             </span>
             <span>•</span>
-            <span className="text-[#16A34A] font-bold font-sans">
-              ஆனந்த் சீனிவாசன் பிரத்யேக அலசல்
-            </span>
+            <span className="text-[#16A34A] font-bold font-sans">ஆனந்த் சீனிவாசன் பிரத்யேக அலசல்</span>
           </div>
 
           <h2 className="font-tamil text-base sm:text-lg font-bold text-[#26352D] leading-snug">
             {video.titleTa}
           </h2>
 
-          <p className="text-xs text-[#64748B] font-sans">
-            {video.titleEn}
-          </p>
+          <p className="text-xs text-[#64748B] font-sans">{video.titleEn}</p>
 
           <div className="pt-3 border-t border-[#E5EDE7] flex items-center justify-between">
             <a
-              href="https://www.youtube.com/@MoneyPechu"
+              href="https://www.youtube.com/@MoneyPechu/videos"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-bold text-[#16A34A] hover:underline font-tamil flex items-center gap-1"
             >
-              <span>அனைத்து காணொளிகள் (Money Pechu Channel)</span>
+              <span>அனைத்து காணொளிகள் (Money Pechu Videos)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
 

@@ -1,54 +1,11 @@
 import React from "react";
 import { PlayCircle, Youtube, Clock, Eye, ArrowRight, Sparkles } from "lucide-react";
 import { TiltCard3D } from "@/components/brand/TiltCard3D";
-
-export interface VideoCard {
-  id: string;
-  titleTa: string;
-  titleEn: string;
-  duration: string;
-  views: string;
-  channel: string;
-  thumbnail: string;
-  url: string;
-  embedId?: string;
-}
-
-const videos: VideoCard[] = [
-  {
-    id: "v1",
-    titleTa: "2026-ல் தங்கம் வாங்கலாமா? விலை குறையுமா அல்லது கூடுமா? முழு உண்மை!",
-    titleEn: "Gold Price Forecast 2026: Buying Guide",
-    duration: "18:42",
-    views: "248K views",
-    channel: "Money Pechu Tamil",
-    thumbnail: "/site-assets/4a1614f8ea559a40.webp",
-    url: "https://www.youtube.com/@MoneyPechu",
-  },
-  {
-    id: "v2",
-    titleTa: "வீட்டுக் கடன் வாங்குபவர்கள் செய்யும் 5 பெரிய தவறுகள்! லட்சம் ரூபாய் வட்டி மிச்சம்!",
-    titleEn: "5 Costly Home Loan Mistakes to Avoid",
-    duration: "22:15",
-    views: "312K views",
-    channel: "Money Pechu Tamil",
-    thumbnail: "/site-assets/1f9e2b10df111776.jpg",
-    url: "https://www.youtube.com/@MoneyPechu",
-  },
-  {
-    id: "v3",
-    titleTa: "மாதம் ₹5,000 மூலம் ₹1 கோடி சாத்தியமா? கூட்டு வட்டியின் கணித சூத்திரம்!",
-    titleEn: "How to Build ₹1 Crore with ₹5k Monthly SIP",
-    duration: "15:30",
-    views: "480K views",
-    channel: "Money Pechu Tamil",
-    thumbnail: "/site-assets/6f130b9ee27b089d.jpg",
-    url: "https://www.youtube.com/@MoneyPechu",
-  },
-];
+import { EXPLAINER_VIDEOS } from "@/data/explainer-videos";
+import type { VideoData } from "@/components/brand/VideoPreviewModal";
 
 interface ExplainerVideoSectionProps {
-  onSelectVideo?: (video: VideoCard) => void;
+  onSelectVideo?: (video: VideoData) => void;
 }
 
 export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionProps = {}) {
@@ -66,13 +23,12 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
               பார்த்து கற்றுக்கொள்ளுங்கள்: ஆனந்த் சீனிவாசன் வீடியோக்கள்
             </h2>
             <p className="text-[#64748B] font-tamil mt-2 text-base">
-              எளிய உதாரணங்கள் மற்றும் நிஜ வாழ்க்கைக் கதைகள் மூலம் சிக்கலான நிதி விஷயங்களை அறிந்து
-              கொள்ளுங்கள்.
+              எளிய உதாரணங்கள் மற்றும் நிஜ வாழ்க்கைக் கதைகள் மூலம் சிக்கலான நிதி விஷயங்களை அறிந்து கொள்ளுங்கள்.
             </p>
           </div>
 
           <a
-            href="https://www.youtube.com/@MoneyPechu"
+            href="https://www.youtube.com/@MoneyPechu/videos"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] text-white text-xs font-bold hover:bg-[#15803D] transition-colors shadow-sm w-fit"
@@ -84,7 +40,7 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
 
         {/* 3-Column Video Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {videos.map((vid) => (
+          {EXPLAINER_VIDEOS.map((vid) => (
             <TiltCard3D
               key={vid.id}
               maxTilt={7}
@@ -124,7 +80,7 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
                     </div>
                   </div>
                   {/* Duration Badge */}
-                  <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-slate-900/85 text-white font-mono text-[11px] font-bold">
+                  <span className="absolute bottom-2.5 right-2.5 rounded border border-white/80 bg-white/90 px-2 py-0.5 font-mono text-[11px] font-bold text-[#173d2d]">
                     {vid.duration}
                   </span>
                 </div>
@@ -206,7 +162,9 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
               className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">தமிழ்</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">
+                  தமிழ்
+                </span>
                 <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
               </div>
               <p className="text-xs font-bold text-[#1E293B] mt-2 font-tamil">Money Pechu Tamil</p>
@@ -220,11 +178,15 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
               className="p-3 rounded-xl border border-rose-200/90 bg-rose-50/30 hover:bg-rose-50 hover:border-rose-300 transition-all flex flex-col justify-between group shadow-2xs"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 font-mono">മലയാളം</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 font-mono">
+                  മലയാളം
+                </span>
                 <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
               </div>
               <p className="text-xs font-bold text-[#1E293B] mt-2">Money Pechu Malayalam</p>
-              <span className="text-[11px] text-emerald-700 font-mono mt-0.5 font-bold">@MoneyPechuMalayalam</span>
+              <span className="text-[11px] text-emerald-700 font-mono mt-0.5 font-bold">
+                @MoneyPechuMalayalam
+              </span>
             </a>
 
             <a
@@ -234,7 +196,9 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
               className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">తెలుగు</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">
+                  తెలుగు
+                </span>
                 <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
               </div>
               <p className="text-xs font-bold text-[#1E293B] mt-2">Money Maatalu</p>
@@ -248,7 +212,9 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
               className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">ಕನ್ನಡ</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 font-mono">
+                  ಕನ್ನಡ
+                </span>
                 <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
               </div>
               <p className="text-xs font-bold text-[#1E293B] mt-2">Money Maatu</p>
@@ -262,7 +228,9 @@ export function ExplainerVideoSection({ onSelectVideo }: ExplainerVideoSectionPr
               className="p-3 rounded-xl border border-gray-200 bg-slate-50/50 hover:bg-rose-50/60 hover:border-rose-200 transition-all flex flex-col justify-between group"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 font-mono">Global Macro</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 font-mono">
+                  Global Macro
+                </span>
                 <Youtube className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
               </div>
               <p className="text-xs font-bold text-[#1E293B] mt-2">Anand Talks</p>
