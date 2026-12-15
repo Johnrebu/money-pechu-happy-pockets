@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Do not pin `rolldown` independently of Vite; let Vite resolve its compatible bundler version to avoid build-plugin API mismatches.
+- Render interactive article content on 3D screens with drei `Html` transforms so headlines and links stay accessible.
