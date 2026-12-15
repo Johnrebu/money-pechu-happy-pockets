@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float } from "@react-three/drei";
+import { Float, Html } from "@react-three/drei";
 import * as THREE from "three";
 import {
   ArrowDown,
@@ -135,6 +135,9 @@ function StudioScreen({
   width = 2.5,
   height = 1.55,
   accent = "#39B54A",
+  article,
+  language,
+  onOpenArticle,
 }: {
   x: number;
   y: number;
@@ -142,7 +145,13 @@ function StudioScreen({
   width?: number;
   height?: number;
   accent?: string;
+  article?: Article;
+  language: "ta" | "en";
+  onOpenArticle: (article: Article) => void;
 }) {
+  const cardWidth = Math.round((width - 0.06) * 100);
+  const cardHeight = Math.round((height - 0.06) * 100);
+
   return (
     <group position={[x, y, z]}>
       <mesh castShadow>
@@ -153,16 +162,76 @@ function StudioScreen({
         <planeGeometry args={[width, height]} />
         <meshStandardMaterial color="#f8fdf9" emissive="#d4eadb" emissiveIntensity={0.28} />
       </mesh>
-      <mesh position={[-width * 0.22, height * 0.18, 0.1]}>
-        <planeGeometry args={[width * 0.36, 0.08]} />
-        <meshBasicMaterial color={accent} />
-      </mesh>
-      {[-0.22, 0, 0.22].map((offset, index) => (
-        <mesh key={offset} position={[width * offset, -height * 0.16, 0.1]}>
-          <planeGeometry args={[width * 0.18, height * (index === 1 ? 0.36 : 0.22)]} />
-          <meshBasicMaterial color={index === 1 ? "#83c99a" : "#c2dfcc"} />
-        </mesh>
-      ))}
+      {article ? (
+        <Html
+          transform
+          center
+          distanceFactor={100}
+          position={[0, 0, 0.105]}
+          style={{ pointerEvents: "auto" }}
+          zIndexRange={[100, 0]}
+        >
+          <button
+            type="button"
+            onClick={() => onOpenArticle(article)}
+            aria-label={`${article.category}: ${article.title}`}
+            style={{ width: `${cardWidth}px`, height: `${cardHeight}px` }}
+            className="group flex flex-col overflow-hidden rounded-[9px] border border-white/90 bg-white text-left shadow-[0_3px_14px_rgba(14,50,33,0.2)] outline-none transition hover:brightness-[1.03] focus-visible:ring-2 focus-visible:ring-[#39B54A]"
+          >
+            <span className="relative block h-[40%] w-full shrink-0 overflow-hidden bg-[#dcebe0]">
+              <img
+                src={article.image}
+                alt={article.title}
+                loading="lazy"
+                onError={(event) => {
+                  event.currentTarget.src = "/site-assets/dad2b653c52d6531.webp";
+                }}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span
+                className="absolute left-[4%] top-[7%] rounded-full border border-white/80 bg-white/95 px-[3%] py-[1%] font-sans font-bold uppercase tracking-[0.12em] text-[#13865C]"
+                style={{ fontSize: `${Math.max(6, width * 3)}px` }}
+              >
+                {article.category}
+              </span>
+            </span>
+            <span className="flex min-h-0 grow flex-col justify-between px-[4%] py-[2.5%]">
+              <span
+                className="truncate font-sans font-bold uppercase leading-tight tracking-[0.05em] text-[#13865C]"
+                style={{ fontSize: `${Math.max(6, width * 3)}px` }}
+              >
+                {article.categoryTa} <span className="text-emerald-300">·</span> {article.date}
+              </span>
+              <span
+                className="line-clamp-2 font-tamil font-extrabold leading-[1.2] text-[#173d2d]"
+                style={{ fontSize: `${Math.max(8, width * 4.3)}px` }}
+              >
+                {article.title}
+              </span>
+              <span
+                className="inline-flex items-center gap-[2%] font-tamil font-bold text-[#13865C]"
+                style={{ fontSize: `${Math.max(6, width * 3)}px` }}
+              >
+                {language === "ta" ? "இந்தச் செய்தியைத் திறக்க" : "Read this story"}
+                <ArrowRight className="h-[1em] w-[1em] shrink-0 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </span>
+          </button>
+        </Html>
+      ) : (
+        <>
+          <mesh position={[-width * 0.22, height * 0.18, 0.1]}>
+            <planeGeometry args={[width * 0.36, 0.08]} />
+            <meshBasicMaterial color={accent} />
+          </mesh>
+          {[-0.22, 0, 0.22].map((offset, index) => (
+            <mesh key={offset} position={[width * offset, -height * 0.16, 0.1]}>
+              <planeGeometry args={[width * 0.18, height * (index === 1 ? 0.36 : 0.22)]} />
+              <meshBasicMaterial color={index === 1 ? "#83c99a" : "#c2dfcc"} />
+            </mesh>
+          ))}
+        </>
+      )}
     </group>
   );
 }
@@ -198,7 +267,15 @@ function StudioCamera({ x, z }: { x: number; z: number }) {
   );
 }
 
-function NewsroomSet({ progress }: { progress: number }) {
+function NewsroomSet({
+  progress,
+  language,
+  onOpenArticle,
+}: {
+  progress: number;
+  language: "ta" | "en";
+  onOpenArticle: (article: Article) => void;
+}) {
   const lookAt = useMemo(() => new THREE.Vector3(), []);
   useFrame(({ camera }, delta) => {
     const z = THREE.MathUtils.lerp(17, -49, progress);
@@ -263,11 +340,31 @@ function NewsroomSet({ progress }: { progress: number }) {
             width={index === 0 ? 3.6 : 2.9}
             height={index === 0 ? 1.9 : 1.65}
             accent={index === 3 ? "#78a980" : "#39B54A"}
+            language={language}
+            onOpenArticle={onOpenArticle}
           />
           <StudioDesk x={-4.1} z={z - 6.4} width={2.6} />
-          <StudioScreen x={-4.1} y={2.05} z={z - 6.05} width={1.7} height={1.15} />
+          <StudioScreen
+            x={-4.1}
+            y={2.05}
+            z={z - 6.05}
+            width={1.7}
+            height={1.15}
+            article={articlesData[index * 2] ?? articlesData[0]!}
+            language={language}
+            onOpenArticle={onOpenArticle}
+          />
           <StudioDesk x={4.1} z={z - 6.4} width={2.6} />
-          <StudioScreen x={4.1} y={2.05} z={z - 6.05} width={1.7} height={1.15} />
+          <StudioScreen
+            x={4.1}
+            y={2.05}
+            z={z - 6.05}
+            width={1.7}
+            height={1.15}
+            article={articlesData[index * 2 + 1] ?? articlesData[0]!}
+            language={language}
+            onOpenArticle={onOpenArticle}
+          />
 
           {index === 4 && (
             <>
@@ -380,6 +477,8 @@ export function FinancialNewsroomJourney({
         >
           <NewsroomSet
             progress={reducedMotion ? activeIndex / (NEWSROOM_STOPS.length - 1) : progress}
+            language={language}
+            onOpenArticle={onOpenArticle}
           />
         </Canvas>
 
